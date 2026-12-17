@@ -1,0 +1,46 @@
+{
+  "name": "KI-Kompetenz, JSON, APIs & n8n",
+  "children": [
+    {
+      "name": "EU AI Act & DSGVO",
+      "children": [
+        { "name": "Art. 4 KI-Kompetenz im Betrieb" },
+        { "name": "4 Risikoklassen: Verboten · Hochrisiko · Transparenz · Minimal" },
+        { "name": "DSGVO: Namen, E-Mail & IBAN vor dem Prompt maskieren" }
+      ]
+    },
+    {
+      "name": "LLMs & Prompts",
+      "children": [
+        { "name": "Tokens & Kontextfenster (Kurzzeitgedächtnis)" },
+        { "name": "Temperatur: 0.0 faktisch vs. 1.0+ kreativ/riskant" },
+        { "name": "Halluzination → immer gegen echte Quellen prüfen" },
+        { "name": "Indirekte Prompt Injection: Fremdtext bleibt Daten, kein Befehl" }
+      ]
+    },
+    {
+      "name": "JSON-Werkstatt",
+      "children": [
+        { "name": "Objekte {}, Listen [], doppelte Anführungszeichen" },
+        { "name": "Kein Trailing Comma vor } oder ]" },
+        { "name": "Typen: 14 (number) ≠ \"14\" (string), true (boolean)" }
+      ]
+    },
+    {
+      "name": "APIs & API-Keys",
+      "children": [
+        { "name": "HTTP GET/POST + Authorization: Bearer ***" },
+        { "name": "Statuscodes: 200 · 400 · 401 · 403 · 429" },
+        { "name": "Key-Leak-Notfall: Revoke → Rotate → .env + Mindestrechte" }
+      ]
+    },
+    {
+      "name": "n8n-Automatisierung",
+      "children": [
+        { "name": "Trigger → Set (trim!) → If → KI-Entwurf → Ausgabe" },
+        { "name": "Randfall Leerzeichen (\"   \") abfangen" },
+        { "name": "Human-in-the-Loop für folgenreiche Aktionen (> 50 €)" }
+      ]
+    }
+  ]
+}

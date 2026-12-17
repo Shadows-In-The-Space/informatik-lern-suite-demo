@@ -1,0 +1,133 @@
+{
+  "name": "Kryptografie & IT-Sicherheit",
+  "children": [
+    {
+      "name": "Schutzziele & Grundprinzipien",
+      "children": [
+        {
+          "name": "Vertraulichkeit (Verschlüsselung)"
+        },
+        {
+          "name": "Integrität (Hash & Signatur)"
+        },
+        {
+          "name": "Verfügbarkeit (Backups & Redundanz)"
+        },
+        {
+          "name": "Authentizität (Signatur & Zertifikate)"
+        },
+        {
+          "name": "Kerckhoffs’ Prinzip (Schlüssel geheim, Algorithmus bekannt)"
+        }
+      ]
+    },
+    {
+      "name": "Symmetrische Verschlüsselung",
+      "children": [
+        {
+          "name": "Prinzip: 1 gemeinsamer Schlüssel"
+        },
+        {
+          "name": "Cäsar-Chiffre (Anfällig für Brute-Force)"
+        },
+        {
+          "name": "XOR-Bit-Magie (Umkehrbar)"
+        },
+        {
+          "name": "AES-Blockmodi",
+          "children": [
+            {
+              "name": "ECB (Unsicher, Muster bleiben sichtbar)"
+            },
+            {
+              "name": "CBC + IV (Sicher, zufälliges Rauschen)"
+            }
+          ]
+        },
+        {
+          "name": "Nachteil: Schlüsselaustausch-Problem"
+        }
+      ]
+    },
+    {
+      "name": "Asymmetrische Verfahren & Schlüsselaustausch",
+      "children": [
+        {
+          "name": "Schlüsselpaar (z.B. RSA)",
+          "children": [
+            {
+              "name": "Public Key (Zum Verschlüsseln)"
+            },
+            {
+              "name": "Private Key (Zum Entschlüsseln)"
+            },
+            {
+              "name": "Basis: Primzahl-Faktorisierung"
+            }
+          ]
+        },
+        {
+          "name": "Diffie-Hellman (Gemeinsames Geheimnis durch Farbmischen)"
+        }
+      ]
+    },
+    {
+      "name": "Hashing & Passwörter",
+      "children": [
+        {
+          "name": "Hash-Funktion (Einweg-Funktion, feste Länge)"
+        },
+        {
+          "name": "SHA-256 (256 Bit / 64 Hex-Zeichen)"
+        },
+        {
+          "name": "Lawineneffekt (50% Bit-Änderung bei 1 Zeichen)"
+        },
+        {
+          "name": "Passwort-Schutz",
+          "children": [
+            {
+              "name": "Angriff: Rainbow Tables"
+            },
+            {
+              "name": "Schutz: Zufälliger Salt pro Benutzer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Signatur, Zertifikate & HTTPS",
+      "children": [
+        {
+          "name": "Digitale Signatur",
+          "children": [
+            {
+              "name": "Erstellung: Hash mit PRIVATE Key verschlüsseln"
+            },
+            {
+              "name": "Prüfung: Mit PUBLIC Key entschlüsseln & vergleichen"
+            },
+            {
+              "name": "Ziel: Integrität + Authentizität"
+            }
+          ]
+        },
+        {
+          "name": "X.509-Zertifikat & CA (Bestätigt Identity / Public Key)"
+        },
+        {
+          "name": "Hybride Verschlüsselung (TLS/HTTPS)",
+          "children": [
+            {
+              "name": "Asymmetrisch/DH: Identitätsprüfung & Sitzungsschlüssel"
+            },
+            {
+              "name": "Symmetrisch (AES): Schnelle Datenübertragung"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

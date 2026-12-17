@@ -1,0 +1,13 @@
+{
+  "title": "Kryptografie & IT-Sicherheit – Lernkarten",
+  "cards": [
+    { "front": "Was unterscheidet symmetrische und asymmetrische Verschlüsselung?", "back": "Symmetrisch (AES): 1 gemeinsamer geheimer Schlüssel (sehr schnell). Asymmetrisch (RSA): Schlüsselpaar aus Public Key (Briefkasten-Schlitz) und Private Key (geheimer Schlüssel)." },
+    { "front": "Warum ist der AES-Modus ECB unsicher und CBC (+ IV) besser?", "back": "ECB verschlüsselt identische Datenblöcke immer identisch – Bildmuster bleiben sichtbar (Pinguin-/Smiley-Effekt). CBC verkettet Blöcke mit einem zufälligen Startwert (IV)." },
+    { "front": "Welches Problem löst Diffie-Hellman (Farbmischen)?", "back": "Zwei Parteien erzeugen über eine abgehörte Leitung gemeinsam denselben geheimen Schlüssel, ohne ihn je direkt im Klartext zu senden." },
+    { "front": "Welche zwei Eigenschaften hat eine kryptografische Hash-Funktion (SHA-256)?", "back": "1. Einweg (nicht umkehrbar, wie ein Smoothie-Mixer) und 2. Lawineneffekt (1 Zeichen geändert → ~50 % der Bits kippen)." },
+    { "front": "Warum speichert man Passwörter mit einem zufälligen Salt?", "back": "Damit identische Passwörter völlig verschiedene Hashes erhalten und vorberechnete Wörterbücher (Rainbow Tables) nutzlos werden." },
+    { "front": "Mit welchem Schlüssel wird eine Digitale Signatur erstellt und womit geprüft?", "back": "Erstellt (unterschrieben) mit dem geheimen PRIVATE Key des Absenders; geprüft von jedem mit dem öffentlichen PUBLIC Key des Absenders." },
+    { "front": "Warum kombiniert HTTPS/TLS asymmetrische und symmetrische Verschlüsselung (Hybrid)?", "back": "Asymmetrisch tauscht man am Anfang sicher den Sitzungsschlüssel aus (und prüft das Zertifikat) – danach rasen die Nutzdaten blitzschnell per symmetrischem AES durch den Tunnel!" },
+    { "front": "Wofür steht die CIA-Triade der IT-Sicherheit?", "back": "Vertraulichkeit (Confidentiality), Integrität (Integrity – unverändert) und Verfügbarkeit (Availability)." }
+  ]
+}

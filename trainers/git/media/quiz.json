@@ -1,0 +1,52 @@
+{
+  "title": "Git-Trainer – Quiz",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "question": "Du hast app.js bearbeitet, aber noch kein git add ausgeführt. Was passiert bei git commit?",
+      "answerOptions": [
+        { "text": "Die Änderung landet nicht im Commit, weil der Versandkarton (Staging Area) leer ist.", "isCorrect": true, "rationale": "Genau: Nur Dateien in der Staging Area (git add) werden committet." },
+        { "text": "Git lädt die Datei automatisch zu GitHub hoch.", "isCorrect": false, "rationale": "Hochladen passiert erst mit git push." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Welcher Befehl ist im Team auf einem bereits gepushten Branch (main) sicherer zum Rückgängigmachen?",
+      "answerOptions": [
+        { "text": "git revert <commit>", "isCorrect": true, "rationale": "Richtig: revert legt einen neuen Gegen-Commit an, ohne die gemeinsame Historie umzuschreiben." },
+        { "text": "git reset --hard HEAD~2", "isCorrect": false, "rationale": "reset --hard verwirft Änderungen und schreibt Historie um – gefährlich auf geteilten Branches." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Wofür steht HEAD im Git-Commit-Graph?",
+      "answerOptions": [
+        { "text": "Für den aktuellen Standort (Branch/Commit), auf dem du gerade arbeitest.", "isCorrect": true, "rationale": "Genau wie ein „Du bist hier“-Lesezeichen." },
+        { "text": "Für den allerersten Commit im Projekt.", "isCorrect": false, "rationale": "HEAD wandert mit jedem neuen Commit und Branch-Wechsel mit." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Zwei Branches ändern dieselbe Zeile in app.js. Wie schließt du den Merge-Konflikt ab?",
+      "answerOptions": [
+        { "text": "Gewünschte Fassung wählen (Konflikt lösen), stagen und git commit ausführen.", "isCorrect": true, "rationale": "Erst der Merge-Commit schließt die Zusammenführung sauber ab." },
+        { "text": "Einfach git push erzwingen.", "isCorrect": false, "rationale": "Ungelöste Konfliktmarker dürfen niemals gepusht werden." }
+      ]
+    },
+    {
+      "type": "fill_in_the_blank",
+      "question": "Mit welchem Git-Befehl lädst du deine lokalen Commits auf den Remote-Server (origin) hoch?",
+      "hint": "Englisch für „schieben“ – git ...",
+      "bestAnswer": "git push",
+      "acceptableAnswers": ["git push", "push"],
+      "rationale": "git push überträgt neue lokale Commits an das Remote-Repository."
+    },
+    {
+      "type": "short_answer",
+      "question": "Warum lohnt sich ein eigener Feature-Branch statt direkt auf main zu entwickeln?",
+      "grading": {
+        "modelAnswer": "Auf einem eigenen Branch kann man neue Funktionen gefahrlos ausprobieren und testen, während main jederzeit stabil und auslieferbar bleibt."
+      }
+    }
+  ]
+}

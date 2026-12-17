@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linux Terminal Trainer – Visuell & Interaktiv</title>
+  <link rel="stylesheet" href="../../shared/styles_base.css" />
+  <link rel="stylesheet" href="../../shared/layout.css" />
+  <link rel="stylesheet" href="../../shared/theory.css" />
+  <link rel="stylesheet" href="../../shared/gamification.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a href="../../index.html" class="hub-link" title="Zurück zum Informatik Lern-Suite Portal">🏠 Hub</a>
+      <span class="brand-badge">$_</span>
+      <div>
+        <h1>Linux Terminal Trainer</h1>
+        <p class="subtitle">Verzeichnisbaum &amp; Bash-Befehle live verstehen – 100 % sicher in der Sandbox</p>
+      </div>
+    </div>
+
+    <nav class="breadcrumbs" id="breadcrumbs" aria-label="Aktueller Pfad"></nav>
+
+    <div class="topbar-actions">
+      <div id="gamification-hud" class="gam-hud-slot"></div>
+      <button id="btn-tour" class="btn btn-tour" title="Gefuehrte Anfaenger-Tour ein- oder ausschalten">🎓 Tour: An</button>
+      <button id="btn-glossary" class="btn" title="Linux-Fachbegriffe einfach erklaert">📖 Begriffe</button>
+      <button id="btn-hidden" class="btn btn-ghost" title="Versteckte Dateien (.geheim) im Baum ein-/ausblenden">
+        👁 Versteckte: Aus
+      </button>
+      <button id="btn-undo" class="btn btn-ghost" title="Letzten aendernden Befehl rueckgaengig machen" disabled>
+        ↶ Undo
+      </button>
+      <button id="btn-reset" class="btn btn-danger-ghost" title="Dateibaum auf Anfangszustand zuruecksetzen">
+        ↺ Reset
+      </button>
+    </div>
+  </header>
+
+  <aside class="tour-bar" id="tour-bar" aria-live="polite">
+    <div class="tour-left">
+      <div class="tour-meta">
+        <span class="tour-step-pill" id="tour-step-pill">Schritt 1 / 6</span>
+        <span class="tour-badge" id="tour-badge">Ueberblick</span>
+        <strong class="tour-title" id="tour-title"></strong>
+      </div>
+      <p class="tour-text" id="tour-text"></p>
+      <p class="tour-why" id="tour-why"></p>
+    </div>
+    <div class="tour-controls">
+      <button type="button" id="tour-demo" class="btn btn-mini-accent" hidden>▶ Live vorfuehren</button>
+      <button type="button" id="tour-prev" class="btn btn-mini">← Zurueck</button>
+      <button type="button" id="tour-next" class="btn btn-primary btn-mini">Weiter →</button>
+      <button type="button" id="tour-close" class="btn btn-mini">✕ Aus</button>
+    </div>
+  </aside>
+
+  <!-- TOP MODE SWITCH: PRAXIS (SANDBOX) vs. ARCHIVE & KOMPRESSION vs. THEORIE & MEDIEN -->
+  <nav class="linux-mode-bar" id="linux-mode-bar" aria-label="Praxis, Archive oder Theorie">
+    <div class="linux-mode-tabs">
+      <button type="button" class="linux-mode-tab active" data-main-mode="practice">🖥️ Praxis (Terminal-Sandbox)</button>
+      <button type="button" class="linux-mode-tab" data-main-mode="archives">📦 Archive &amp; Kompression (tar · gzip · bzip2 · xz · zip)</button>
+      <button type="button" class="linux-mode-tab" data-main-mode="theory">📚 Theorie &amp; Medien (Video · Podcast · Mindmap · Lernkarten · Quiz · Infoblatt)</button>
+    </div>
+    <span class="pill">Tipp: Erst Theorie schauen/hören, dann direkt in der Sandbox üben!</span>
+  </nav>
+
+  <section class="archive-workspace" id="linux-archive-workspace" hidden></section>
+
+  <section class="theory-workspace" id="linux-theory-workspace" hidden>
+    <div class="theory-subtabs" id="theory-subtabs">
+      <button type="button" class="theory-subtab active" data-sub="media">🎬 Video &amp; 🎙️ Podcast</button>
+      <button type="button" class="theory-subtab" data-sub="mindmap">🧠 Mindmap</button>
+      <button type="button" class="theory-subtab" data-sub="flashcards">🃏 Lernkarten</button>
+      <button type="button" class="theory-subtab" data-sub="quiz">❓ Quiz (15 Fragen)</button>
+      <button type="button" class="theory-subtab" data-sub="poster">🖼️ Infoblatt-Poster</button>
+      <button type="button" class="theory-subtab" data-sub="sheet">📄 Befehls-Spickzettel (33 Befehle)</button>
+    </div>
+    <div class="theory-stage" id="theory-stage"></div>
+  </section>
+
+  <main class="workspace" id="linux-workspace">
+    <!-- LEFT: Interactive Terminal + Command Anatomy + Encyclopedia -->
+    <section class="pane pane-left" id="linux-left-pane">
+      <div class="subpanel linux-term-panel" id="linux-term-panel">
+        <div class="panel-header">
+          <span>🖥 Interaktives Bash-Terminal</span>
+          <span class="pill">Tab = Autovervollstaendigung · ↑↓ = Verlauf</span>
+        </div>
+
+        <!-- Live Command Anatomy Bar (updates WHILE typing!) -->
+        <div class="anatomy-bar" id="anatomy-bar">
+          <span class="anatomy-placeholder">Tippe unten einen Befehl (z. B. <code>cd projekte</code>, <code>mkdir -p a/b</code> oder <code>grep ERROR logs/server.log | wc -l</code>) – hier wird jeder Teil live erklaert!</span>
+        </div>
+
+        <!-- Terminal Output -->
+        <div class="terminal" id="terminal-output" role="log" aria-live="polite"></div>
+
+        <!-- Terminal Prompt Input -->
+        <form class="prompt-row" id="prompt-form" autocomplete="off">
+          <span class="prompt-label" id="prompt-label">alex@ubuntu:~$</span>
+          <input
+            id="cmd-input"
+            class="cmd-input"
+            type="text"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="Befehl eingeben und Enter druecken (oder Tab zum Vervollstaendigen)..."
+            autofocus
+          />
+          <button type="submit" class="btn btn-primary">Ausfuehren ↵</button>
+        </form>
+      </div>
+
+      <!-- Interactive Command Encyclopedia -->
+      <div class="lexicon-panel" id="linux-lexicon-panel">
+        <div class="panel-header lexicon-header">
+          <span>📚 Befehls-Lexikon (anklicken zum Erklaeren &amp; Testen)</span>
+          <div class="category-tabs" id="category-tabs"></div>
+        </div>
+        <div class="lexicon-body">
+          <div class="cmd-grid" id="cmd-grid"></div>
+          <div class="cmd-detail" id="cmd-detail">
+            <p class="muted">Waehle links einen Befehl aus, um Syntax, Optionen und anklickbare Beispiele zu sehen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Live Visual Tree + Action Banner + File Inspector + Quests -->
+    <section class="pane pane-right" id="linux-right-pane">
+      <div class="subpanel linux-tree-panel" id="linux-tree-panel">
+        <div class="panel-header" id="linux-tree-header">
+          <span>🏠 Live-Ordnerbaum (Dein Linux-Haus)</span>
+          <span class="legend">
+            <span class="dot dot-cwd"></span> Standort
+            <span class="dot dot-dir"></span> Ordner
+            <span class="dot dot-file"></span> Datei
+            <span class="dot dot-new"></span> Neu/Ziel
+          </span>
+        </div>
+
+        <!-- Action / Preview Banner -->
+        <div class="action-banner" id="action-banner">
+          Klicke einen Ordner im Baum an, um den passenden <code>cd</code>-Befehl zu sehen – oder eine Datei, um hineinzuschauen.
+        </div>
+
+        <!-- Visual Directory Tree -->
+        <div class="tree-container" id="tree-container"></div>
+      </div>
+
+      <!-- Click-Bridge / File Inspector -->
+      <div class="inspector" id="inspector">
+        <div class="inspector-title">🔍 Inspektor</div>
+        <div class="inspector-body muted" id="inspector-body">
+          Klicke rechts auf einen Ordner oder eine Datei fuer Vorschau &amp; den exakten Terminal-Befehl.
+        </div>
+      </div>
+
+      <!-- Guided Quests Panel -->
+      <div class="quests-panel" id="linux-quests-panel">
+        <div class="panel-header">
+          <span>🎯 Incident-Tickets (10 Missionen)</span>
+          <span class="quest-progress" id="quest-progress">0 / 10 erledigt</span>
+        </div>
+        <div class="quests-list" id="quests-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="glossary-modal" class="modal">
+    <div class="modal-box glossary-box">
+      <div class="glossary-head">
+        <h2>📖 Linux-Begriffe einfach erklaert</h2>
+        <button type="button" id="gloss-close" class="btn btn-mini">✕ Schliessen</button>
+      </div>
+      <div class="glossary-grid" id="glossary-grid"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

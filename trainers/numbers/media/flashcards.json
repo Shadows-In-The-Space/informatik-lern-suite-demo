@@ -1,0 +1,13 @@
+{
+  "title": "Zahlensysteme & Datengrößen Lernkarten",
+  "cards": [
+    { "front": "Wie groß ist der maximale Wert eines 8-Bit-Bytes?", "back": "255 (Binär 11111111, Hex FF) – insgesamt gibt es 256 verschiedene Werte (0 bis 255)." },
+    { "front": "Wie viele Bits fasst eine einzelne Hexadezimalziffer zusammen?", "back": "Exakt 4 Bits (ein Nibble), also die Werte 0 bis 15 (0–9 und A–F)." },
+    { "front": "Was ist 0x1A im Dezimalsystem?", "back": "26 (1 × 16 + 10 × 1 = 26)." },
+    { "front": "Was ergibt 192 AND 224?", "back": "192 (11000000 AND 11100000 = 11000000)." },
+    { "front": "Wie viele Bytes belegt der deutsche Umlaut „ä“ in UTF-8?", "back": "2 Bytes (0xC3 0xA4), während ein ASCII-Buchstabe wie „A“ (0x41) nur 1 Byte belegt." },
+    { "front": "Worin unterscheiden sich KB und KiB?", "back": "1 KB (Kilobyte, SI) = 1.000 Byte. 1 KiB (Kibibyte, IEC) = 1.024 Byte." },
+    { "front": "Wie viel MB/s entsprechen einer 100-Mbit/s-Internetleitung?", "back": "12,5 MB/s (100 Mbit/s ÷ 8 Bit pro Byte = 12,5 MB/s)." },
+    { "front": "Wie lange dauert die Übertragung von 1 KiB bei 8 kbit/s?", "back": "1,024 Sekunden: 1024 Byte × 8 = 8192 Bit ÷ 8000 Bit/s = 1,024 s." }
+  ]
+}

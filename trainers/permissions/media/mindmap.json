@@ -1,0 +1,271 @@
+{
+  "name": "Linux Rechte-Trainer",
+  "children": [
+    {
+      "name": "Grundkonzepte (Bürogebäude-Analogie)",
+      "children": [
+        {
+          "name": "Benutzer (User / UID)",
+          "children": [
+            {
+              "name": "Hausausweis mit eindeutiger ID"
+            },
+            {
+              "name": "Beispiele: anna (1000), ben (1001), gast (1002)"
+            },
+            {
+              "name": "Dienstkonten: www-data (33)"
+            }
+          ]
+        },
+        {
+          "name": "Gruppen (Group / GID)",
+          "children": [
+            {
+              "name": "Abteilungen (z. B. devs, admins)"
+            },
+            {
+              "name": "Mehrfachmitgliedschaft möglich"
+            }
+          ]
+        },
+        {
+          "name": "root (UID 0)",
+          "children": [
+            {
+              "name": "Systemadministrator / Generalschlüssel"
+            },
+            {
+              "name": "Gruppe 'admins' verleiht KEINE Root-Rechte"
+            }
+          ]
+        },
+        {
+          "name": "Objekttypen",
+          "children": [
+            {
+              "name": "Datei (-): Dokument / Blatt Papier"
+            },
+            {
+              "name": "Ordner (d): Aktenschrank / Raum"
+            },
+            {
+              "name": "Symlink (l): Wegweiser-Zettel"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Befehle zur Identität & Rechteverwaltung",
+      "children": [
+        {
+          "name": "Identität prüfen",
+          "children": [
+            {
+              "name": "whoami (Aktueller Benutzer)"
+            },
+            {
+              "name": "groups (Gruppenzugehörigkeit)"
+            },
+            {
+              "name": "id (UID, GID & Gruppen-IDs)"
+            },
+            {
+              "name": "su (Benutzer wechseln)"
+            }
+          ]
+        },
+        {
+          "name": "Rechte & Eigentum ändern",
+          "children": [
+            {
+              "name": "chmod (Rechte ändern - Eigentümer/root)"
+            },
+            {
+              "name": "chown (Eigentümer wechseln - erfordert root)"
+            },
+            {
+              "name": "chgrp (Gruppe wechseln)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rechtestruktur & Symbolik (ls -l)",
+      "children": [
+        {
+          "name": "10-Zeichen-Muster (1 + 3 + 3 + 3)",
+          "children": [
+            {
+              "name": "Zeichen 1: Dateityp (-, d, l)"
+            },
+            {
+              "name": "Zeichen 2-4: Eigentümer (u)"
+            },
+            {
+              "name": "Zeichen 5-7: Gruppe (g)"
+            },
+            {
+              "name": "Zeichen 8-10: Andere (o)"
+            }
+          ]
+        },
+        {
+          "name": "Grundrechte (r, w, x)",
+          "children": [
+            {
+              "name": "Datei (-)",
+              "children": [
+                {
+                  "name": "r (4): Inhalt lesen"
+                },
+                {
+                  "name": "w (2): Inhalt ändern"
+                },
+                {
+                  "name": "x (1): Als Skript/Programm ausführen"
+                }
+              ]
+            },
+            {
+              "name": "Ordner (d)",
+              "children": [
+                {
+                  "name": "r (4): Namensliste sehen (ls)"
+                },
+                {
+                  "name": "w (2): Einträge anlegen/löschen (nur mit x)"
+                },
+                {
+                  "name": "x (1): Raum betreten / Pfad durchqueren (cd)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Oktal-Berechnung (4-2-1)",
+          "children": [
+            {
+              "name": "7 = rwx (Vollzugriff)"
+            },
+            {
+              "name": "6 = rw- (Lesen & Schreiben)"
+            },
+            {
+              "name": "5 = r-x (Lesen & Betreten/Ausführen)"
+            },
+            {
+              "name": "4 = r-- (Nur Lesen)"
+            },
+            {
+              "name": "0 = --- (Keine Rechte)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Zugriffslogik & Fallstricke",
+      "children": [
+        {
+          "name": "First-Match-Wins",
+          "children": [
+            {
+              "name": "Prüfung stoppt beim ersten Treffer (u -> g -> o)"
+            },
+            {
+              "name": "Eigentümerfalle 0044: Owner hat 0, wird ausgesperrt"
+            }
+          ]
+        },
+        {
+          "name": "Pfad-Durchquerung",
+          "children": [
+            {
+              "name": "Benötigt 'x'-Recht auf JEDEM Elternordner im Pfad"
+            }
+          ]
+        },
+        {
+          "name": "Ordner-Besonderheiten",
+          "children": [
+            {
+              "name": "Nur r--: Namensliste ja, Inhalt/Details nein"
+            },
+            {
+              "name": "Nur --x: Bekannte Dateinamen lesbar, ls scheitert"
+            },
+            {
+              "name": "Schreibschutz an Datei ≠ Löschschutz (Ordner-w steuert rm)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Erweiterte Konzepte & Sonderrechte",
+      "children": [
+        {
+          "name": "Sonderbits (4-2-1)",
+          "children": [
+            {
+              "name": "SUID (4000 / s): Binarprogramm läuft mit Owner-UID (passwd)"
+            },
+            {
+              "name": "SGID (2000 / s): Neue Dateien erben Ordner-Gruppe (Teamordner)"
+            },
+            {
+              "name": "Sticky Bit (1000 / t): Löschschutz für Fremddateien (/tmp)"
+            }
+          ]
+        },
+        {
+          "name": "umask (Standard-Schutzfilter)",
+          "children": [
+            {
+              "name": "Basis Dateien: 0666 | Basis Ordner: 0777"
+            },
+            {
+              "name": "Bitweise Maskierung (Ergebnis = Basis & ~umask)"
+            },
+            {
+              "name": "umask 0022 -> Datei 0644, Ordner 0755"
+            },
+            {
+              "name": "umask 0002 -> Datei 0664, Ordner 0775"
+            },
+            {
+              "name": "umask 0007 -> Datei 0660, Ordner 2770 (im SGID-Ordner)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Praxis-Presets (Least Privilege)",
+      "children": [
+        {
+          "name": "600 / 700: Privat (SSH-Schlüssel ~/.ssh/id_ed25519)"
+        },
+        {
+          "name": "644 / 755: Öffentlich (/var/www/html/index.html)"
+        },
+        {
+          "name": "660 / 2770: Geschlossener Teamordner (/srv/projekt/)"
+        },
+        {
+          "name": "664 / 2775: Freigegebener Teamordner (/srv/freigabe/)"
+        },
+        {
+          "name": "750: Admin-Skripte (/opt/scripts/backup.sh)"
+        },
+        {
+          "name": "1777: Temp-Ordner (/tmp/)"
+        }
+      ]
+    }
+  ]
+}

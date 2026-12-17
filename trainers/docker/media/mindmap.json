@@ -1,0 +1,161 @@
+{
+  "name": "Docker Grundlagen",
+  "children": [
+    {
+      "name": "Problem & Konzeption",
+      "children": [
+        {
+          "name": "Problem: 'Auf meinem Rechner lief es!'"
+        },
+        {
+          "name": "Lösung: Isolierte Box mit allen Abhängigkeiten"
+        },
+        {
+          "name": "Container vs. VM",
+          "children": [
+            {
+              "name": "VM: Eigener Gast-Kernel, GB RAM, Minuten-Start"
+            },
+            {
+              "name": "Container: Teilt Host-Kernel, MB RAM, Sekunden-Start"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dockerfile, Image & Cache",
+      "children": [
+        {
+          "name": "Dockerfile: Bau-Anleitung (Rezept)"
+        },
+        {
+          "name": "Befehle im Dockerfile",
+          "children": [
+            {
+              "name": "FROM: Basis-Image"
+            },
+            {
+              "name": "WORKDIR: Arbeitsverzeichnis"
+            },
+            {
+              "name": "COPY: Dateien kopieren"
+            },
+            {
+              "name": "RUN: Befehl beim Bauen ausführen"
+            },
+            {
+              "name": "EXPOSE: Port dokumentieren"
+            },
+            {
+              "name": "CMD: Startbefehl für Container"
+            }
+          ]
+        },
+        {
+          "name": "Docker Image: Read-only Vorlage (Klasse)"
+        },
+        {
+          "name": "Layer-Cache",
+          "children": [
+            {
+              "name": "Schichtenweise Speicherung"
+            },
+            {
+              "name": "Best Practice: Abhängigkeiten vor Code kopieren"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Container & Datenhaltung",
+      "children": [
+        {
+          "name": "Container: Laufende Instanz (Objekt)"
+        },
+        {
+          "name": "Port-Mapping (-p)",
+          "children": [
+            {
+              "name": "Format: Host-Port:Container-Port"
+            },
+            {
+              "name": "Schaltet externen Zugriff frei"
+            }
+          ]
+        },
+        {
+          "name": "Volumes (-v)",
+          "children": [
+            {
+              "name": "Persistente Datenhaltung außerhalb des Containers"
+            },
+            {
+              "name": "Schutz vor Datenverlust bei Container-Löschung"
+            },
+            {
+              "name": "Pflicht für Datenbanken"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Netzwerke & Compose",
+      "children": [
+        {
+          "name": "Bridge-Netzwerk",
+          "children": [
+            {
+              "name": "Isoliertes Container-Netzwerk"
+            },
+            {
+              "name": "Namensauflösung via Container-DNS"
+            }
+          ]
+        },
+        {
+          "name": "Docker Compose",
+          "children": [
+            {
+              "name": "Multi-Container-Stacks"
+            },
+            {
+              "name": "Konfiguration in docker-compose.yml"
+            },
+            {
+              "name": "Steuerung via compose up / down"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wichtige Befehle",
+      "children": [
+        {
+          "name": "docker build: Image erstellen"
+        },
+        {
+          "name": "docker run: Container starten"
+        },
+        {
+          "name": "docker ps: Container auflisten"
+        },
+        {
+          "name": "docker logs: Logs anzeigen"
+        },
+        {
+          "name": "docker exec: Befehl im Container ausführen"
+        },
+        {
+          "name": "docker stop/rm: Container stoppen/löschen"
+        },
+        {
+          "name": "docker compose up -d: Stack im Hintergrund starten"
+        }
+      ]
+    }
+  ]
+}

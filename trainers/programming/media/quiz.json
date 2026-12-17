@@ -1,0 +1,60 @@
+{
+  "title": "Programmierung & Algorithmen (IHK) – Quiz",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "question": "Ein Array „werte“ hat die Länge 6. Welchen Index hat das letzte gültige Element?",
+      "answerOptions": [
+        { "text": "5", "isCorrect": true, "rationale": "Genau: Da Arrays bei 0 beginnen, reichen die Indizes von 0 bis 5 (length - 1)." },
+        { "text": "6", "isCorrect": false, "rationale": "Index 6 liegt bereits außerhalb des Arrays (IndexOutOfBounds / Off-by-One)!" }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Welchen Best-Case-Aufwand hat optimierter Bubblesort (mit „getauscht“-Flag) auf einer bereits sortierten Liste?",
+      "answerOptions": [
+        { "text": "O(n) – nach einem Durchlauf ohne Tausch bricht er ab.", "isCorrect": true, "rationale": "Richtig: Das Feierabend-Flag spart alle weiteren Durchläufe." },
+        { "text": "Immer O(n²)", "isCorrect": false, "rationale": "O(n²) gilt ohne Optimierung oder im Worst/Average Case." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Welche Voraussetzung MUSS für die Binäre Suche O(log n) erfüllt sein?",
+      "answerOptions": [
+        { "text": "Die Liste muss sortiert sein.", "isCorrect": true, "rationale": "Nur in einer sortierten Liste weiß man sicher, welche Hälfte verworfen werden darf." },
+        { "text": "Die Liste darf maximal 10 Elemente haben.", "isCorrect": false, "rationale": "Gerade bei Millionen Elementen glänzt die Binäre Suche!" }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Worin unterscheidet sich A* (A-Stern) von Dijkstra auf einer Karte mit Hindernissen?",
+      "answerOptions": [
+        { "text": "A* addiert zu den gelaufenen Kosten g eine Ziel-Schätzung h (f = g + h) und sucht zielgerichteter.", "isCorrect": true, "rationale": "Dijkstra entspricht A* mit h = 0 (sucht gleichmäßig in alle Richtungen)." },
+        { "text": "A* ignoriert alle Hindernisse und Wände.", "isCorrect": false, "rationale": "A* umgeht Hindernisse genauso zuverlässig wie Dijkstra." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "„Ab 50 € Bestellwert ist der Versand gratis.“ Welcher Vergleich ist für die Grenzwertanalyse (50 €) korrekt?",
+      "answerOptions": [
+        { "text": "betrag >= 50", "isCorrect": true, "rationale": "Richtig: Exakt 50 € gehört bereits zum kostenfreien Bereich!" },
+        { "text": "betrag > 50", "isCorrect": false, "rationale": "Bei > 50 müssten Kunden mit genau 50,00 € fälschlich Versand zahlen." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Welche Datenstruktur arbeitet nach dem Prinzip LIFO (Last In, First Out – wie ein Pfannkuchen-Stapel)?",
+      "answerOptions": [
+        { "text": "Stack", "isCorrect": true, "rationale": "Richtig: Der zuletzt aufgelegte Eintrag (push) wird zuerst wieder heruntergenommen (pop)." },
+        { "text": "Queue", "isCorrect": false, "rationale": "Queue arbeitet nach FIFO (First In, First Out)." }
+      ]
+    },
+    {
+      "type": "short_answer",
+      "question": "Warum schlägt eine Rekursion ohne Abbruchbedingung fehl?",
+      "grading": {
+        "modelAnswer": "Ohne Abbruchbedingung ruft sich die Funktion unendlich oft selbst auf, bis der Call-Stack überläuft (Stack Overflow)."
+      }
+    }
+  ]
+}

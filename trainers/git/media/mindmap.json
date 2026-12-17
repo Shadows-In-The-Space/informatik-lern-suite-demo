@@ -1,0 +1,173 @@
+{
+  "name": "Git Theorie",
+  "children": [
+    {
+      "name": "Grundlagen & Ziel",
+      "children": [
+        {
+          "name": "Problem: Dateichaos & Team-Konflikte"
+        },
+        {
+          "name": "Lösung: Verteilte Versionsverwaltung"
+        },
+        {
+          "name": "Funktion: Lückenlose Schnappschüsse (Commits)"
+        }
+      ]
+    },
+    {
+      "name": "Die 4 Zonen",
+      "children": [
+        {
+          "name": "Working Directory (Werkbank)"
+        },
+        {
+          "name": "Staging Area (Versandkarton)",
+          "children": [
+            {
+              "name": "git add"
+            }
+          ]
+        },
+        {
+          "name": "Local Repository (Tresor)",
+          "children": [
+            {
+              "name": "git commit"
+            },
+            {
+              "name": "Hash-ID & Nachricht"
+            }
+          ]
+        },
+        {
+          "name": "Remote Repository (Cloud)",
+          "children": [
+            {
+              "name": "origin"
+            },
+            {
+              "name": "git push / git pull"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Branches & HEAD",
+      "children": [
+        {
+          "name": "Branch: Beweglicher Zeiger auf Commit"
+        },
+        {
+          "name": "HEAD: Aktueller Standort-Magnet"
+        },
+        {
+          "name": "Befehle",
+          "children": [
+            {
+              "name": "git switch -c (Branch erstellen)"
+            },
+            {
+              "name": "git switch (Branch wechseln)"
+            },
+            {
+              "name": "git status / git log --oneline"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Zusammenführen & Konflikte",
+      "children": [
+        {
+          "name": "Fast-Forward-Merge: Zeiger vorrücken"
+        },
+        {
+          "name": "3-Way-Merge: Merge-Commit mit zwei Eltern"
+        },
+        {
+          "name": "Merge-Konflikt",
+          "children": [
+            {
+              "name": "Ursache: Gleiche Zeile unterschiedlich geändert"
+            },
+            {
+              "name": "Lösung: Manuell auflösen → git add → git commit"
+            }
+          ]
+        },
+        {
+          "name": "Rebase",
+          "children": [
+            {
+              "name": "Lineare Historie erzeugen"
+            },
+            {
+              "name": "Goldregel: Keine geteilten Commits rebasen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Zeitreise",
+      "children": [
+        {
+          "name": "git revert",
+          "children": [
+            {
+              "name": "Sicher für Teams"
+            },
+            {
+              "name": "Erstellt neuen Storno-Commit"
+            }
+          ]
+        },
+        {
+          "name": "git reset (Nur lokal)",
+          "children": [
+            {
+              "name": "--soft (behält Staging)"
+            },
+            {
+              "name": "--mixed (behält Werkbank)"
+            },
+            {
+              "name": "--hard (löscht Änderungen)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Teamarbeit (Remote)",
+      "children": [
+        {
+          "name": "git push: Lokale Commits hochladen"
+        },
+        {
+          "name": "git fetch: Infos herunterladen (ohne Merge)"
+        },
+        {
+          "name": "git pull: fetch + merge/rebase"
+        },
+        {
+          "name": "Push abgelehnt: Vorher git pull ausführen"
+        }
+      ]
+    },
+    {
+      "name": "Best Practices & Sicherheit",
+      "children": [
+        {
+          "name": ".gitignore für Sensitive Daten (.env, Passwörter)"
+        },
+        {
+          "name": "Thematisch saubere Commits via Staging"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "trainerId": "oop",
+  "title": "OOP Fahrzeug-Fabrik",
+  "practiceLabel": "🚗 Praxis (Fahrzeug-Fabrik & 8 Quests)",
+  "sheetTabLabel": "📄 OOP-Spickzettel",
+  "tipText": "Erst Bauplan & Vererbung schauen/hören, dann direkt in der Fahrzeug-Fabrik testen!",
+  "media": {
+    "video": {
+      "status": "included",
+      "file": "erklaervideo.mp4",
+      "title": "Erklärvideo: OOP einfach verstehen",
+      "description": "Bauplan (Klasse), Garage (Objekte), Vererbung, Override, super(), Kapselung & Polymorphie anschaulich erklärt.",
+      "downloadName": "OOP_Erklaervideo.mp4"
+    },
+    "audio": {
+      "status": "included",
+      "file": "podcast.m4a",
+      "title": "Lern-Podcast: Die Fahrzeug-Fabrik der OOP",
+      "description": "Lockerer Lern-Podcast über Klassen, Instanzen, Kapselung & Polymorphie für Einsteiger.",
+      "downloadName": "OOP_Podcast.m4a"
+    },
+    "poster": {
+      "status": "pending",
+      "file": "infoblatt_poster.png",
+      "title": "OOP Spickzettel-Poster",
+      "downloadName": "OOP_Infoblatt_Poster.png"
+    },
+    "sheet": {
+      "status": "included",
+      "file": "infoblatt_oop.md",
+      "title": "OOP-Spickzettel & Sprachvergleich",
+      "downloadName": "OOP_Infoblatt.md"
+    },
+    "flashcards": {
+      "status": "included",
+      "file": "flashcards.json",
+      "title": "OOP Lernkarten"
+    },
+    "quiz": {
+      "status": "included",
+      "file": "quiz.json",
+      "title": "OOP-Quiz"
+    },
+    "mindmap": {
+      "status": "included",
+      "file": "mindmap.json",
+      "title": "OOP Guide"
+    }
+  }
+}

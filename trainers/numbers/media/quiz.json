@@ -1,0 +1,56 @@
+{
+  "title": "Zahlensysteme & Datengrößen Quiz",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "question": "Welche Dezimalzahl entspricht dem Hexadezimalwert 0xFF?",
+      "answerOptions": [
+        { "text": "128", "isCorrect": false, "rationale": "128 ist 0x80." },
+        { "text": "255", "isCorrect": true, "rationale": "Richtig: 15×16 + 15 = 255 (alle 8 Bits auf 1)." },
+        { "text": "256", "isCorrect": false, "rationale": "256 wäre bereits 0x100 (9 Bits)." }
+      ]
+    },
+    {
+      "type": "fill_in_the_blank",
+      "question": "Wie viele Sekunden dauert die Übertragung von 1 KiB (1024 Byte) über eine 8-kbit/s-Leitung? (Dezimalpunkt oder Komma)",
+      "hint": "1024 × 8 Bit ÷ 8000 Bit/s.",
+      "bestAnswer": "1,024",
+      "acceptableAnswers": ["1,024", "1.024", "1,024 s", "1.024 s"],
+      "rationale": "8.192 Bit ÷ 8.000 Bit/s = 1,024 Sekunden."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Wie viele Bytes belegt der String „Aä“ in UTF-8?",
+      "answerOptions": [
+        { "text": "2 Bytes", "isCorrect": false, "rationale": "Nur reine ASCII-Zeichen belegen 1 Byte." },
+        { "text": "3 Bytes", "isCorrect": true, "rationale": "Richtig: 'A' = 1 Byte (0x41) + 'ä' = 2 Bytes (0xC3 0xA4) = 3 Bytes." },
+        { "text": "4 Bytes", "isCorrect": false, "rationale": "4 Bytes wären z. B. zwei Umlaute oder ein einzelnes Emoji." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Eine Festplatte wird mit „1 TB“ (10¹² Byte) verkauft. Wie viel GiB zeigt das Betriebssystem ungefähr an?",
+      "answerOptions": [
+        { "text": "1.024 GiB", "isCorrect": false, "rationale": "GiB ist größer als GB, daher ist die angezeigte Zahl kleiner." },
+        { "text": "ca. 931 GiB", "isCorrect": true, "rationale": "Genau: 1.000.000.000.000 ÷ 1.073.741.824 ≈ 931,32 GiB." },
+        { "text": "500 GiB", "isCorrect": false, "rationale": "So groß ist der Unterschied zwischen 1000³ und 1024³ nicht." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Wie hoch ist die maximale Downloadrate einer 100-Mbit/s-Leitung in MB/s?",
+      "answerOptions": [
+        { "text": "100 MB/s", "isCorrect": false, "rationale": "1 Byte = 8 Bit, also durch 8 teilen!" },
+        { "text": "12,5 MB/s", "isCorrect": true, "rationale": "Richtig: 100 Mbit/s ÷ 8 = 12,5 MB/s." },
+        { "text": "800 MB/s", "isCorrect": false, "rationale": "Nicht mal 8, sondern geteilt durch 8!" }
+      ]
+    },
+    {
+      "type": "short_answer",
+      "question": "Warum sind 26 (dezimal), 11010 (binär) und 1A (hexadezimal) nicht „verschiedene Zahlen“?",
+      "grading": {
+        "modelAnswer": "Alle drei stellen exakt dieselbe Menge dar (z. B. 26 Schrauben) – nur in unterschiedlichen Stellenwertsystemen (Basis 10, Basis 2 und Basis 16)."
+      }
+    }
+  ]
+}

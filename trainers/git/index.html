@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git-Trainer – Visuelle Commit-Graph-Sandbox</title>
+  <link rel="stylesheet" href="../../shared/styles_base.css" />
+  <link rel="stylesheet" href="../../shared/layout.css" />
+  <link rel="stylesheet" href="../../shared/theory.css" />
+  <link rel="stylesheet" href="css/git.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a href="../../index.html" class="hub-link">🏠 Hub</a>
+      <span class="brand-badge git-badge">GIT</span>
+      <div>
+        <h1>Git-Trainer</h1>
+        <p class="subtitle">Werkbank → Karton (Staging) → Tresor (Repo) → Cloud (Remote) live verstehen</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="btn-conflict-demo" class="btn btn-mini">⚔️ Konflikt üben</button>
+      <button id="btn-remote-commit" class="btn btn-mini">☁ Team-Commit</button>
+      <button id="btn-tour" class="btn btn-tour">🎓 Tour: An</button>
+      <button id="btn-glossary" class="btn">📖 Begriffe</button>
+      <button id="btn-undo" class="btn" disabled>↶ Undo</button>
+      <button id="btn-reset" class="btn btn-danger-ghost">↺ Reset</button>
+    </div>
+  </header>
+
+  <aside class="tour-bar" id="tour-bar" aria-live="polite">
+    <div class="tour-left">
+      <div class="tour-meta">
+        <span class="tour-step-pill" id="tour-step-pill">Schritt 1 / 6</span>
+        <span class="tour-badge" id="tour-badge"></span>
+        <strong class="tour-title" id="tour-title"></strong>
+      </div>
+      <p class="tour-text" id="tour-text"></p>
+      <p class="tour-why" id="tour-why"></p>
+    </div>
+    <div class="tour-controls">
+      <button type="button" id="tour-demo" class="btn btn-mini-accent" hidden>▶ Live vorfuehren</button>
+      <button type="button" id="tour-prev" class="btn btn-mini">← Zurueck</button>
+      <button type="button" id="tour-next" class="btn btn-primary btn-mini">Weiter →</button>
+      <button type="button" id="tour-close" class="btn btn-mini">✕ Aus</button>
+    </div>
+  </aside>
+
+  <!-- 4 GIT ZONES FLOW -->
+  <section class="zones-row" id="git-zones-row">
+    <div class="zone-card" id="zone-working">
+      <div class="panel-header">
+        <span>1. 🛠️ Werkbank (Working Dir)</span>
+        <button id="btn-quick-edit" class="btn btn-mini">+ Datei ändern</button>
+      </div>
+      <div class="zone-body" id="working-list"></div>
+    </div>
+
+    <div class="zone-arrow">git add →</div>
+
+    <div class="zone-card" id="zone-staging">
+      <div class="panel-header">
+        <span>2. 📦 Karton (Staging Area)</span>
+        <button id="btn-quick-add" class="btn btn-mini">git add .</button>
+      </div>
+      <div class="zone-body" id="staging-list"></div>
+    </div>
+
+    <div class="zone-arrow">git commit →</div>
+
+    <div class="zone-card" id="zone-local">
+      <div class="panel-header">
+        <span>3. 🔒 Tresor (Local Repo)</span>
+        <span class="pill" id="head-pill">HEAD → main</span>
+      </div>
+      <div class="zone-body" id="local-info"></div>
+    </div>
+
+    <div class="zone-arrow">push / pull ↔</div>
+
+    <div class="zone-card" id="zone-remote">
+      <div class="panel-header">
+        <span>4. ☁️ Cloud (origin)</span>
+        <button id="btn-quick-push" class="btn btn-mini">git push</button>
+      </div>
+      <div class="zone-body" id="remote-info"></div>
+    </div>
+  </section>
+
+  <main class="git-main" id="git-main">
+    <!-- LEFT: Interactive Commit Graph + Conflict Resolver -->
+    <section class="pane" id="git-graph-pane">
+      <div class="panel-header" id="git-graph-header">
+        <span>🌿 Live SVG Commit-Graph (Zeitreise-Baum)</span>
+        <span class="pill">Gelb = HEAD · Blau = main · Lila = Feature · Orange = Merge</span>
+      </div>
+      <div class="graph-box" id="graph-box"></div>
+
+      <div class="conflict-box" id="conflict-box" hidden>
+        <div class="panel-header conflict-head">
+          <span>⚔️ Visueller Merge-Konflikt-Löser</span>
+          <span class="pill">Wähle pro Datei die gewünschte Fassung</span>
+        </div>
+        <div id="conflict-list" class="conflict-list"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Git Console + 8 Quests -->
+    <section class="pane" id="git-right-pane">
+      <div class="subpanel git-console-panel" id="git-console-panel">
+        <div class="panel-header">
+          <span>⌨️ Interaktive Git-Konsole</span>
+          <span class="pill">help · git status · git switch -c feat · git merge</span>
+        </div>
+        <div class="console-log" id="console-log"></div>
+        <form class="console-form" id="console-form" autocomplete="off">
+          <span class="console-prompt" id="console-prompt">git(main)$</span>
+          <input id="console-input" class="console-input" type="text" spellcheck="false" placeholder='z. B. git status  oder  git switch -c feature  oder  edit app.js "neu"' />
+          <button type="submit" class="btn btn-primary">Run ↵</button>
+        </form>
+      </div>
+
+      <div class="quests-wrap" id="git-quests-panel">
+        <div class="panel-header">
+          <span>🎯 Git-Lernpfad (8 Quests)</span>
+          <span class="quest-progress" id="quest-progress">0 / 8 erledigt</span>
+        </div>
+        <div class="quests-list" id="quests-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="glossary-modal" class="modal">
+    <div class="modal-box glossary-box">
+      <div class="glossary-head">
+        <h2>📖 Git-Begriffe einfach erklärt</h2>
+        <button type="button" id="gloss-close" class="btn btn-mini">✕ Schließen</button>
+      </div>
+      <div class="glossary-grid" id="glossary-grid"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

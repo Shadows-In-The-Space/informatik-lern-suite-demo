@@ -1,0 +1,81 @@
+{
+  "title": "Netzwerk- & Subnetting-Quiz",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "question": "Welche Subnetzmaske entspricht der CIDR-Notation /26?",
+      "hint": "24 Einsen = 255.255.255.0, plus 2 weitere Einsen (128 + 64 = 192).",
+      "answerOptions": [
+        { "text": "255.255.255.128", "isCorrect": false, "rationale": "Das entspricht /25 (1 Bit im 4. Oktett)." },
+        { "text": "255.255.255.192", "isCorrect": true, "rationale": "Genau: 24 + 2 Einsen → 128 + 64 = 192." },
+        { "text": "255.255.255.224", "isCorrect": false, "rationale": "Das entspricht /27 (3 Einsen: 128 + 64 + 32 = 224)." },
+        { "text": "255.255.255.0", "isCorrect": false, "rationale": "Das entspricht /24." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Wie viele nutzbare Host-Adressen stehen in einem /24-Netz zur Verfügung?",
+      "hint": "8 Host-Bits: 2⁸ − 2.",
+      "answerOptions": [
+        { "text": "256", "isCorrect": false, "rationale": "256 ist die Gesamtanzahl inkl. Netz-ID und Broadcast." },
+        { "text": "254", "isCorrect": true, "rationale": "Richtig: 256 minus Netz-ID (.0) und Broadcast (.255) = 254." },
+        { "text": "126", "isCorrect": false, "rationale": "126 gehört zu /25." },
+        { "text": "62", "isCorrect": false, "rationale": "62 gehört zu /26." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Ein PC hat 192.168.10.25/24 und schickt ein Paket an 192.168.20.15. Welchen Weg nimmt es?",
+      "hint": "Vergleiche die Netz-IDs beider Adressen unter /24.",
+      "answerOptions": [
+        { "text": "Direkt im eigenen Subnetz per ARP", "isCorrect": false, "rationale": "192.168.10.0 ≠ 192.168.20.0 – es sind zwei verschiedene Netze." },
+        { "text": "Über das Standard-Gateway (Router)", "isCorrect": true, "rationale": "Richtig: Da die Ziel-Netz-ID abweicht, übernimmt die Versandstelle (Standard-Gateway)." },
+        { "text": "Über die Broadcast-Adresse 192.168.10.255", "isCorrect": false, "rationale": "Broadcasts verlassen das eigene Subnetz nicht." }
+      ]
+    },
+    {
+      "type": "fill_in_the_blank",
+      "question": "Welcher Standard-Port gehört zu verschlüsseltem Webverkehr (HTTPS)?",
+      "hint": "HTTP ist 80 – HTTPS ist dreistellig und beginnt mit 4.",
+      "bestAnswer": "443",
+      "acceptableAnswers": ["443", "TCP 443", "tcp/443"],
+      "rationale": "HTTPS läuft standardmäßig auf TCP-Port 443."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Eine Firewall hat Regel #1 „DENY TCP:ANY EXTERNAL“ und Regel #2 „ALLOW TCP:443 EXTERNAL“. Was passiert mit einem externen HTTPS-Paket?",
+      "hint": "Denke an First Match Wins!",
+      "answerOptions": [
+        { "text": "Es wird durchgelassen (ALLOW), weil Regel #2 genauer ist.", "isCorrect": false, "rationale": "Die Firewall prüft streng von oben nach unten und erreicht Regel #2 gar nicht." },
+        { "text": "Es wird blockiert (DENY), weil Regel #1 zuerst passt.", "isCorrect": true, "rationale": "Richtig! Spezifische ALLOW-Regeln müssen ÜBER breite DENY-Regeln." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Welches Protokoll nutzt einen 3-Wege-Handshake (SYN → SYN-ACK → ACK)?",
+      "answerOptions": [
+        { "text": "TCP", "isCorrect": true, "rationale": "TCP baut vor der Datenübertragung eine zuverlässige Verbindung auf." },
+        { "text": "UDP", "isCorrect": false, "rationale": "UDP ist verbindungslos (Postkarte)." },
+        { "text": "DNS-Zonendatei", "isCorrect": false, "rationale": "DNS ist ein Namensdienst, kein Transport-Handshake." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Wie viele gleich große /26-Teilnetze entstehen aus einem /24-Netz?",
+      "hint": "26 − 24 = 2 geliehene Bits → 2².",
+      "answerOptions": [
+        { "text": "2", "isCorrect": false, "rationale": "2 Teilnetze entstehen bei /25." },
+        { "text": "4", "isCorrect": true, "rationale": "Richtig: 2 geliehene Bits ergeben 2² = 4 Subnetze mit je 62 nutzbaren Hosts." },
+        { "text": "8", "isCorrect": false, "rationale": "8 Teilnetze entstehen bei /27." }
+      ]
+    },
+    {
+      "type": "short_answer",
+      "question": "Erkläre kurz im Hauspost-Bild den Unterschied zwischen Netz-ID und Standard-Gateway.",
+      "grading": {
+        "modelAnswer": "Die Netz-ID ist das Flurschild des eigenen Subnetzes (z. B. 192.168.10.0), während das Standard-Gateway (Router, z. B. 192.168.10.1) die Versandstelle ist, die Pakete in andere Netze weiterleitet.",
+        "rationale": "Wichtig ist die Trennung zwischen Netz-Bezeichnung (kein Gerät) und Router-Schnittstelle (echtes Gerät im eigenen Subnetz)."
+      }
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+/* Shared Interactive Layout Splitter & Maximize System for Informatik Lern-Suite */
+
+body.ls-resizing,
+body.ls-resizing * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+body.ls-resizing iframe {
+  pointer-events: none !important;
+}
+
+[hidden],
+.ls-split-row-container[hidden],
+.ls-splitter[hidden] {
+  display: none !important;
+}
+
+/* Column / Row Flex-Split Containers */
+.ls-split-row-container {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 0 !important;
+  min-height: 0;
+  min-width: 0;
+}
+
+.ls-split-row-container > .ls-split-item {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Draggable Splitter Handles */
+.ls-splitter {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  z-index: 5;
+  touch-action: none;
+  transition: background 0.14s ease;
+}
+
+.ls-splitter-col {
+  width: 10px;
+  cursor: col-resize;
+  margin: 0 1px;
+}
+
+.ls-splitter-row {
+  height: 10px;
+  cursor: row-resize;
+  margin: 1px 0;
+  width: 100%;
+}
+
+.ls-splitter::before {
+  content: '';
+  display: block;
+  border-radius: 999px;
+  background: #334155;
+  transition: background 0.14s ease, transform 0.14s ease;
+}
+
+.ls-splitter-col::before {
+  width: 4px;
+  height: 36px;
+}
+
+.ls-splitter-row::before {
+  height: 4px;
+  width: 42px;
+}
+
+.ls-splitter:hover,
+.ls-splitter:focus-visible,
+.ls-splitter.is-dragging {
+  background: rgba(56, 189, 248, 0.14);
+}
+.ls-splitter:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 1px;
+}
+
+.ls-splitter:hover::before,
+.ls-splitter:focus-visible::before,
+.ls-splitter.is-dragging::before {
+  background: #38bdf8;
+}
+
+.ls-splitter-col:hover::before,
+.ls-splitter-col.is-dragging::before {
+  transform: scaleY(1.35);
+}
+
+.ls-splitter-row:hover::before,
+.ls-splitter-row.is-dragging::before {
+  transform: scaleX(1.35);
+}
+
+/* Panel Focus / Maximize Overlay */
+.ls-max-btn {
+  border: 1px solid var(--border, #2d3c54);
+  background: var(--bg, #0c111b);
+  color: var(--muted, #93a4bd);
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.ls-max-btn:hover {
+  border-color: var(--accent, #38bdf8);
+  color: var(--accent, #38bdf8);
+}
+
+.ls-panel-maximized {
+  position: fixed !important;
+  inset: 12px !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  flex: none !important;
+  z-index: 950 !important;
+  background: var(--surface, #151c2a) !important;
+  border: 2px solid var(--accent, #38bdf8) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.78) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+.ls-max-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.72);
+  z-index: 940;
+}
+
+@media (max-width: 1020px) {
+  .ls-split-row-container {
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  .ls-splitter-col {
+    display: none !important;
+  }
+}

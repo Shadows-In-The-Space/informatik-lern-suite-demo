@@ -1,0 +1,458 @@
+{
+  "name": "Linux Terminal Trainer",
+  "children": [
+    {
+      "name": "0. Grundlagen & Erstkontakt",
+      "children": [
+        {
+          "name": "Terminal / Konsole / Bash",
+          "children": [
+            {
+              "name": "Text-Aufträge statt Mausklicks"
+            }
+          ]
+        },
+        {
+          "name": "Prompt",
+          "children": [
+            {
+              "name": "Zeigt Benutzer, Host & aktuellen Ordner"
+            }
+          ]
+        },
+        {
+          "name": "Datei vs. Ordner",
+          "children": [
+            {
+              "name": "Datei: Dokument/Blatt Papier"
+            },
+            {
+              "name": "Ordner (Directory): Aktenordner/Zimmer"
+            }
+          ]
+        },
+        {
+          "name": "Wichtige Tasten",
+          "children": [
+            {
+              "name": "Enter: Befehl ausführen"
+            },
+            {
+              "name": "Tab: Automatische Vervollständigung"
+            },
+            {
+              "name": "Pfeiltaste Hoch: Historie/Letzter Befehl"
+            }
+          ]
+        },
+        {
+          "name": "Syntax-Hinweis",
+          "children": [
+            {
+              "name": "Leerzeichen trennen Argumente (Anführungszeichen bei Text)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "1. Dateisystem (Das Haus-Modell)",
+      "children": [
+        {
+          "name": "Wurzelverzeichnis / (Root)",
+          "children": [
+            {
+              "name": "Oberster Eingang, keine Laufwerksbuchstaben"
+            }
+          ]
+        },
+        {
+          "name": "Home-Ordner ~",
+          "children": [
+            {
+              "name": "Persönlicher Ordner (/home/user)"
+            }
+          ]
+        },
+        {
+          "name": "Sonder-Pfade",
+          "children": [
+            {
+              "name": ". (Aktueller Ordner)"
+            },
+            {
+              "name": ".. (Elternordner / Ebene höher)"
+            }
+          ]
+        },
+        {
+          "name": "Versteckte Dateien",
+          "children": [
+            {
+              "name": "Beginnen mit Punkt (z. B. .bashrc)"
+            }
+          ]
+        },
+        {
+          "name": "Wichtige Standard-Ordner",
+          "children": [
+            {
+              "name": "/home (Benutzerzimmer)"
+            },
+            {
+              "name": "/etc (Sicherungskasten / Konfiguration)"
+            },
+            {
+              "name": "/var/log (Tagebuch / Server-Logs)"
+            },
+            {
+              "name": "/bin & /usr/bin (Werkzeugkasten / Programme)"
+            },
+            {
+              "name": "/tmp (Temporäre Ablage)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Pfade (Wegbeschreibung)",
+      "children": [
+        {
+          "name": "Absoluter Pfad",
+          "children": [
+            {
+              "name": "Beginnt mit / (vollständige Adresse)"
+            }
+          ]
+        },
+        {
+          "name": "Relativer Pfad",
+          "children": [
+            {
+              "name": "Beginnt ohne / (ab aktuellem Standort)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Anatomie eines Befehls",
+      "children": [
+        {
+          "name": "Befehl",
+          "children": [
+            {
+              "name": "Das Verb / Aktion (z. B. cp, ls)"
+            }
+          ]
+        },
+        {
+          "name": "Optionen / Flags",
+          "children": [
+            {
+              "name": "Wie genau? (mit -, z. B. -l, -a, -r)"
+            }
+          ]
+        },
+        {
+          "name": "Argumente",
+          "children": [
+            {
+              "name": "Womit/Wohin? (Dateien, Pfade, Texte)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Die 33 Bash-Befehle",
+      "children": [
+        {
+          "name": "A: Navigation & Orientierung",
+          "children": [
+            {
+              "name": "pwd (Standort anzeigen)"
+            },
+            {
+              "name": "ls (Inhalt auflisten: -a, -l, -la, -R)"
+            },
+            {
+              "name": "cd (Ordner wechseln: .., ~, Pfad)"
+            },
+            {
+              "name": "tree (Ordnerstruktur als Baum)"
+            }
+          ]
+        },
+        {
+          "name": "B: Dateien & Ordner verwalten",
+          "children": [
+            {
+              "name": "mkdir (Ordner erstellen: -p für verschachtelt)"
+            },
+            {
+              "name": "touch (Leere Datei erstellen/Zeitstempel)"
+            },
+            {
+              "name": "cp (Kopieren: -r für Ordner)"
+            },
+            {
+              "name": "mv (Verschieben oder Umbenennen)"
+            },
+            {
+              "name": "rm (Löschen: -r für Ordner, -f erzwingen)"
+            },
+            {
+              "name": "rmdir (Nur leere Ordner löschen)"
+            }
+          ]
+        },
+        {
+          "name": "C: Lesen & Schreiben",
+          "children": [
+            {
+              "name": "cat (Inhalt ausgeben: -n mit Zeilen)"
+            },
+            {
+              "name": "head (Anfang anzeigen: -n Anzahl)"
+            },
+            {
+              "name": "tail (Ende anzeigen: -n Anzahl)"
+            },
+            {
+              "name": "echo (Text ausgeben)"
+            }
+          ]
+        },
+        {
+          "name": "D: Suchen, Filtern & Sortieren",
+          "children": [
+            {
+              "name": "grep (Text suchen: -i, -n, -r)"
+            },
+            {
+              "name": "find (Dateien/Ordner suchen: -name, -type)"
+            },
+            {
+              "name": "wc (Zählen: -l Zeilen, -w Wörter, -c Bytes)"
+            },
+            {
+              "name": "sort (Zeilen sortieren: -r umgekehrt)"
+            },
+            {
+              "name": "uniq (Duplikate entfernen: -c zählen)"
+            }
+          ]
+        },
+        {
+          "name": "E: System, Hilfe & Rechte",
+          "children": [
+            {
+              "name": "chmod (Berechtigungen ändern)"
+            },
+            {
+              "name": "whoami (Aktueller Benutzer)"
+            },
+            {
+              "name": "history (Befehls-Historie)"
+            },
+            {
+              "name": "man (Handbuch/Hilfe öffnen)"
+            },
+            {
+              "name": "clear (Bildschirm leeren)"
+            }
+          ]
+        },
+        {
+          "name": "F: Archive & Kompression",
+          "children": [
+            {
+              "name": "tar (Bündeln: -c, -x, -t, -v, -f, -C)"
+            },
+            {
+              "name": "gzip / gunzip (-z, schnell, .gz / .tar.gz)"
+            },
+            {
+              "name": "bzip2 / bunzip2 (-j, stark, .bz2 / .tar.bz2)"
+            },
+            {
+              "name": "xz / unxz (-J, maximal, .xz / .tar.xz)"
+            },
+            {
+              "name": "zip / unzip (-r, -l, -d, plattformübergreifend)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Pipes & Umleitungen",
+      "children": [
+        {
+          "name": "Pipe |",
+          "children": [
+            {
+              "name": "Ausgabe von links als Eingabe nach rechts"
+            }
+          ]
+        },
+        {
+          "name": "Umleitung >",
+          "children": [
+            {
+              "name": "In Datei schreiben (überschreiben)"
+            }
+          ]
+        },
+        {
+          "name": "Umleitung >>",
+          "children": [
+            {
+              "name": "An Datei unten anhängen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Rechteverwaltung (chmod & rwx)",
+      "children": [
+        {
+          "name": "Zielgruppen",
+          "children": [
+            {
+              "name": "User (u) / Besitzer: Zeichen 2–4"
+            },
+            {
+              "name": "Group (g) / Gruppe: Zeichen 5–7"
+            },
+            {
+              "name": "Others (o) / Alle: Zeichen 8–10"
+            }
+          ]
+        },
+        {
+          "name": "Oktal-Werte",
+          "children": [
+            {
+              "name": "r (Read / Lesen) = 4"
+            },
+            {
+              "name": "w (Write / Schreiben) = 2"
+            },
+            {
+              "name": "x (Execute / Ausführen) = 1"
+            }
+          ]
+        },
+        {
+          "name": "Praxis-Beispiele",
+          "children": [
+            {
+              "name": "chmod 644 (rw-r--r--: Standard Datei)"
+            },
+            {
+              "name": "chmod 755 / +x (rwxr-xr-x: Ausführbar)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "7. Anfänger-Fehler & Tipps",
+      "children": [
+        {
+          "name": "Case Sensitivity",
+          "children": [
+            {
+              "name": "Groß-/Kleinschreibung unterscheidet Dateien"
+            }
+          ]
+        },
+        {
+          "name": "Fehlendes -r",
+          "children": [
+            {
+              "name": "Ordner kopieren/löschen benötigt -r"
+            }
+          ]
+        },
+        {
+          "name": "Fehlendes -p",
+          "children": [
+            {
+              "name": "Verschachtelte Ordner benötigen mkdir -p"
+            }
+          ]
+        },
+        {
+          "name": "Gefahr durch >",
+          "children": [
+            {
+              "name": "> überschreibt, >> hängt an"
+            }
+          ]
+        },
+        {
+          "name": "Verwirrung",
+          "children": [
+            {
+              "name": "Standort prüfen mit pwd oder cd ~ nutzen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "8. Praxis-Quests",
+      "children": [
+        {
+          "name": "Quest 1: Orientierung (pwd, ls -a)"
+        },
+        {
+          "name": "Quest 2: Navigation (cd, ls)"
+        },
+        {
+          "name": "Quest 3: Ordner & Dateien (mkdir -p, touch)"
+        },
+        {
+          "name": "Quest 4: Backup (cp)"
+        },
+        {
+          "name": "Quest 5: Verschieben (mv)"
+        },
+        {
+          "name": "Quest 6: Schreiben & Lesen (echo >, cat)"
+        },
+        {
+          "name": "Quest 7: Filter-Pipe (grep | wc -l)"
+        },
+        {
+          "name": "Quest 8: Skriptrechte (chmod +x, ls -l)"
+        },
+        {
+          "name": "Quest 9: Backup-Archiv (tar -czvf)"
+        },
+        {
+          "name": "Quest 10: Hotfix prüfen & entpacken (tar -tjvf, -xjvf -C)"
+        }
+      ]
+    },
+    {
+      "name": "9. Archive & Kompression (Alltagsbild)",
+      "children": [
+        {
+          "name": "tar = Umzugskarton (bündelt, schrumpft nicht)"
+        },
+        {
+          "name": "gzip / bzip2 / xz = Vakuumbeutel (einzelne Datei)"
+        },
+        {
+          "name": "zip = Reisekoffer (Windows/macOS/Linux)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "OOP Fahrzeug-Fabrik – Quiz",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "question": "Du änderst den Tankstand von auto_1. Was passiert mit dem Tankstand von auto_2 (gleiche Klasse Auto)?",
+      "answerOptions": [
+        { "text": "auto_2 bleibt unverändert – jedes Objekt hat seinen eigenen Zustand.", "isCorrect": true, "rationale": "Genau! Die Klasse ist nur der Bauplan; jedes Objekt besitzt eigene Attributwerte." },
+        { "text": "auto_2 ändert sich automatisch mit.", "isCorrect": false, "rationale": "Objekte teilen sich den Bauplan, nicht ihre individuellen Instanz-Werte." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Warum schützt man das Attribut _tankstand per Kapselung?",
+      "answerOptions": [
+        { "text": "Damit ungültige Werte (wie 999 % oder -50 %) über geprüfte Methoden verhindert werden.", "isCorrect": true, "rationale": "Richtig: Methoden wie tanken() prüfen Grenzwerte und halten den Zustand konsistent." },
+        { "text": "Damit Unterklassen gar keine Attribute mehr erben.", "isCorrect": false, "rationale": "Kapselung schützt interne Integrität, nicht gegen Vererbung." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Du rufst alle.starten() für ein Rennauto, einen Bus und einen LKW auf – jedes reagiert anders. Wie heißt dieses Prinzip?",
+      "answerOptions": [
+        { "text": "Polymorphie", "isCorrect": true, "rationale": "Richtig: Ein gemeinsamer Befehl, viele klassenspezifische Ausprägungen." },
+        { "text": "Kapselung", "isCorrect": false, "rationale": "Kapselung schützt interne Attribute." },
+        { "text": "Abstraktion", "isCorrect": false, "rationale": "Abstraktion fasst Gemeinsamkeiten in Grund-Bauplänen zusammen." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Was bewirkt super().starten() in der Klasse Rennauto?",
+      "answerOptions": [
+        { "text": "Es ruft zuerst die starten()-Methode der Elternklasse Auto auf.", "isCorrect": true, "rationale": "Genau – so wird bestehende Logik wiederverwendet und danach erweitert." },
+        { "text": "Es löscht die Elternklasse Auto.", "isCorrect": false, "rationale": "super() delegiert nach oben, es löscht nichts." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Warum lässt sich die abstrakte Klasse „Fahrzeug“ nicht direkt bauen?",
+      "answerOptions": [
+        { "text": "Weil sie nur ein unvollständiger Grund-Bauplan für konkrete Unterklassen ist.", "isCorrect": true, "rationale": "Richtig: Erst konkrete Typen wie Auto oder Bus sind vollständig." },
+        { "text": "Weil sie keine Attribute besitzt.", "isCorrect": false, "rationale": "Abstrakte Klassen dürfen sehr wohl gemeinsame Attribute haben." }
+      ]
+    },
+    {
+      "type": "short_answer",
+      "question": "Erkläre den Unterschied zwischen Vererbung und Überschreiben (Override) an einem Fahrzeug-Beispiel.",
+      "grading": {
+        "modelAnswer": "Bei Vererbung übernimmt z. B. ein LKW automatisch Methoden wie bremsen() von Fahrzeug. Beim Überschreiben (Override) ersetzt LKW eine geerbte Methode wie hupen() durch eine eigene, tiefere Hupe."
+      }
+    }
+  ]
+}

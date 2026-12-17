@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Docker-Trainer – Visuelle Container- &amp; Layer-Sandbox</title>
+  <link rel="stylesheet" href="../../shared/styles_base.css" />
+  <link rel="stylesheet" href="../../shared/layout.css" />
+  <link rel="stylesheet" href="../../shared/theory.css" />
+  <link rel="stylesheet" href="css/docker.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a href="../../index.html" class="hub-link">🏠 Hub</a>
+      <span class="brand-badge docker-badge">🐳</span>
+      <div>
+        <h1>Docker-Trainer</h1>
+        <p class="subtitle">Dockerfile → Image-Layer-Cache → Container-Hafen, Port-Tunnel &amp; Volumes live erleben</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="btn-bump-app" class="btn btn-mini">✎ app.js v+1</button>
+      <button id="btn-curl-8080" class="btn btn-mini-accent">🌐 curl localhost:8080</button>
+      <button id="btn-tour" class="btn btn-tour">🎓 Tour: An</button>
+      <button id="btn-glossary" class="btn">📖 Begriffe</button>
+      <button id="btn-undo" class="btn" disabled>↶ Undo</button>
+      <button id="btn-reset" class="btn btn-danger-ghost">↺ Reset</button>
+    </div>
+  </header>
+
+  <aside class="tour-bar" id="tour-bar" aria-live="polite">
+    <div class="tour-left">
+      <div class="tour-meta">
+        <span class="tour-step-pill" id="tour-step-pill">Schritt 1 / 5</span>
+        <span class="tour-badge" id="tour-badge"></span>
+        <strong class="tour-title" id="tour-title"></strong>
+      </div>
+      <p class="tour-text" id="tour-text"></p>
+      <p class="tour-why" id="tour-why"></p>
+    </div>
+    <div class="tour-controls">
+      <button type="button" id="tour-demo" class="btn btn-mini-accent" hidden>▶ Live vorführen</button>
+      <button type="button" id="tour-prev" class="btn btn-mini">← Zurück</button>
+      <button type="button" id="tour-next" class="btn btn-primary btn-mini">Weiter →</button>
+      <button type="button" id="tour-close" class="btn btn-mini">✕ Aus</button>
+    </div>
+  </aside>
+
+  <main class="docker-main" id="docker-main">
+    <!-- LEFT: Dockerfile + Image Layer Stack -->
+    <section class="pane" id="docker-left-pane">
+      <div class="subpanel dockerfile-panel" id="dockerfile-panel">
+        <div class="panel-header">
+          <span>📜 Dockerfile (Rezeptkarte · <span id="app-ver-label">app.js v1</span>)</span>
+          <button id="btn-quick-build" class="btn btn-mini-accent">🔨 docker build</button>
+        </div>
+        <textarea id="dockerfile-editor" class="dockerfile-editor" spellcheck="false"></textarea>
+      </div>
+
+      <div class="layers-panel" id="layers-panel">
+        <div class="panel-header" id="layers-header">
+          <span>🧊 Image-Layer-Stapel (Cache-Visualisierung)</span>
+          <span class="pill" id="images-count">2 Images</span>
+        </div>
+        <div class="layers-body" id="layers-body"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Harbor SVG + Console + Quests -->
+    <section class="pane" id="docker-right-pane">
+      <div class="subpanel harbor-panel" id="harbor-panel">
+        <div class="panel-header" id="harbor-header">
+          <span>⚓ Container-Hafen, Port-Tunnel &amp; Volumes</span>
+          <span class="pill" id="harbor-pill">0 Container · 0 Volumes</span>
+        </div>
+        <div class="harbor-box" id="harbor-box"></div>
+      </div>
+
+      <div class="subpanel docker-console-panel" id="docker-console-panel">
+        <div class="console-log" id="console-log"></div>
+        <form class="console-form" id="console-form" autocomplete="off">
+          <span class="console-prompt">docker$</span>
+          <input id="console-input" class="console-input" type="text" spellcheck="false" placeholder='z. B. docker build -t meine-app .  oder  docker run -d -p 8080:80 --name web meine-app' />
+          <button type="submit" class="btn btn-primary">Run ↵</button>
+        </form>
+      </div>
+
+      <div class="quests-wrap" id="docker-quests-panel">
+        <div class="panel-header">
+          <span>🎯 Docker-Lernpfad (8 Quests)</span>
+          <span class="quest-progress" id="quest-progress">0 / 8 erledigt</span>
+        </div>
+        <div class="quests-list" id="quests-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="glossary-modal" class="modal">
+    <div class="modal-box glossary-box">
+      <div class="glossary-head">
+        <h2>📖 Docker-Begriffe einfach erklärt</h2>
+        <button type="button" id="gloss-close" class="btn btn-mini">✕ Schließen</button>
+      </div>
+      <div class="glossary-grid" id="glossary-grid"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

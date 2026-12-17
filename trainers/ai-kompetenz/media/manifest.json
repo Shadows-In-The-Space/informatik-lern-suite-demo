@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "trainerId": "ai-kompetenz",
+  "title": "KI-Kompetenz, JSON, APIs & n8n-Trainer",
+  "practiceLabel": "🤖 Praxis (KI-, JSON- & n8n-Labor · 8 Quests)",
+  "sheetTabLabel": "📄 KI- & JSON-Spickzettel",
+  "tipText": "Erst EU AI Act, JSON-Regeln & API-Key-Sicherheit ansehen, dann direkt in den 5 Laboren üben!",
+  "media": {
+    "video": {
+      "status": "included",
+      "file": "erklaervideo.mp4",
+      "title": "Erklärvideo: KI-Kompetenz, JSON, APIs & n8n",
+      "description": "EU AI Act Art. 4, LLMs, Halluzinationen, JSON-Aufbau, API-Keys & n8n-Automatisierung einfach erklärt.",
+      "downloadName": "KI_Kompetenz_Erklaervideo.mp4"
+    },
+    "audio": {
+      "status": "included",
+      "file": "podcast.m4a",
+      "title": "Lern-Podcast: Sicher arbeiten mit KI & n8n",
+      "description": "Praxisnaher Podcast über KI-Kompetenz im Betrieb, JSON-Fallen und API-Key-Schutz.",
+      "downloadName": "KI_Kompetenz_Podcast.m4a"
+    },
+    "poster": {
+      "status": "pending",
+      "file": "infoblatt_poster.png",
+      "title": "KI-Kompetenz Spickzettel-Poster",
+      "downloadName": "KI_Kompetenz_Infoblatt_Poster.png"
+    },
+    "sheet": {
+      "status": "included",
+      "file": "infoblatt_ai-kompetenz.md",
+      "title": "KI-Kompetenz, JSON, APIs & n8n Spickzettel",
+      "downloadName": "KI_Kompetenz_Infoblatt.md"
+    },
+    "flashcards": {
+      "status": "included",
+      "file": "flashcards.json",
+      "title": "KI-Kompetenz Lernkarten"
+    },
+    "quiz": {
+      "status": "included",
+      "file": "quiz.json",
+      "title": "KI-Kompetenz & JSON Quiz"
+    },
+    "mindmap": {
+      "status": "included",
+      "file": "mindmap.json",
+      "title": "KI-Kompetenz, JSON, APIs & n8n"
+    }
+  }
+}

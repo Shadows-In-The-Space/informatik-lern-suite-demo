@@ -1,0 +1,52 @@
+{
+  "title": "MySQL- / SQL-Trainer – Quiz",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "question": "Du möchtest ALLE Schul-AGs anzeigen – auch die leere Schach-AG mit 0 Anmeldungen. Welcher JOIN ist richtig?",
+      "answerOptions": [
+        { "text": "FROM AG LEFT JOIN Anmeldung ON AG.id = Anmeldung.ag_id", "isCorrect": true, "rationale": "Richtig: LEFT JOIN behält jede AG aus der linken Tabelle, auch ohne Anmeldung (NULL)." },
+        { "text": "FROM AG INNER JOIN Anmeldung ON AG.id = Anmeldung.ag_id", "isCorrect": false, "rationale": "Bei INNER JOIN fällt die leere Schach-AG komplett weg!" }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Warum funktioniert „WHERE COUNT(*) >= 2“ in SQL nicht?",
+      "answerOptions": [
+        { "text": "Weil WHERE noch VOR GROUP BY ausgeführt wird – Gruppen filtert man mit HAVING.", "isCorrect": true, "rationale": "Genau: Erst GROUP BY, danach HAVING COUNT(*) >= 2." },
+        { "text": "Weil SQL keine Zahlen größer als 1 vergleichen kann.", "isCorrect": false, "rationale": "Es liegt ausschließlich an der Ausführungsreihenfolge der SQL-Pipeline." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Du führst nach BEGIN ein falsches UPDATE aus. Welcher Befehl stellt den alten Zustand sauber wieder her?",
+      "answerOptions": [
+        { "text": "ROLLBACK;", "isCorrect": true, "rationale": "ROLLBACK verwirft alle noch nicht bestätigten Änderungen der laufenden Transaktion." },
+        { "text": "COMMIT;", "isCorrect": false, "rationale": "COMMIT würde den Fehler dauerhaft festschreiben!" }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Eine Datenbank lehnt INSERT INTO Anmeldung (schueler_id, ag_id) VALUES (1, 99) ab. Warum?",
+      "answerOptions": [
+        { "text": "Der Fremdschlüssel (FOREIGN KEY) schützt vor einer nicht existierenden AG-ID 99.", "isCorrect": true, "rationale": "Referenzielle Integrität verhindert kaputte Verknüpfungen." },
+        { "text": "Weil Zahlen über 50 in MySQL verboten sind.", "isCorrect": false, "rationale": "Die ID 99 fehlt in der Eltern-Tabelle AG." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Wie prüfst du, ob MySQL für eine WHERE-Suche deinen neuen Index statt eines Full Table Scans nutzt?",
+      "answerOptions": [
+        { "text": "Mit EXPLAIN SELECT ...", "isCorrect": true, "rationale": "EXPLAIN zeigt genau, ob ein Index genutzt wird." },
+        { "text": "Mit ORDER BY ...", "isCorrect": false, "rationale": "ORDER BY sortiert nur das Ergebnis." }
+      ]
+    },
+    {
+      "type": "short_answer",
+      "question": "Erkläre kurz den Unterschied zwischen WHERE und HAVING am Alltagsbild „Äpfel und Körbe“.",
+      "grading": {
+        "modelAnswer": "WHERE sortiert einzelne Äpfel (Zeilen) aus, bevor sie in Körbe (GROUP BY) gepackt werden. HAVING filtert anschließend nur ganze Körbe (Gruppen), z. B. Körbe mit mindestens 2 Äpfeln."
+      }
+    }
+  ]
+}

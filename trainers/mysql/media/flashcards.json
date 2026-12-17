@@ -1,0 +1,13 @@
+{
+  "title": "MySQL- / SQL-Trainer – Lernkarten",
+  "cards": [
+    { "front": "In welcher Reihenfolge führt MySQL eine SELECT-Abfrage intern wirklich aus?", "back": "FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT." },
+    { "front": "Was unterscheidet INNER JOIN von LEFT JOIN?", "back": "INNER JOIN liefert nur Zeilen mit Partner auf beiden Seiten. LEFT JOIN behält ALLE Zeilen der linken Tabelle (ohne Partner steht rechts NULL)." },
+    { "front": "Wann nutzt man WHERE und wann HAVING?", "back": "WHERE filtert einzelne Zeilen VOR dem Gruppieren. HAVING filtert ganze Gruppen NACH GROUP BY (z. B. HAVING COUNT(*) >= 2)." },
+    { "front": "Was garantiert ein Primärschlüssel (PRIMARY KEY)?", "back": "Er identifiziert jede Tabellenzeile eindeutig – kein Wert darf doppelt oder NULL sein." },
+    { "front": "Wovor schützt ein Fremdschlüssel (FOREIGN KEY)?", "back": "Er verhindert ungültige Verweise („Waisen-Datensätze“), z. B. eine Anmeldung für eine AG-ID 99, die gar nicht existiert." },
+    { "front": "Wofür stehen BEGIN, COMMIT und ROLLBACK?", "back": "Sie bilden eine Transaktion (Alles-oder-Nichts): COMMIT speichert alle Schritte dauerhaft, ROLLBACK macht alles seit BEGIN rückgängig." },
+    { "front": "Was bewirkt ein Index (CREATE INDEX) in einer großen Tabelle?", "back": "Er legt ein sortiertes Stichwortverzeichnis an, sodass MySQL per Index-Lookup springt statt jede einzelne Zeile (Full Table Scan) zu lesen." },
+    { "front": "Wozu dient der Befehl EXPLAIN vor einer SELECT-Abfrage?", "back": "Er zeigt den Ausführungsplan der Datenbank – z. B. ob ein langsamer Full Table Scan oder ein schneller Index genutzt wird." }
+  ]
+}

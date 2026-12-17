@@ -1,0 +1,11 @@
+{
+  "title": "Agentic Coding & Harnesses Lernkarten",
+  "cards": [
+    { "front": "Was unterscheidet einen Agent Harness von einem reinen Sprachmodell?", "back": "Das Modell schlägt Schritte vor – der Harness (z. B. OpenCode, Hermes) führt Werkzeuge aus, erzwingt Sandbox-Rechte, überwacht das Schrittbudget und protokolliert alles." },
+    { "front": "Warum startet man eine Bug-Analyse im Read-Only- oder Plan-Modus?", "back": "Damit der Agent zuerst sicher Dateien lesen und die Ursache verstehen kann, ohne versehentlich (oder durch Prompt Injection) Dateien zu überschreiben." },
+    { "front": "Wofür steht MCP (Model Context Protocol)?", "back": "Für eine genormte Schnittstelle („USB-C für KI-Werkzeuge“), über die Agenten externe Tools und Datenquellen anbinden." },
+    { "front": "Wie unterscheidet sich ein Skill (SKILL.md) von Rules (AGENTS.md)?", "back": "Rules (AGENTS.md) gelten als dauerhafte Hausordnung für das ganze Projekt. Ein Skill (SKILL.md) ist eine gezielte Schritt-für-Schritt-Anleitung für eine bestimmte wiederkehrende Aufgabe." },
+    { "front": "Was gehört in eine saubere Übergabe an Hermes oder das Team?", "back": "1. Gefundene Ursache, 2. Minimaler Diff, 3. Grüner Test-Nachweis und 4. Sicherheits-/Risikohinweise." },
+    { "front": "Warum reicht eine höfliche Prompt-Bitte („Bitte lösche nichts“) als Sicherheitsgrenze nicht aus?", "back": "Prompts können durch geschickte indirekte Prompt Injections umgangen werden. Harte Schreib-, Shell- und Netzwerkgrenzen muss die technische Sandbox erzwingen!" }
+  ]
+}

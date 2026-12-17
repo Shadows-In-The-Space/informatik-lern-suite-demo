@@ -1,0 +1,689 @@
+{
+  "title": "Linux Karteikarten",
+  "cards": [
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Was zeigt der Befehl `pwd` im Linux-Terminal an?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Den exakten aktuellen Standort als absoluten Pfad (Print Working Directory)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welche Parameter-Kombination bei `ls` zeigt sowohl versteckte Dateien als auch ausführliche Details (Rechte, Besitzer, Größe) an?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`ls -la` (oder `ls -a -l`). Das Flag `-a` zeigt versteckte Dateien, `-l` die ausführliche Liste."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Mit welchem Befehl springst du von jedem beliebigen Ort direkt zurück in deinen persönlichen Home-Ordner?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Mit `cd ~` oder einfach nur `cd`."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Was bewirkt der Befehl `tree` im Terminal?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Er zeichnet die Ordner- und Dateistruktur als übersichtlichen Text-Baum im Terminal."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Warum nutzt man beim Erstellen verschachtelter Ordnerpfade (z. B. `urlaub/2026/fotos`) den Befehl `mkdir -p` statt `mkdir`?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Weil die Option `-p` fehlende Zwischenordner automatisch mitbaut, sodass der Befehl ohne Fehler durchläuft."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welche zwei Funktionen erfüllt der Befehl `touch <dateiname>`?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "1. Erstellt sofort eine neue, leere Datei.\n2. Aktualisiert den Zeitstempel einer bereits existierenden Datei."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welche Option ist beim Kopieren eines gesamten Ordners mit Inhalt mittels `cp` zwingend erforderlich?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Die Option `-r` (rekursiv), beispielsweise `cp -r bilder/ projekte/backup/`."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welche zwei unterschiedlichen Aufgaben erfüllt der Befehl `mv`?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "1. Verschieben einer Datei in einen anderen Ordner (`mv todo.txt archiv/`).\n2. Umbenennen einer Datei im selben Ordner (`mv alt.txt neu.txt`)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Worin unterscheidet sich der Befehl `rmdir` vom Befehl `rm -r` beim Löschen?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`rmdir` löscht einen Ordner nur, wenn er komplett leer ist. `rm -r` löscht den Ordner inklusive aller darin enthaltenen Dateien und Unterordner."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welcher Befehl gibt den gesamten Inhalt einer Textdatei direkt im Terminal aus?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Der Befehl `cat` (mit der Option `-n` wird zusätzlich jede Zeile nummeriert)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Wie unterscheiden sich die Befehle `head` und `tail` bei der Inspektion von Dateien?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`head` zeigt den Anfang (die ersten Zeilen) einer Datei, während `tail` das Ende (die neuesten Zeilen) ausgibt."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Was macht der Befehl `echo \"Hallo Welt\"` im Terminal?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Er gibt den in Anführungszeichen angegebenen Text direkt im Terminal auf dem Bildschirm aus."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welcher Befehl wird verwendet, um eine Datei nach bestimmten Textzeilen mit einem Suchwort zu filtern?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Der Befehl `grep` (z. B. `grep ERROR logs/server.log`)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welche Funktion erfüllen die Flags `-i` und `-n` beim Suchbefehl `grep`?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`-i` ignoriert Groß- und Kleinschreibung beim Suchen, `-n` zeigt die dazugehörigen Zeilennummern an."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welcher Befehl durchsucht einen ganzen Ordnerbaum gezielt nach Dateinamen oder Dateitypen?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Der Befehl `find` (z. B. `find . -name \"*.txt\" -type f`)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Was zählt der Befehl `wc -l datei.txt`?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Er zählt die Gesamtzahl der Zeilen in der angegebenen Datei (`-l` steht für Lines)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Warum muss vor dem Einsatz von `uniq` zum Entfernen doppelter Zeilen meist der Befehl `sort` ausgeführt werden?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Weil `uniq` nur direkt aufeinanderfolgende doppelte Zeilen entfernt. `sort` sortiert identische Zeilen erst untereinander."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welcher Befehl wird genutzt, um Datei-Berechtigungen unter Linux zu verändern?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Der Befehl `chmod` (Change Mode), z. B. `chmod +x start.sh` oder `chmod 644 notiz.txt`."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welcher Befehl gibt den Namen des aktuell angemeldeten Benutzers aus?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Der Befehl `whoami`."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Wie lässt sich im Terminal eine Historie aller zuletzt eingegebenen Befehle aufrufen?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Mit dem Befehl `history` (oder alternativ durch Drücken der Pfeiltaste nach oben)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welcher Befehl öffnet das Handbuch zu einem bestimmten Linux-Befehl?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Der Befehl `man` gefolgt vom Befehlsnamen (z. B. `man cp` oder `man grep`)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Was bewirkt der Befehl `clear` im Terminal?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Er säubert das Terminal-Fenster und schiebt die Anzeige nach oben (löscht dabei aber keine Dateien)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Was bedeuten die Symbole `/` und `~` im Linux-Dateisystem?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`/` ist das Wurzelverzeichnis (Root, der oberste Eingang des Systems).\n`~` ist das persönliche Home-Verzeichnis des Benutzers."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Was bedeuten der einzelne Punkt `.` und der Doppelpunkt `..` bei Pfadangaben?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`.` steht für den aktuellen Ordner („genau hier“).\n`..` steht für den Elternordner („eine Ebene höher“)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Woran unterscheidet man einen absoluten Pfad von einem relativen Pfad?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Ein absoluter Pfad beginnt immer mit `/` (z. B. `/home/alex/projekte`). Ein relativer Pfad beginnt OHNE `/` (z. B. `projekte/webapp`)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Wie funktioniert die Pipe `|` im Linux-Terminal?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Sie leitet die Ausgabe des linken Befehls als direkte Eingabe an den rechten Befehl weiter (z. B. `grep ERROR log.txt | wc -l`)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Was ist der Unterschied zwischen den Umleitungszeichen `>` und `>>`?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`>` überschreibt den bestehenden Inhalt einer Datei. `>>` hängt den neuen Text sicher unten an die Datei an."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Wie kennzeichnet Linux versteckte Dateien und wie macht man sie im Terminal sichtbar?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Versteckte Dateien beginnen mit einem Punkt (z. B. `.geheim.txt`). Sie werden mit dem Befehl `ls -a` sichtbar gemacht."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welche Zahlenwerte haben die Rechte $r$ (Read), $w$ (Write) und $x$ (Execute) beim Berechtigungssystem?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Read ($r$) = $4$, Write ($w$) = $2$, Execute ($x$) = $1$."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welche Rechte werden mit dem Befehl `chmod 644 datei.txt` gesetzt?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Besitzer erhält Lesen & Schreiben ($4+2=6$). Gruppe und Andere erhalten nur Leserechte ($4$). Rechteansicht: `rw-r--r--`."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welche Rechte werden mit `chmod 755 start.sh` vergeben?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Besitzer erhält Vollzugriff ($4+2+1=7$). Gruppe und Andere erhalten Lesen & Ausführen ($4+1=5$). Macht ein Skript ausführungssicher."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Worin unterscheiden sich `tar` und Kompressionsprogramme wie `gzip`, `bzip2` oder `xz`?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`tar` (Umzugskarton) bündelt viele Dateien und Ordner in einer `.tar`-Datei, schrumpft sie aber allein nicht. `gzip`, `bzip2` und `xz` (Vakuumbeutel) komprimieren jeweils eine einzelne Datei."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Wofür stehen die häufigsten `tar`-Flags `-c`, `-x`, `-t`, `-v`, `-f` und `-C`?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`-c` = create (erstellen), `-x` = extract (entpacken), `-t` = list/test (Inhalt anzeigen), `-v` = verbose (Fortschritt anzeigen), `-f` = file (Archivname folgt direkt!), `-C` = Zielordner fürs Entpacken."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welche `tar`-Kompressionsflags gehören zu `.tar.gz`, `.tar.bz2` und `.tar.xz`?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`-z` nutzt `gzip` (`.tar.gz`, schnell), `-j` nutzt `bzip2` (`.tar.bz2`, kompakt) und `-J` (großes J!) nutzt `xz` (`.tar.xz`, maximale Kompression)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Was bewirkt die Option `-k` bei `gzip`, `bzip2` oder `xz`?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`-k` (keep) behält die Originaldatei zusätzlich zur komprimierten Datei. Ohne `-k` wird das Original durch die `.gz`/`.bz2`/`.xz`-Datei ersetzt."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Wie prüfst du den Inhalt eines `.tar.bz2`-Archivs gefahrlos, ohne es sofort zu entpacken?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Mit `tar -tjvf archiv.tar.bz2` (oder allgemein `tar -tf archiv`). So siehst du vorab, welche Ordner und Dateien im Archiv liegen."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Wann nutzt man `zip -r` / `unzip` statt `tar`?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Für den plattformübergreifenden Austausch mit Windows- und macOS-Nutzern. `zip -r` packt und komprimiert in einem Schritt; mit `unzip -l` listest du den Inhalt auf."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Warum schrumpfen `.jpg`-, `.png`- oder `.mp4`-Dateien beim Komprimieren mit `gzip` oder `xz` kaum?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Weil Bild-, Audio- und Videoformate bereits intern komprimiert sind. Textdateien und Server-Logs dagegen lassen sich oft um 70–90 % verkleinern."
+          }
+        ]
+      }
+    }
+  ]
+}

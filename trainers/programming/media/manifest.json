@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "trainerId": "programming",
+  "title": "Programmier- & Algorithmen-Trainer (IHK FIAE)",
+  "practiceLabel": "🧠 Praxis (Algorithmen-Labor & 12 Quests)",
+  "sheetTabLabel": "📄 Algorithmen-Spickzettel",
+  "tipText": "Erst PAP/Struktogramm, Arrays, Bubblesort & A* anschauen, dann im Labor Schritt für Schritt testen!",
+  "media": {
+    "video": {
+      "status": "included",
+      "file": "erklaervideo.mp4",
+      "title": "Erklärvideo: Programmieren & Algorithmen (IHK)",
+      "description": "PAP & Struktogramm, Call-by-Value vs. Reference, Arrays ab 0, Stack/Queue/BST, Bubblesort & A-Stern (f=g+h).",
+      "downloadName": "Programmierung_Erklaervideo.mp4"
+    },
+    "audio": {
+      "status": "included",
+      "file": "podcast.m4a",
+      "title": "Lern-Podcast: Algorithmen einfach erklärt",
+      "description": "Lockerer Lern-Podcast über Schreibtischtest, temp-Tausch, Big-O-Laufzeit und A*-Wegsuche.",
+      "downloadName": "Programmierung_Podcast.m4a"
+    },
+    "poster": {
+      "status": "pending",
+      "file": "infoblatt_poster.png",
+      "title": "Algorithmen & IHK Spickzettel-Poster",
+      "downloadName": "Programmierung_Infoblatt_Poster.png"
+    },
+    "sheet": {
+      "status": "included",
+      "file": "infoblatt_programming.md",
+      "title": "Algorithmen- & IHK-Spickzettel",
+      "downloadName": "Programmierung_Infoblatt.md"
+    },
+    "flashcards": {
+      "status": "included",
+      "file": "flashcards.json",
+      "title": "Algorithmen Lernkarten"
+    },
+    "quiz": {
+      "status": "included",
+      "file": "quiz.json",
+      "title": "Programmierung & Algorithmen Quiz"
+    },
+    "mindmap": {
+      "status": "included",
+      "file": "mindmap.json",
+      "title": "Algorithmen Guide"
+    }
+  }
+}

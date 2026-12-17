@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "trainerId": "mysql",
+  "title": "MySQL- & SQL-Trainer",
+  "practiceLabel": "🗄️ Praxis (SQL-Pipeline & 8 Quests)",
+  "sheetTabLabel": "📄 SQL-Spickzettel",
+  "tipText": "Erst SQL-Pipeline, INNER vs. LEFT JOIN & ACID anschauen, dann direkt SQL abfeuern!",
+  "media": {
+    "video": {
+      "status": "included",
+      "file": "erklaervideo.mp4",
+      "title": "Erklärvideo: SQL & Datenbanken verstehen",
+      "description": "Schul-AGs Tabellen, PK/FK, SQL-Pipeline, INNER vs. LEFT JOIN, WHERE vs. HAVING, ACID & Indizes.",
+      "downloadName": "MySQL_Erklaervideo.mp4"
+    },
+    "audio": {
+      "status": "included",
+      "file": "podcast.m4a",
+      "title": "Lern-Podcast: Das SQL-Fließband",
+      "description": "Verständlicher Lern-Podcast über relationale Tabellen, JOIN-Fallen, Transaktionen & EXPLAIN.",
+      "downloadName": "MySQL_Podcast.m4a"
+    },
+    "poster": {
+      "status": "pending",
+      "file": "infoblatt_poster.png",
+      "title": "MySQL & SQL Spickzettel-Poster",
+      "downloadName": "MySQL_Infoblatt_Poster.png"
+    },
+    "sheet": {
+      "status": "included",
+      "file": "infoblatt_mysql.md",
+      "title": "SQL-Spickzettel",
+      "downloadName": "MySQL_Infoblatt.md"
+    },
+    "flashcards": {
+      "status": "included",
+      "file": "flashcards.json",
+      "title": "SQL Lernkarten"
+    },
+    "quiz": {
+      "status": "included",
+      "file": "quiz.json",
+      "title": "MySQL & SQL Quiz"
+    },
+    "mindmap": {
+      "status": "included",
+      "file": "mindmap.json",
+      "title": "MySQL & SQL Guide"
+    }
+  }
+}

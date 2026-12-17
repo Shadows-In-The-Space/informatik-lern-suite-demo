@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "trainerId": "git",
+  "title": "Git-Trainer",
+  "practiceLabel": "🌿 Praxis (Git-Sandbox & 8 Quests)",
+  "sheetTabLabel": "📄 Git-Befehls-Spickzettel",
+  "tipText": "Erst die 4 Zonen (Werkbank bis Cloud) anschauen, dann direkt im Commit-Graph üben!",
+  "media": {
+    "video": {
+      "status": "included",
+      "file": "erklaervideo.mp4",
+      "title": "Erklärvideo: Git ohne Angst verstehen",
+      "description": "Werkbank, Versandkarton (Staging), Tresor (Commit), Branches, Merge-Konflikte & Remote einfach erklärt.",
+      "downloadName": "Git_Erklaervideo.mp4"
+    },
+    "audio": {
+      "status": "included",
+      "file": "podcast.m4a",
+      "title": "Lern-Podcast: Von der Werkbank in die Cloud",
+      "description": "Alltagsnaher Audio-Podcast zu git add, commit, switch, merge, revert vs. reset und push/pull.",
+      "downloadName": "Git_Podcast.m4a"
+    },
+    "poster": {
+      "status": "pending",
+      "file": "infoblatt_poster.png",
+      "title": "Git Spickzettel-Poster",
+      "downloadName": "Git_Infoblatt_Poster.png"
+    },
+    "sheet": {
+      "status": "included",
+      "file": "infoblatt_git.md",
+      "title": "Git-Spickzettel & 4 Zonen",
+      "downloadName": "Git_Infoblatt.md"
+    },
+    "flashcards": {
+      "status": "included",
+      "file": "flashcards.json",
+      "title": "Git Lernkarten"
+    },
+    "quiz": {
+      "status": "included",
+      "file": "quiz.json",
+      "title": "Git-Quiz"
+    },
+    "mindmap": {
+      "status": "included",
+      "file": "mindmap.json",
+      "title": "Git Guide"
+    }
+  }
+}

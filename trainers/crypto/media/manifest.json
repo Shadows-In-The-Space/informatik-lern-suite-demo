@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "trainerId": "crypto",
+  "title": "Kryptografie-Trainer (IT-Sicherheit & IHK)",
+  "practiceLabel": "🔐 Praxis (Krypto-Labor & 10 Quests)",
+  "sheetTabLabel": "📄 Krypto-Spickzettel",
+  "tipText": "Erst AES, RSA, Diffie-Hellman, SHA-256 & TLS verstehen, dann im Krypto-Labor testen!",
+  "media": {
+    "video": {
+      "status": "included",
+      "file": "erklaervideo.mp4",
+      "title": "Erklärvideo: Kryptografie & HTTPS einfach erklärt",
+      "description": "Schutzziele (CIA), AES ECB vs. CBC, Briefkasten-RSA, Diffie-Hellman Farbmischen, SHA-256 + Salt & TLS.",
+      "downloadName": "Kryptografie_Erklaervideo.mp4"
+    },
+    "audio": {
+      "status": "included",
+      "file": "podcast.m4a",
+      "title": "Lern-Podcast: Geheimnisse, Siegel & HTTPS",
+      "description": "Anschaulicher Lern-Podcast über symmetrische/asymmetrische Verfahren, Digitale Signaturen und Zertifikate.",
+      "downloadName": "Kryptografie_Podcast.m4a"
+    },
+    "poster": {
+      "status": "pending",
+      "file": "infoblatt_poster.png",
+      "title": "Kryptografie Spickzettel-Poster",
+      "downloadName": "Kryptografie_Infoblatt_Poster.png"
+    },
+    "sheet": {
+      "status": "included",
+      "file": "infoblatt_crypto.md",
+      "title": "Kryptografie- & IHK-Spickzettel",
+      "downloadName": "Kryptografie_Infoblatt.md"
+    },
+    "flashcards": {
+      "status": "included",
+      "file": "flashcards.json",
+      "title": "Kryptografie Lernkarten"
+    },
+    "quiz": {
+      "status": "included",
+      "file": "quiz.json",
+      "title": "Kryptografie & IT-Sicherheit Quiz"
+    },
+    "mindmap": {
+      "status": "included",
+      "file": "mindmap.json",
+      "title": "Kryptografie Guide"
+    }
+  }
+}

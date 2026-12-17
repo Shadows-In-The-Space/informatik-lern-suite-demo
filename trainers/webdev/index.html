@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Webentwicklung-Trainer – HTML, CSS, JS &amp; Bootstrap Sandbox</title>
+  <link rel="stylesheet" href="../../shared/styles_base.css" />
+  <link rel="stylesheet" href="../../shared/layout.css" />
+  <link rel="stylesheet" href="../../shared/theory.css" />
+  <link rel="stylesheet" href="css/webdev.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a href="../../index.html" class="hub-link">🏠 Hub</a>
+      <span class="brand-badge web-badge">&lt;/&gt;</span>
+      <div>
+        <h1>Webentwicklung-Trainer</h1>
+        <p class="subtitle">HTML (Skelett) · CSS (Design) · Bootstrap (12-Spalten-Grid) · JS (DOM-Events) – 100 % offline &amp; isoliert</p>
+      </div>
+    </div>
+
+    <div class="layer-toggles" id="layer-toggles">
+      <button type="button" id="tog-css" class="btn btn-mini-accent">🎨 CSS: An</button>
+      <button type="button" id="tog-bs" class="btn btn-mini-accent">🧱 Bootstrap: An</button>
+      <button type="button" id="tog-js" class="btn btn-mini-accent">⚡ JS: An</button>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="btn-tour" class="btn btn-tour">🎓 Tour: An</button>
+      <button id="btn-glossary" class="btn">📖 Begriffe</button>
+      <button id="btn-reset" class="btn btn-danger-ghost">↺ Reset</button>
+    </div>
+  </header>
+
+  <aside class="tour-bar" id="tour-bar" aria-live="polite">
+    <div class="tour-left">
+      <div class="tour-meta">
+        <span class="tour-step-pill" id="tour-step-pill">Schritt 1 / 4</span>
+        <span class="tour-badge" id="tour-badge"></span>
+        <strong class="tour-title" id="tour-title"></strong>
+      </div>
+      <p class="tour-text" id="tour-text"></p>
+      <p class="tour-why" id="tour-why"></p>
+    </div>
+    <div class="tour-controls">
+      <button type="button" id="tour-demo" class="btn btn-mini-accent" hidden>▶ Live vorführen</button>
+      <button type="button" id="tour-prev" class="btn btn-mini">← Zurück</button>
+      <button type="button" id="tour-next" class="btn btn-primary btn-mini">Weiter →</button>
+      <button type="button" id="tour-close" class="btn btn-mini">✕ Aus</button>
+    </div>
+  </aside>
+
+  <main class="web-main" id="web-main">
+    <!-- LEFT: HTML / CSS / JS Editor + Snippets + Quests -->
+    <section class="pane" id="web-left-pane">
+      <div class="subpanel web-editor-panel" id="web-editor-panel">
+        <div class="panel-header">
+          <div class="editor-tabs" id="editor-tabs">
+            <button type="button" class="ed-tab active" data-tab="html">🦴 HTML</button>
+            <button type="button" class="ed-tab" data-tab="css">🎨 CSS</button>
+            <button type="button" class="ed-tab" data-tab="js">⚡ JavaScript</button>
+          </div>
+          <div class="snippets-bar" id="snippets-bar"></div>
+        </div>
+
+        <textarea id="code-editor" class="code-editor" spellcheck="false"></textarea>
+      </div>
+
+      <div class="quests-wrap" id="web-quests-panel">
+        <div class="panel-header">
+          <span>🎯 Webdev-Lernpfad (8 Quests)</span>
+          <span class="quest-progress" id="quest-progress">0 / 8 erledigt</span>
+        </div>
+        <div class="quests-list" id="quests-list"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Safe Sandboxed Preview + Box Model + Live DOM Tree + Console -->
+    <section class="pane" id="web-right-pane">
+      <div class="subpanel web-preview-panel" id="web-preview-panel">
+        <div class="panel-header" id="viewport-controls">
+          <span>🖥️ Isolierte Live-Vorschau (<span id="vp-width-lbl">100%</span>)</span>
+          <div class="vp-actions">
+            <button type="button" class="btn btn-mini" data-vp="375">📱 Handy (375px)</button>
+            <button type="button" class="btn btn-mini" data-vp="768">📲 Tablet (768px)</button>
+            <button type="button" class="btn btn-mini" data-vp="100%">🖥️ Desktop</button>
+            <button type="button" id="tog-grid" class="btn btn-mini"># 12-Spalten-Grid</button>
+            <button type="button" id="tog-box" class="btn btn-mini">📦 Box-Model</button>
+            <button type="button" id="btn-kill-reload" class="btn btn-mini btn-danger-ghost" title="Endlosschleife stoppen & Sandbox neu laden">⏹ Stopp/Reload</button>
+          </div>
+        </div>
+
+        <div class="preview-wrap" id="preview-wrap">
+          <div class="preview-frame-shell" id="preview-shell"></div>
+        </div>
+
+        <!-- Box-Model Live Inspector Readout -->
+        <div class="box-readout" id="box-readout">
+          📦 Box-Model: Aktiviere „📦 Box-Model“ und fahre über ein Element in der Vorschau, um Margin / Border / Padding / Größe zu messen.
+        </div>
+      </div>
+
+      <!-- Bottom Split: Live DOM Tree + JS Event/Console Log -->
+      <div class="inspect-split" id="web-inspect-panel">
+        <div class="dom-panel" id="dom-panel">
+          <div class="panel-header">
+            <span>🌳 Live-DOM-Baum</span>
+            <span class="pill" id="dom-count">0 Knoten</span>
+          </div>
+          <div class="dom-tree" id="dom-tree"></div>
+        </div>
+
+        <div class="js-panel" id="js-panel">
+          <div class="panel-header">
+            <span>⚡ JS-Events &amp; Konsole</span>
+            <button type="button" id="btn-clear-con" class="btn btn-mini">Leeren</button>
+          </div>
+          <div class="js-console" id="js-console"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="glossary-modal" class="modal">
+    <div class="modal-box glossary-box">
+      <div class="glossary-head">
+        <h2>📖 Webdev-Begriffe einfach erklärt</h2>
+        <button type="button" id="gloss-close" class="btn btn-mini">✕ Schließen</button>
+      </div>
+      <div class="glossary-grid" id="glossary-grid"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

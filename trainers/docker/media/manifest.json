@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "trainerId": "docker",
+  "title": "Docker-Trainer",
+  "practiceLabel": "🐳 Praxis (Container-Hafen & 8 Quests)",
+  "sheetTabLabel": "📄 Docker-Spickzettel",
+  "tipText": "Erst Dockerfile, Layer-Cache, Ports & Volumes verstehen, dann im Container-Hafen bauen!",
+  "media": {
+    "video": {
+      "status": "included",
+      "file": "erklaervideo.mp4",
+      "title": "Erklärvideo: Docker & Container verstehen",
+      "description": "Container vs. VM, Dockerfile, Layer-Cache, Port-Mapping (-p), Volumes (-v) & Compose leicht erklärt.",
+      "downloadName": "Docker_Erklaervideo.mp4"
+    },
+    "audio": {
+      "status": "included",
+      "file": "podcast.m4a",
+      "title": "Lern-Podcast: Der Docker-Hafen",
+      "description": "Lockerer Lern-Podcast über Images, Container, Port-Tunnel, persistente Volumes und Compose.",
+      "downloadName": "Docker_Podcast.m4a"
+    },
+    "poster": {
+      "status": "pending",
+      "file": "infoblatt_poster.png",
+      "title": "Docker Spickzettel-Poster",
+      "downloadName": "Docker_Infoblatt_Poster.png"
+    },
+    "sheet": {
+      "status": "included",
+      "file": "infoblatt_docker.md",
+      "title": "Docker-Spickzettel",
+      "downloadName": "Docker_Infoblatt.md"
+    },
+    "flashcards": {
+      "status": "included",
+      "file": "flashcards.json",
+      "title": "Docker Lernkarten"
+    },
+    "quiz": {
+      "status": "included",
+      "file": "quiz.json",
+      "title": "Docker-Quiz"
+    },
+    "mindmap": {
+      "status": "included",
+      "file": "mindmap.json",
+      "title": "Docker Guide"
+    }
+  }
+}

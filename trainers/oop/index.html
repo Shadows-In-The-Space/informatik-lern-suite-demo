@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OOP Fahrzeug-Fabrik – Klassen &amp; Vererbung visuell lernen</title>
+  <link rel="stylesheet" href="../../shared/styles_base.css" />
+  <link rel="stylesheet" href="../../shared/layout.css" />
+  <link rel="stylesheet" href="../../shared/theory.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a href="../../index.html" class="hub-link" title="Zurück zum Informatik Lern-Suite Portal">🏠 Hub</a>
+      <span class="brand-badge">OOP</span>
+      <div>
+        <h1>OOP Fahrzeug-Fabrik</h1>
+        <p class="subtitle">Klassen, Objekte, Vererbung, Override, super(), Kapselung &amp; Polymorphie visuell erleben</p>
+      </div>
+    </div>
+
+    <div class="color-legend" id="color-legend">
+      <button type="button" class="leg leg-inh" data-gloss="vererbung" title="Klicken fuer Erklaerung: Vererbung">⬜ Geerbt</button>
+      <button type="button" class="leg leg-new" data-gloss="attribut" title="Klicken fuer Erklaerung: Neue Attribute/Methoden">🟩 Neu</button>
+      <button type="button" class="leg leg-ovr" data-gloss="override" title="Klicken fuer Erklaerung: Override">🟧 Override ⚡</button>
+      <button type="button" class="leg leg-priv" data-gloss="kapselung" title="Klicken fuer Erklaerung: Kapselung">🔒 Privat</button>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="btn-tour" class="btn btn-tour" title="Gefuehrte Anfaenger-Tour ein- oder ausschalten">🎓 Tour: An</button>
+      <button id="btn-glossary" class="btn" title="Alle OOP-Fachbegriffe einfach erklaert">📖 Begriffe</button>
+      <button id="btn-new-class" class="btn btn-primary">+ Eigene Klasse</button>
+      <button id="btn-undo" class="btn" disabled>↶ Undo</button>
+      <button id="btn-reset" class="btn btn-danger-ghost">↺ Reset</button>
+    </div>
+  </header>
+
+  <!-- INTERACTIVE GUIDED TOUR BAR (toggleable ON/OFF anytime) -->
+  <aside class="tour-bar" id="tour-bar" aria-live="polite">
+    <div class="tour-left">
+      <div class="tour-meta">
+        <span class="tour-step-pill" id="tour-step-pill">Schritt 1 / 9</span>
+        <span class="tour-badge" id="tour-badge">Ueberblick</span>
+        <strong class="tour-title" id="tour-title"></strong>
+      </div>
+      <p class="tour-text" id="tour-text"></p>
+      <p class="tour-why" id="tour-why"></p>
+    </div>
+    <div class="tour-controls">
+      <button type="button" id="tour-demo" class="btn btn-mini-accent" hidden>▶ Live vorfuehren</button>
+      <button type="button" id="tour-prev" class="btn btn-mini">← Zurueck</button>
+      <button type="button" id="tour-next" class="btn btn-primary btn-mini">Weiter →</button>
+      <button type="button" id="tour-close" class="btn btn-mini" title="Tour ausblenden (oben ueber 'Tour' jederzeit wieder einschaltbar)">✕ Aus</button>
+    </div>
+  </aside>
+
+  <main class="workspace" id="oop-workspace">
+    <!-- LEFT: Interactive Class Hierarchy Tree + Blueprint Inspector -->
+    <section class="pane pane-left" id="oop-left-pane">
+      <div class="panel-header" id="oop-tree-header">
+        <span>📐 Bauplan-Stammbaum (Klassen &amp; Vererbung)</span>
+        <span class="pill" id="class-count-pill">14 Klassen</span>
+      </div>
+
+      <div class="tree-scroll" id="class-tree"></div>
+
+      <div class="blueprint-box" id="blueprint-detail"></div>
+    </section>
+
+    <!-- RIGHT: Living Garage / Test Track + Method Lookup Trace -->
+    <section class="pane pane-right" id="oop-right-pane">
+      <div class="panel-header" id="oop-garage-header">
+        <span>🏁 Garage &amp; Teststrecke (Lebendige Objekt-Instanzen)</span>
+        <div class="garage-actions">
+          <button id="btn-poly-start" class="btn btn-mini-accent" title="Polymorphie: ruft starten() auf allen Fahrzeugen gleichzeitig auf">
+            ▶ Alle starten!
+          </button>
+          <button id="btn-poly-honk" class="btn btn-mini" title="Polymorphie: ruft hupen() auf allen Fahrzeugen auf">
+            📣 Alle hupen
+          </button>
+          <button id="btn-poly-brake" class="btn btn-mini" title="Alle anhalten">
+            🛑 Alle bremsen
+          </button>
+        </div>
+      </div>
+
+      <div class="garage-grid" id="garage-grid"></div>
+
+      <!-- Animated Method Lookup / super() Trace -->
+      <div class="trace-panel" id="oop-trace-panel">
+        <div class="panel-header">
+          <span>🔎 Method-Lookup &amp; super()-Spur (Wie OOP Methoden findet)</span>
+          <span class="pill" id="trace-status">Warte auf Methodenaufruf…</span>
+        </div>
+        <div class="trace-steps" id="trace-steps">
+          <p class="muted">Rufe bei einem Fahrzeug rechts eine Methode auf (z. B. <code>starten()</code> oder <code>bremsen()</code>), um den Suchpfad durch den Stammbaum Schritt fuer Schritt zu sehen!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM DOCK: Live Code Mirror + Safe OOP Console + 8 Quests -->
+  <section class="bottom-dock" id="oop-bottom-dock">
+    <div class="dock-card">
+      <div class="panel-header">
+        <span>💻 Live-Code-Spiegel (<span id="code-class-name">Auto</span>)</span>
+        <div class="lang-tabs" id="lang-tabs">
+          <button type="button" class="cat-tab active" data-lang="python">Python</button>
+          <button type="button" class="cat-tab" data-lang="js">JavaScript</button>
+          <button type="button" class="cat-tab" data-lang="java">Java</button>
+          <button type="button" class="cat-tab" data-lang="csharp">C#</button>
+        </div>
+      </div>
+      <pre class="code-mirror" id="code-mirror"></pre>
+    </div>
+
+    <div class="dock-card">
+      <div class="panel-header">
+        <span>⌨️ Sichere OOP-Konsole (Python- &amp; JS-Stil)</span>
+        <span class="pill">help · alle.starten() · obj._tankstand = 999</span>
+      </div>
+      <div class="console-log" id="console-log"></div>
+      <form class="console-form" id="console-form" autocomplete="off">
+        <span class="console-prompt">&gt;&gt;&gt;</span>
+        <input
+          id="console-input"
+          class="console-input"
+          type="text"
+          spellcheck="false"
+          placeholder='z. B. c1 = Cabrio()  oder  c1.starten()  oder  alle.starten()'
+        />
+        <button type="submit" class="btn btn-primary">Run ↵</button>
+      </form>
+    </div>
+
+    <div class="dock-card">
+      <div class="panel-header">
+        <span>🎯 OOP-Lernpfad (8 Quests)</span>
+        <span class="quest-progress" id="quest-progress">0 / 8 erledigt</span>
+      </div>
+      <div class="quests-list" id="quests-list"></div>
+    </div>
+  </section>
+
+  <!-- MODAL: Visual Subclass Builder -->
+  <dialog id="class-modal" class="modal">
+    <form method="dialog" id="class-modal-form" class="modal-box">
+      <h2>🛠️ Eigene Unterklasse bauen</h2>
+      <p class="muted">Erstelle deine eigene Fahrzeug-Klasse – sie erbt automatisch alle Attribute &amp; Methoden der Elternklasse!</p>
+
+      <label class="field">
+        <span>Klassenname (Grossbuchstabe am Anfang)</span>
+        <input id="mc-name" type="text" placeholder="z. B. ElektroAuto oder Feuerwehrauto" required />
+      </label>
+
+      <label class="field">
+        <span>Erbt von (Elternklasse)</span>
+        <select id="mc-parent"></select>
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          <span>Neues Attribut (optional)</span>
+          <input id="mc-attr-name" type="text" placeholder="z. B. akkuProzent" />
+        </label>
+        <label class="field">
+          <span>Startwert</span>
+          <input id="mc-attr-val" type="text" placeholder="z. B. 100" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Eigenes starten()-Verhalten / Sound (Override ⚡, optional)</span>
+        <input id="mc-sound" type="text" placeholder="z. B. Summmm! Elektrisch & lautlos ⚡" />
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          <span>Standard-Lackfarbe</span>
+          <input id="mc-color" type="color" value="#06b6d4" />
+        </label>
+        <label class="field checkbox-field">
+          <input id="mc-super" type="checkbox" checked />
+          <span><code>super().starten()</code> zuerst aufrufen</span>
+        </label>
+      </div>
+
+      <div class="modal-err" id="mc-error"></div>
+
+      <div class="modal-actions">
+        <button type="button" id="mc-cancel" class="btn">Abbrechen</button>
+        <button type="submit" class="btn btn-primary">Klasse erstellen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL: Beginner OOP Glossary -->
+  <dialog id="glossary-modal" class="modal">
+    <div class="modal-box glossary-box">
+      <div class="glossary-head">
+        <h2>📖 OOP-Begriffe einfach erklaert</h2>
+        <button type="button" id="gloss-close" class="btn btn-mini">✕ Schliessen</button>
+      </div>
+      <p class="muted">Alle wichtigen Fachwoerter der Objektorientierten Programmierung mit Alltagsbeispiel und Bezug zu deiner Fahrzeug-App.</p>
+      <div class="glossary-grid" id="glossary-grid"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/ui/app.js"></script>
+</body>
+</html>

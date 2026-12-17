@@ -1,0 +1,13 @@
+{
+  "title": "Programmierung & Algorithmen (IHK) – Lernkarten",
+  "cards": [
+    { "front": "Bei welchem Index beginnt das allererste Element eines Arrays?", "back": "Immer bei Index 0! Ein Array mit 5 Elementen hat daher die gültigen Indizes 0 bis 4 (length - 1)." },
+    { "front": "Warum braucht der Dreieckstausch beim Bubblesort eine Hilfsvariable temp?", "back": "Wie beim Umfüllen von Cola und Fanta: Ohne drittes leeres Glas (temp) würde das erste Überschreiben den alten Wert sofort zerstören!" },
+    { "front": "Was unterscheidet PAP (DIN 66001) und Struktogramm (DIN 66261)?", "back": "PAP nutzt Symbole (Oval, Rechteck, Raute) verbunden durch Pfeile. Ein Struktogramm stapelt ineinander verschachtelte Bauklötze ohne Pfeile." },
+    { "front": "Was prüft man bei einem Schreibtischtest (Tracetabelle)?", "back": "Man geht den Algorithmus Schritt für Schritt von Hand durch und notiert nach jeder Zeile die aktuellen Werte aller Variablen." },
+    { "front": "Was ist der Unterschied zwischen Stack (LIFO) und Queue (FIFO)?", "back": "Stack = Pfannkuchen-Stapel (Last In, First Out: push/pop oben). Queue = Warteschlange (First In, First Out: hinten anstellen, vorne bedienen)." },
+    { "front": "Warum ist Binäre Suche O(log n) so viel schneller als lineare Suche O(n)?", "back": "In einer sortierten Liste halbiert jeder Vergleich den Suchbereich (wie beim Aufschlagen eines Wörterbuchs in der Mitte)." },
+    { "front": "Wofür stehen g, h und f beim A*-Algorithmus (A-Stern)?", "back": "g = bereits gelaufene Kosten vom Start, h = geschätzte Restkosten zum Ziel (Heuristik/Kompass), f = g + h (kleinstes f wird zuerst geprüft)." },
+    { "front": "Was bedeutet ein Off-by-One-Fehler bei Grenzwerten (z. B. >= 50 vs. > 50)?", "back": "Ein klassischer IHK-Bug an der Grenze: Bei „ab 50 € versandkostenfrei“ ist > 50 falsch für exakt 50 €, richtig ist >= 50!" }
+  ]
+}

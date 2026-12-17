@@ -1,0 +1,221 @@
+{
+  "name": "Programmier- & Algorithmen-Trainer (IHK FIAE)",
+  "children": [
+    {
+      "name": "1. Grundlagen",
+      "children": [
+        {
+          "name": "Variablen & Datentypen",
+          "children": [
+            {
+              "name": "int (Ganze Zahl)"
+            },
+            {
+              "name": "float/double (Kommazahl)"
+            },
+            {
+              "name": "string (Text)"
+            },
+            {
+              "name": "bool (Wahrheitswert)"
+            }
+          ]
+        },
+        {
+          "name": "Modulo (% Restwert)"
+        },
+        {
+          "name": "Darstellungsmittel",
+          "children": [
+            {
+              "name": "PAP (DIN 66001, Pfeile)"
+            },
+            {
+              "name": "Struktogramm (DIN 66261, Blöcke)"
+            }
+          ]
+        },
+        {
+          "name": "Schreibtischtest (Tracetabelle)"
+        }
+      ]
+    },
+    {
+      "name": "2. Funktionen & Rekursion",
+      "children": [
+        {
+          "name": "Funktion (Eingabe, Stack, Return)"
+        },
+        {
+          "name": "Übergabearten",
+          "children": [
+            {
+              "name": "Call-by-Value (Kopie)"
+            },
+            {
+              "name": "Call-by-Reference (Heap-Referenz)"
+            }
+          ]
+        },
+        {
+          "name": "Rekursion",
+          "children": [
+            {
+              "name": "Selbstaufruf"
+            },
+            {
+              "name": "Abbruchbedingung (Basisfall)"
+            },
+            {
+              "name": "Gefahr: Stack Overflow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Datenstrukturen & Suche",
+      "children": [
+        {
+          "name": "Array (0-Index, Index-Out-of-Bounds)"
+        },
+        {
+          "name": "2D-Matrix (Kinosaal, Schleifen)"
+        },
+        {
+          "name": "Suchalgorithmen",
+          "children": [
+            {
+              "name": "Lineare Suche (O(n))"
+            },
+            {
+              "name": "Binäre Suche (O(log n), sortiert)"
+            }
+          ]
+        },
+        {
+          "name": "IHK-Datenstrukturen",
+          "children": [
+            {
+              "name": "Stack (LIFO, DFS)"
+            },
+            {
+              "name": "Queue (FIFO, BFS)"
+            },
+            {
+              "name": "HashMap (Key-Value, O(1))"
+            },
+            {
+              "name": "Binärer Suchbaum (BST, In-Order)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Sortieren & Komplexität",
+      "children": [
+        {
+          "name": "Dreieckstausch (temp-Variable)"
+        },
+        {
+          "name": "Bubblesort",
+          "children": [
+            {
+              "name": "Best Case O(n) mit Flag"
+            },
+            {
+              "name": "Worst/Average Case O(n²)"
+            }
+          ]
+        },
+        {
+          "name": "Big-O-Hierarchie",
+          "children": [
+            {
+              "name": "O(1) konstant"
+            },
+            {
+              "name": "O(log n) logarithmisch"
+            },
+            {
+              "name": "O(n) linear"
+            },
+            {
+              "name": "O(n log n)"
+            },
+            {
+              "name": "O(n²) quadratisch"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Wegsuche (Pathfinding)",
+      "children": [
+        {
+          "name": "A-Stern (A*)",
+          "children": [
+            {
+              "name": "f(n) = g(n) + h(n)"
+            },
+            {
+              "name": "g(n): Bisherige Wegkosten"
+            },
+            {
+              "name": "h(n): Heuristik (Restdistanz)"
+            },
+            {
+              "name": "Open List & Closed List"
+            }
+          ]
+        },
+        {
+          "name": "Vergleichs-Algorithmen",
+          "children": [
+            {
+              "name": "Dijkstra (A* ohne Heuristik, h=0)"
+            },
+            {
+              "name": "BFS (Breitensuche, Queue, kürzester Weg)"
+            },
+            {
+              "name": "DFS (Tiefensuche, Stack, ungarantiert)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Software-Testen",
+      "children": [
+        {
+          "name": "Fehlerarten",
+          "children": [
+            {
+              "name": "Syntaxfehler (Grammatik)"
+            },
+            {
+              "name": "Laufzeitfehler (Absturz)"
+            },
+            {
+              "name": "Logikfehler (Falscher Rechenweg)"
+            }
+          ]
+        },
+        {
+          "name": "Black-Box-Test",
+          "children": [
+            {
+              "name": "Äquivalenzklassen"
+            },
+            {
+              "name": "Grenzwertanalyse (unter/am/über Grenzwert)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

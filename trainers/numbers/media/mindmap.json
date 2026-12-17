@@ -1,0 +1,39 @@
+{
+  "name": "Zahlensysteme & Datengrößen",
+  "children": [
+    {
+      "name": "Zahlensysteme (gleiche Menge!)",
+      "children": [
+        { "name": "Dezimal (Basis 10): 0–9" },
+        { "name": "Binär (Basis 2): 128·64·32·16·8·4·2·1" },
+        { "name": "Hexadezimal (Basis 16): 4 Bits = 1 Ziffer (0–9, A–F)" },
+        { "name": "Oktal (Basis 8): 3 Bits = 1 Ziffer (Linux chmod 755)" }
+      ]
+    },
+    {
+      "name": "Bit-Logik",
+      "children": [
+        { "name": "AND: Subnetzmasken & Linux umask" },
+        { "name": "OR: Flags gezielt einschalten" },
+        { "name": "XOR: Verschlüsselung & Bit-Vergleich" },
+        { "name": "NOT: Alle Bits umdrehen" }
+      ]
+    },
+    {
+      "name": "Zeichencodierung",
+      "children": [
+        { "name": "ASCII: 1 Byte (A = 0x41)" },
+        { "name": "UTF-8: Umlaute 2 Bytes (ä = C3 A4), € = 3 Bytes, Emoji = 4 Bytes" }
+      ]
+    },
+    {
+      "name": "Datengrößen & Transfer",
+      "children": [
+        { "name": "SI (1000er): KB, MB, GB, TB" },
+        { "name": "IEC (1024er): KiB, MiB, GiB, TiB" },
+        { "name": "1 Byte = 8 Bit (100 Mbit/s = 12,5 MB/s)" },
+        { "name": "1 KiB @ 8 kbit/s = 1,024 Sekunden" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "title": "Linux Berechtigungen-Quiz",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "question": "Eine Datei namens `entwurf.txt` gehört der Benutzerin `anna` und der Gruppe `devs`. Die Zugriffsrechte der Datei sind auf `0044` (`----r--r--`) gesetzt. Anna ist Mitglied der Gruppe `devs`. Kann Anna den Inhalt dieser Datei lesen?",
+      "answerOptions": [
+        {
+          "text": "Nein, da bei Anna als Eigentümerin ausschließlich die u-Spalte (---) ausgewertet wird und die Prüfung nach dem ersten Treffer abbricht.",
+          "isCorrect": true,
+          "rationale": "Nach dem First-Match-Wins-Prinzip prüft Linux zuerst, ob die ausführende Person die Eigentümerin ist; trifft dies zu, zählen nur die u-Rechte (hier keine) und es gibt keinen Rückfall auf die Gruppenrechte."
+        },
+        {
+          "text": "Ja, da Anna in der Gruppe devs ist und die g-Spalte Leserechte (r--) gewährt.",
+          "isCorrect": false,
+          "rationale": "Diese Ansteuerung übersieht das First-Match-Wins-Prinzip, das einen Rückfall auf Gruppenrechte verhindert, wenn die ausführende Person bereits als Eigentümer identifiziert wurde."
+        },
+        {
+          "text": "Ja, weil Dateien ohne x-Bit automatisch ihre Gruppenrechte an den Eigentümer vererben.",
+          "isCorrect": false,
+          "rationale": "Das Fehlende des x-Bits hat keinen Einfluss auf die Berechtigungsklassen-Auswahl von u, g und o."
+        },
+        {
+          "text": "Nein, da der Modus 0044 eine Datei für alle Benutzer im System vollständig sperrt.",
+          "isCorrect": false,
+          "rationale": "Der Modus 0044 sperrt zwar den Eigentümer, erlaubt aber Gruppenmitgliedern und sonstigen Benutzern (o) explizit den Lesezugriff."
+        }
+      ],
+      "hint": "Bedenke die Reihenfolge, in der Linux die drei Rechte-Klassen (u, g, o) nacheinander prüft und wann dieser Prozess abbricht."
+    },
+    {
+      "type": "multiple_select",
+      "question": "Welche der folgenden Aussagen beschreiben das Verhalten von Ordnerrechten in Linux korrekt?",
+      "answerOptions": [
+        {
+          "text": "Hat ein Benutzer an einem Ordner nur Leserechte (r--, kein x), kann er die Dateinamen im Ordner auflisten (ls), aber den Ordner nicht betreten (cd).",
+          "isCorrect": true,
+          "rationale": "Das Leserecht am Ordner erlaubt das Anzeigen der Namensliste, während erst das Durchquerungsrecht (x) das Betreten des Verzeichnisses ermöglicht."
+        },
+        {
+          "text": "Hat ein Benutzer an einem Ordner nur das x-Recht (--x, kein r), kann er keine Dateiliste anzeigen, eine ihm exakt bekannte Datei im Ordner aber direkt öffnen.",
+          "isCorrect": true,
+          "rationale": "Ohne r-Recht scheitert das Auslesen der Inhaltsliste (ls), aber das x-Recht gestattet den gezielten Pfaddurchgang zu einer bekannten Datei."
+        },
+        {
+          "text": "Schreibschutz an einer Datei (z. B. Modus 0444) schützt diese absolut davor, von anderen Benutzern gelöscht zu werden.",
+          "isCorrect": false,
+          "rationale": "Das Löschen einer Datei verändert den Elternordner; besitzt ein Benutzer Schreib- und Ausführrechte (w+x) am Ordner ohne Sticky Bit, kann er den Dateieintrag entfernen."
+        },
+        {
+          "text": "Fehlt an einem einzigen übergeordneten Ordner im Pfad das x-Recht, scheitert der Zugriff auf eine darin liegende Zieldatei selbst bei deren Modus 0644.",
+          "isCorrect": true,
+          "rationale": "Linux muss für jeden Ordner im Gesamtweg bis zur Zieldatei das Durchquerungsrecht (x) prüfen, damit das Ziel erreicht werden kann."
+        }
+      ],
+      "hint": "Unterscheide sorgfältig zwischen den Berechtigungen zum Auflisten von Verzeichnisinhalten, Betreten von Räumen und Ändern des Ordnerinhalts.",
+      "hasAllOfTheAbove": false,
+      "hasNoneOfTheAbove": false
+    },
+    {
+      "type": "fill_in_the_blank",
+      "question": "Wenn die umask des Benutzers auf `0022` eingestellt ist, erhält eine neu erstellte Textdatei (Basis `0666`) den Oktalmodus ___ .",
+      "bestAnswer": "0644",
+      "acceptableAnswers": [
+        "0644",
+        "644"
+      ],
+      "rationale": "Linux wendet die umask bitweise über die Formel Basis & ~umask an; bei einer Datei (Basis 0666) und umask 0022 wird das Schreibrecht für Gruppe und Andere entfernt, sodass 0644 resultiert.",
+      "hint": "Berücksichtige, dass bei der Erstellung neuer Textdateien die Basis 0666 verwendet wird und die umask gezielt Schreibrechte streicht."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Wie reagiert Linux, wenn das SUID-Bit auf einem ausführbaren Shellskript (`#!`) im Vergleich zu einem kompilierten Binärprogramm gesetzt ist?",
+      "answerOptions": [
+        {
+          "text": "Linux ignoriert das SUID-Bit bei Shellskripten aus Sicherheitsgründen komplett.",
+          "isCorrect": true,
+          "rationale": "Um Sicherheitslücken durch Skript-Code-Injektionen zu verhindern, wertet Linux SUID- und SGID-Bits bei Skripten mit Interpreter-Zeile (#!) nicht aus."
+        },
+        {
+          "text": "Shellskripte werden genauso wie Binärprogramme mit der effektiven UID des Dateieigentümers ausgeführt.",
+          "isCorrect": false,
+          "rationale": "Dies trifft nur auf Binärdateien zu; Shellskripte unterliegen der Sicherheitsausnahme für Interpreter-Dateien."
+        },
+        {
+          "text": "Das SUID-Bit funktioniert bei Shellskripten nur, wenn der umask-Filter auf 0000 gesetzt ist.",
+          "isCorrect": false,
+          "rationale": "Die umask beeinflusst nur die Neuerstellung von Objekten, hebt aber nicht die Sicherheitsabschaltung von SUID bei Interpreter-Skripten auf."
+        },
+        {
+          "text": "Das Shellskript lässt sich überhaupt nicht mehr starten und bricht mit einem Zugriffsfehler ab.",
+          "isCorrect": false,
+          "rationale": "Das Skript bricht nicht ab, sondern startet ganz normal mit den Rechteattributen des aufrufenden Benutzers (das SUID-Bit wird schlicht ignoriert)."
+        }
+      ],
+      "hint": "Erinnere dich daran, wie Linux mit dem Unterschied zwischen direkt ausführbaren Binärdateien und interpretiertem Skript-Code aus Sicherheitsgründen umgeht."
+    },
+    {
+      "type": "short_answer",
+      "question": "Warum verhindert das Sticky Bit (`+t` / `1777`) im Ordner `/tmp`, dass Benutzer fremde Dateien löschen, selbst wenn die Datei für alle lesbar ist?",
+      "grading": {
+        "modelAnswer": "Das Sticky Bit bewirkt auf Verzeichnissebenen, dass ein Dateieintrag nur vom Eigentümer der Datei, dem Eigentümer des Ordners oder von root gelöscht bzw. umbenannt werden darf. Normale Gruppenmitglieder oder sonstige Benutzer können fremde Dateien daher nicht entfernen.",
+        "rationale": "Das Sticky Bit ergänzt schreibbare Ordner um einen Löschschutz, der das Entfernen von Dateieinträgen strikt an Eigentumsrechte koppelt.",
+        "requiredAttributes": [
+          "Erklärungsgehalt, dass nur der Dateieigentümer, Ordnereigentümer oder root Lösch- bzw. Umbenennungsrechte an den Dateien besitzt."
+        ],
+        "errors": {
+          "misconceptions": [
+            "Annahme, dass das Sticky Bit das Lese- oder Schreibrecht innerhalb der Datei blockiert."
+          ],
+          "bluffs": [
+            "Allgemeine Behauptungen, dass /tmp schreibgeschützt wird."
+          ]
+        }
+      },
+      "hint": "Fokussiere dich darauf, wer laut Sticky-Bit-Regel berechtigt ist, Dateieinträge im Verzeichnis zu entfernen."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Eine Datei besitzt aktuell den Rechte-Modus `0640`. Eine Benutzerin führt daraufhin zweimal nacheinander den Befehl `chmod g+w datei.txt` aus. Welchen Oktalmodus hat die Datei nach dem zweiten Befehl?",
+      "answerOptions": [
+        {
+          "text": "0660",
+          "isCorrect": true,
+          "rationale": "Das Hinzufügen eines Berechtigungsbits mit `g+w` schaltet das Gruppen-Schreibbit ein (aus 4 wird 6); ein zweiter identischer Aufruf verändert den Zustand nicht weiter (Idempotenz)."
+        },
+        {
+          "text": "0680",
+          "isCorrect": false,
+          "rationale": "Rechtebits werden nicht mathematisch aufaddiert, sondern bitweise gesetzt; der Wert 8 existiert im Oktalsystem nicht."
+        },
+        {
+          "text": "0642",
+          "isCorrect": false,
+          "rationale": "Dies entsteht durch Verwechslung der Positionen der Oktalziffern für Eigentümer, Gruppe und Andere."
+        },
+        {
+          "text": "0760",
+          "isCorrect": false,
+          "rationale": "Der Parameter `g+w` betrifft ausschließlich die Gruppe und verändert nicht das Ausführbit des Eigentümers."
+        }
+      ],
+      "hint": "Überlege, wie die symbolische Schreibweise (`+`) bestehende Bits verändert und was passiert, wenn ein bereits gesetztes Bit erneut gefordert wird."
+    },
+    {
+      "type": "fill_in_the_blank",
+      "question": "Wird ein neuer Unterordner innerhalb eines Teamordners mit aktiviertem SGID-Bit (z. B. Modus `2775`) angelegt, erbt dieser Unterordner die Gruppe des Verzeichnisses sowie das ___ .",
+      "bestAnswer": "SGID-Bit",
+      "acceptableAnswers": [
+        "SGID-Bit",
+        "SGID Bit",
+        "SGID"
+      ],
+      "rationale": "Bei Ordnern bewirkt SGID, dass neu erstellte Dateien die Gruppe des Verzeichnisses erben und neue Unterordner das SGID-Bit für fortlaufende Vererbung übernehmen.",
+      "hint": "Denke an das Vererbungsschema von Sonderrechten bei Unterverzeichnissen in strukturierten Teamordnern."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Wer ist unter Linux dazu berechtigt, den Eigentümer (Owner) einer Datei mit dem Befehl `chown` auf ein anderes Benutzerkonto zu übertragen?",
+      "answerOptions": [
+        {
+          "text": "Ausschließlich das Systemadministrator-Konto root (UID 0).",
+          "isCorrect": true,
+          "rationale": "Aus Sicherheitsgründen (z. B. Vermeidung von Quota-Fälschungen oder SUID-Missbrauch) darf nur UID 0 den Besitzer einer Datei beliebig ändern."
+        },
+        {
+          "text": "Der aktuelle Eigentümer der Datei, solange die Zieldatei keine Executable ist.",
+          "isCorrect": false,
+          "rationale": "Gewöhnliche Eigentümer dürfen zwar Gruppenzugehörigkeiten im Rahmen ihrer eigenen Mitgliedschaften ändern (chgrp), aber den Eigentümer nicht abgeben."
+        },
+        {
+          "text": "Jeder Benutzer, der Mitglied in der Gruppe admins ist.",
+          "isCorrect": false,
+          "rationale": "Die bloße Mitgliedschaft in einer Gruppe namens admins verleiht ohne entsprechende Root-Rechte (UID 0) keine System-Privilegien."
+        },
+        {
+          "text": "Jeder Benutzer, der Schreibrechte an der Zieldatei besitzt.",
+          "isCorrect": false,
+          "rationale": "Schreibrechte an einer Datei erlauben das Verändern des Inhalts, aber keine Änderung von Besitzer-Metadaten im Dateisystem."
+        }
+      ],
+      "hint": "Denke an die Sicherheitsregel bezüglich Systemprivilegien bei der Übertragung von Dateieigentum."
+    },
+    {
+      "type": "multiple_select",
+      "question": "Welche der folgenden Berechtigungseinstellungen entsprechen den Empfehlungen des Principle of Least Privilege (Prinzip der minimalen Rechte)?",
+      "answerOptions": [
+        {
+          "text": "Modus 600 für eine private SSH-Schlüsseldatei (~/.ssh/id_ed25519).",
+          "isCorrect": true,
+          "rationale": "Privater Schlüsselmaterial erfordert strikten Lese- und Schreibschutz für alle Personen außer dem Dateieigentümer."
+        },
+        {
+          "text": "Modus 644 für eine öffentlich zugängliche Datei eines Webservers (/var/www/html/index.html).",
+          "isCorrect": true,
+          "rationale": "Der Eigentümer/Dienst darf die Datei verwalten, während alle Konten (inkl. www-data) die Datei lesen, aber nicht überschreiben können."
+        },
+        {
+          "text": "Modus 1777 für ein gemeinsames temporäres Verzeichnis (/tmp).",
+          "isCorrect": true,
+          "rationale": "Alle Konten können Schreib-/Lesezugriff nutzen, aber das Sticky Bit schützt fremde Dateien vor unbefugtem Löschen."
+        },
+        {
+          "text": "Modus 777 für einen geschlossenen Teamordner, um Zugriffsfehler der Mitarbeiter zu verhindern.",
+          "isCorrect": false,
+          "rationale": "Der Modus 777 verletzt Least Privilege gravierend, da dadurch absolut jedes Benutzerkonto im System vollständigen Vollzugriff erhält."
+        }
+      ],
+      "hint": "Achte darauf, welche Vorgaben Benutzern und Programmen nur genau die Rechte einräumen, die für die jeweilige Aufgabe zwingend erforderlich sind."
+    },
+    {
+      "type": "short_answer",
+      "question": "Ein Benutzer namens `ben` gehört zur Gruppe `admins`. Warum erhält `ben` dadurch nicht automatisch Root-Rechte, um Dateien von `root` zu lesen?",
+      "grading": {
+        "modelAnswer": "In Linux ist ausschließlich das Konto mit der UID 0 der Systemadministrator root. Die bloße Mitgliedschaft in einer normalen Gruppe namens admins verleiht allein keine Root-Rechte.",
+        "rationale": "Rechteprüfung unter Linux basiert streng auf der UID 0 für Systemadministrator-Rechte; Gruppennamen haben keine eingebaute administrative Sonderstellung.",
+        "requiredAttributes": [
+          "Erwähnung, dass nur die UID 0 (root) Root-Rechte besitzt bzw. dass der Name der Gruppe admins allein keine UID-0-Privilegien gewährt."
+        ],
+        "errors": {
+          "misconceptions": [
+            "Glaube, dass der Gruppenname admins vom Betriebssystem automatisch wie UID 0 behandelt wird."
+          ],
+          "bluffs": [
+            "Allgemeine Ausführungen zu Passwortabfragen ohne Bezug zu UID 0."
+          ]
+        }
+      },
+      "hint": "Betrachte den Unterschied zwischen benutzerdefinierten Gruppennamen und der spezifischen User ID (UID 0)."
+    }
+  ]
+}

@@ -1,0 +1,574 @@
+/* Shared Incident-Response Gamification Styles (Dark, Light & Beamer compatible) */
+
+.gam-hud-slot {
+  display: inline-flex;
+  align-items: center;
+}
+
+.gam-hud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  color: var(--text);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+}
+
+.gam-hud-btn:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.16);
+}
+
+.gam-hud-btn.is-complete {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.18);
+}
+
+.gam-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.71rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.gam-status-pill.is-crit { background: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+.gam-status-pill.is-warn { background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.45); color: #fde68a; }
+.gam-status-pill.is-mid { background: rgba(250, 204, 21, 0.16); border-color: rgba(250, 204, 21, 0.45); color: #fef08a; }
+.gam-status-pill.is-ok { background: rgba(34, 197, 94, 0.18); border-color: rgba(34, 197, 94, 0.5); color: #86efac; }
+
+.gam-hud-rank {
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.gam-hud-stat {
+  font-family: var(--mono);
+  font-size: 0.73rem;
+  color: var(--muted);
+}
+
+.gam-hud-stars {
+  color: #facc15;
+  font-weight: 700;
+}
+
+.gam-hud-streak {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(249, 115, 22, 0.2);
+  border: 1px solid rgba(251, 146, 60, 0.5);
+  color: #fdba74;
+  font-weight: 800;
+  font-size: 0.71rem;
+}
+
+.gam-hud-cert-hint {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(250, 204, 21, 0.2);
+  color: #fde047;
+  font-weight: 800;
+  font-size: 0.7rem;
+}
+
+/* Ticket / Quest Enhancements */
+.gam-ticket-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.gam-ticket-id {
+  font-family: var(--mono);
+  font-size: 0.71rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
+}
+
+.gam-urgency-tag {
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #fde68a;
+}
+
+.gam-reporter-tag {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.gam-next-tag {
+  font-size: 0.69rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.2);
+  color: #bae6fd;
+}
+
+.gam-stars {
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  color: #64748b;
+}
+
+.gam-stars.is-earned {
+  color: #facc15;
+  text-shadow: 0 0 8px rgba(250, 204, 21, 0.28);
+  animation: gamStarPop 0.32s ease-out;
+}
+
+@keyframes gamStarPop {
+  0% { transform: scale(0.75); }
+  65% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+
+.gam-star-live {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 4px 0 6px;
+}
+
+.gam-crit-pill {
+  font-size: 0.7rem;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.gam-crit-pill.is-ok {
+  border-color: rgba(74, 222, 128, 0.45);
+  background: rgba(34, 197, 94, 0.12);
+  color: #86efac;
+}
+
+.gam-crit-pill.is-lost {
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+  text-decoration: line-through;
+}
+
+.gam-nudge-box {
+  margin-top: 6px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  color: #a7f3d0;
+  font-size: 0.76rem;
+}
+
+.gam-debrief {
+  margin: 6px 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.12));
+  border: 1px solid rgba(52, 211, 153, 0.5);
+  color: #d1fae5;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.quest-card.is-next-target,
+.quest-pill.is-next-target:not(.is-active) {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+}
+
+.quest-pill.is-finale:not(.is-active):not(.is-solved) {
+  border-color: #f59e0b;
+  color: #fde68a;
+}
+
+/* Confetti Layer */
+.gam-confetti-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1500;
+}
+
+.gam-confetti-piece {
+  position: absolute;
+  top: 18%;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: gamConfettiFall 1.25s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes gamConfettiFall {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 40px), 62vh, 0) rotate(var(--rot, 240deg));
+  }
+}
+
+/* Mission Board Modal */
+.gam-modal-box {
+  width: min(860px, 95vw);
+  max-height: 88vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gam-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.gam-modal-head h2 { margin: 0; font-size: 1.05rem; }
+.gam-modal-sub { margin: 2px 0 0; font-size: 0.78rem; color: var(--muted); }
+.gam-modal-head-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.gam-hero-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.gam-hero-rank { flex: 1; min-width: 220px; }
+.gam-hero-rank-title { font-weight: 800; font-size: 0.9rem; }
+.gam-hero-rank-sub { font-size: 0.74rem; color: var(--muted); margin: 2px 0 5px; }
+.gam-xp-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.gam-xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #22c55e);
+  transition: width 0.25s ease;
+}
+
+.gam-hero-metrics {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.gam-metric-pill {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+.gam-metric-pill.is-gold { color: #facc15; border-color: rgba(250, 204, 21, 0.4); }
+
+.gam-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+}
+
+.gam-tab {
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 5px 11px;
+  font-size: 0.79rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.gam-tab.is-active {
+  background: var(--accent);
+  color: #061826;
+  border-color: var(--accent);
+}
+
+.gam-modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.gam-star-legend {
+  margin: 0 0 8px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.gam-ticket-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.gam-ticket-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.gam-ticket-row.is-solved {
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(16, 185, 129, 0.06);
+}
+.gam-ticket-row.is-next {
+  border-color: var(--accent);
+}
+.gam-ticket-row.is-finale:not(.is-solved) {
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
+.gam-ticket-info { flex: 1; min-width: 0; }
+.gam-ticket-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; }
+.gam-ticket-title { font-weight: 800; font-size: 0.86rem; }
+.gam-ticket-story { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+.gam-ticket-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  flex-shrink: 0;
+}
+.gam-ticket-xp { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+
+/* Badges Grid */
+.gam-badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 8px;
+}
+
+.gam-badge-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 9px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.gam-badge-card.is-unlocked {
+  border-color: rgba(250, 204, 21, 0.55);
+  background: rgba(250, 204, 21, 0.06);
+}
+.gam-badge-card.is-locked { opacity: 0.66; }
+.gam-badge-icon { font-size: 1.5rem; line-height: 1; }
+.gam-badge-title { font-weight: 800; font-size: 0.84rem; }
+.gam-badge-desc { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+.gam-badge-state { margin-left: auto; font-size: 0.71rem; font-weight: 700; white-space: nowrap; }
+
+/* Certificate */
+.gam-cert-locked {
+  padding: 22px;
+  text-align: center;
+  border-radius: 10px;
+  border: 1px dashed var(--border);
+  background: var(--bg);
+}
+.gam-cert-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.gam-cert-input {
+  flex: 1;
+  min-width: 180px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.82rem;
+}
+
+.gam-cert-sheet {
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0f172a, #17253a);
+  border: 2px solid #38bdf8;
+  color: #f8fafc;
+}
+.gam-cert-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.gam-cert-kicker { font-size: 0.71rem; font-weight: 800; color: #38bdf8; letter-spacing: 0.6px; }
+.gam-cert-title { margin: 3px 0; font-size: 1.25rem; }
+.gam-cert-sub { margin: 0; font-size: 0.8rem; color: #94a3b8; }
+.gam-cert-seal {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.2);
+  border: 1px solid #22c55e;
+  color: #86efac;
+  font-weight: 800;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.gam-cert-recipient {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.1);
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+}
+.gam-cert-label { font-size: 0.7rem; text-transform: uppercase; color: #94a3b8; font-weight: 700; }
+.gam-cert-name { font-size: 1.15rem; color: #facc15; margin-top: 2px; }
+.gam-cert-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.gam-cert-stat {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.84rem;
+}
+.gam-cert-badge-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+.gam-cert-badge-pill {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  font-size: 0.75rem;
+}
+.gam-cert-footnote { margin: 12px 0 0; font-size: 0.72rem; color: #94a3b8; }
+
+.gam-modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+.btn-danger-armed {
+  background: #dc2626;
+  border-color: #ef4444;
+  color: #fff;
+}
+.gam-foot-note { font-size: 0.73rem; }
+
+/* Print root */
+.gam-cert-print-root { display: none; }
+@media print {
+  body.printing-gam-cert > *:not(#gam-cert-print-root) {
+    display: none !important;
+  }
+  body.printing-gam-cert #gam-cert-print-root {
+    display: block !important;
+    padding: 12mm;
+  }
+  body.printing-gam-cert .gam-cert-sheet {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 2px solid #0369a1 !important;
+  }
+  body.printing-gam-cert .gam-cert-label,
+  body.printing-gam-cert .gam-cert-sub,
+  body.printing-gam-cert .gam-cert-footnote {
+    color: #334155 !important;
+  }
+  body.printing-gam-cert .gam-cert-name { color: #b45309 !important; }
+  body.printing-gam-cert .gam-cert-stat { background: #f8fafc !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
+}
+
+/* Light Mode Overrides */
+body.ls-light .gam-hud-btn {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+body.ls-light .gam-hud-rank { color: #0f172a; }
+body.ls-light .gam-hud-stars { color: #b45309; }
+body.ls-light .gam-hud-streak { background: #ffedd5; color: #9a3412; border-color: #fb923c; }
+body.ls-light .gam-hud-cert-hint { background: #fef3c7; color: #92400e; }
+
+body.ls-light .gam-status-pill.is-crit { background: #fee2e2; color: #991b1b; border-color: #ef4444; }
+body.ls-light .gam-status-pill.is-warn { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+body.ls-light .gam-status-pill.is-mid { background: #fef9c3; color: #854d0e; border-color: #eab308; }
+body.ls-light .gam-status-pill.is-ok { background: #dcfce7; color: #166534; border-color: #22c55e; }
+
+body.ls-light .gam-ticket-id { background: #e0f2fe; color: #0369a1; border-color: #38bdf8; }
+body.ls-light .gam-urgency-tag { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+body.ls-light .gam-next-tag { background: #e0f2fe; color: #0369a1; }
+body.ls-light .gam-stars.is-earned { color: #b45309; text-shadow: none; }
+body.ls-light .gam-crit-pill.is-ok { background: #dcfce7; color: #166534; border-color: #16a34a; }
+body.ls-light .gam-crit-pill.is-lost { background: #fee2e2; color: #991b1b; border-color: #dc2626; }
+body.ls-light .gam-nudge-box { background: #dcfce7; color: #14532d; border-color: #16a34a; }
+body.ls-light .gam-debrief { background: #dcfce7; color: #14532d; border-color: #16a34a; }
+body.ls-light .gam-ticket-row,
+body.ls-light .gam-badge-card,
+body.ls-light .gam-hero-strip,
+body.ls-light .gam-cert-locked,
+body.ls-light .gam-cert-input {
+  background: #ffffff;
+  color: #0f172a;
+}
+body.ls-light .gam-metric-pill.is-gold { color: #b45309; }
+
+/* Beamer Mode adjustments */
+html.beamer-mode .gam-hud-btn,
+body.ls-beamer .gam-hud-btn {
+  font-size: 0.85rem;
+  padding: 5px 12px;
+}

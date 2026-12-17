@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "trainerId": "numbers",
+  "title": "Zahlensysteme & Datengrößen-Trainer",
+  "practiceLabel": "💡 Praxis (Zahlen- & Daten-Labor · 8 Quests)",
+  "sheetTabLabel": "📄 Zahlen-Spickzettel",
+  "tipText": "Erst 8-Bit-Prinzip & KB/KiB-Unterschied ansehen, dann direkt an den Schaltern ausprobieren!",
+  "media": {
+    "video": {
+      "status": "included",
+      "file": "erklaervideo.mp4",
+      "title": "Erklärvideo: Binär, Hex, UTF-8 & KiB/KB",
+      "description": "Eine Lagermenge, drei Anzeigen – Zahlensysteme und IHK-Datengrößen einfach erklärt.",
+      "downloadName": "Zahlen_Erklaervideo.mp4"
+    },
+    "audio": {
+      "status": "included",
+      "file": "podcast.m4a",
+      "title": "Lern-Podcast: Lichtschalter & Datengrößen",
+      "description": "Entspannter Lern-Podcast über Binär, Hexadezimal, UTF-8 und Mbit/s vs. MB/s.",
+      "downloadName": "Zahlen_Podcast.m4a"
+    },
+    "poster": {
+      "status": "included",
+      "file": "infoblatt_poster.png",
+      "title": "Zahlensysteme Spickzettel-Poster",
+      "downloadName": "Zahlen_Infoblatt_Poster.png"
+    },
+    "sheet": {
+      "status": "included",
+      "file": "infoblatt_numbers.md",
+      "title": "Zahlensysteme & Datengrößen Spickzettel",
+      "downloadName": "Zahlen_Infoblatt.md"
+    },
+    "flashcards": {
+      "status": "included",
+      "file": "flashcards.json",
+      "title": "Zahlensysteme-Lernkarten"
+    },
+    "quiz": {
+      "status": "included",
+      "file": "quiz.json",
+      "title": "Zahlensysteme & Datengrößen Quiz"
+    },
+    "mindmap": {
+      "status": "included",
+      "file": "mindmap.json",
+      "title": "Zahlensysteme & Datengrößen"
+    }
+  }
+}

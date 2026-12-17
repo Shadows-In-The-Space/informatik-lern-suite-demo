@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interaktive Linux-Unterrichtseinheit für Einsteiger: mit tar archivieren, mit gzip, bzip2 und xz komprimieren und mit ZIP arbeiten.">
+<title>Packlabor — Dateien packen unter Linux</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f9f8f2;
+  --white: #fffefa;
+  --ink: #1c2141;
+  --muted: #515871;
+  --blue: #272b70;
+  --deep: #171b4c;
+  --line: #dcdcea;
+  --purple: #5146a6;
+  --lavender: #eae7fc;
+  --lime: #edfa86;
+  --sans: "Aptos", "Trebuchet MS", system-ui, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", "DejaVu Sans Mono", monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--sans); }
+a { color: inherit; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #7872d4; outline-offset: 4px; }
+[hidden] { display: none !important; }
+code, pre { font-family: var(--mono); }
+code { font-size: .9em; overflow-wrap: anywhere; }
+p { margin: 0 0 1rem; }
+h1, h2, h3 { margin: 0; line-height: 1.12; }
+h2 { font-size: clamp(2rem, 4.5vw, 3.05rem); letter-spacing: -.052em; margin-bottom: .85rem; }
+h3 { font-size: 1.28rem; letter-spacing: -.025em; }
+.wrap { width: min(1200px, calc(100% - 96px)); margin-inline: auto; }
+.skip { position: fixed; top: 8px; left: 8px; transform: translateY(-160%); padding: .5rem 1rem; z-index: 10; background: var(--white); }
+.skip:focus { transform: none; }
+.top { background: var(--deep); color: #fff; }
+.top-inner { display: flex; align-items: center; justify-content: space-between; min-height: 74px; gap: 20px; }
+.brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 800; font-size: 1.1rem; text-decoration: none; }
+.brand-icon { color: var(--lime); background: #30356e; border-radius: 8px; font: bold .94rem var(--mono); padding: .6rem; }
+nav { display: flex; gap: 30px; flex-wrap: wrap; align-items: center; }
+nav a { text-decoration: none; font-size: .9rem; font-weight: 700; color: #e7e6ff; }
+nav a:hover, .footer-inner a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hub-back { padding: .28rem .65rem; border-radius: 6px; background: #30356e; color: var(--lime); }
+.hero { color: #fff; background: radial-gradient(ellipse at 83% 45%, #3b3988 0, transparent 57%), var(--blue); border-bottom: 1px solid #202357; }
+.hero-grid { display: grid; grid-template-columns: 1.04fr 1fr; align-items: center; gap: clamp(25px, 5vw, 80px); padding-block: clamp(48px, 7vw, 98px); }
+.eyebrow { font: 700 .78rem/1.35 var(--mono); text-transform: uppercase; letter-spacing: .11em; }
+.hero .eyebrow { display: flex; align-items: center; gap: .6rem; color: var(--lime); margin-bottom: 1.25rem; }
+.hero .eyebrow span { width: 9px; height: 9px; border-radius: 50%; background: var(--lime); }
+h1 { font-size: clamp(2.6rem, 5.8vw, 5.4rem); font-weight: 800; line-height: .99; letter-spacing: -.066em; }
+h1 em { font-style: normal; color: #d7d3ff; }
+h1 em span { color: var(--lime); }
+.intro { max-width: 48ch; color: #e5e4fa; font-size: clamp(1rem, 1.7vw, 1.15rem); margin: 1.4rem 0 1.65rem; }
+.hero-actions, .quiz-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: .6rem; padding: .62rem .95rem; border: 1px solid transparent; border-radius: 8px; text-decoration: none; font-weight: 800; font-size: .9rem; }
+.primary { background: var(--lime); color: #242842; border-color: #b9c65e; }
+.primary:hover { background: #f6ffab; }
+.ghost { color: #f2f0ff; border-color: #a39fd3; }
+.ghost:hover { background: #444482; }
+.outline { background: var(--white); border-color: #aaa9c8; color: var(--blue); }
+.outline:hover { background: var(--lavender); }
+.hero-figure { margin: 0; border: 1px solid #7775b1; border-radius: 15px; background: #202353; box-shadow: 0 22px 48px #16194360; overflow: hidden; }
+.figure-head, .terminal-head { display: flex; align-items: center; gap: .8rem; padding: .8rem 1rem; border-bottom: 1px solid #7775b17a; color: #efeefe; font: 600 .72rem/1.45 var(--mono); }
+.lights { display: inline-flex; gap: 5px; flex-shrink: 0; }
+.lights i { display: block; width: 8px; height: 8px; border-radius: 50%; background: #a09dc8; }
+.lights i:first-child { background: #f29d9b; }
+.lights i:last-child { background: var(--lime); }
+.pipeline { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: start; gap: .45rem; text-align: center; padding: 2.6rem .9rem 2rem; background-image: radial-gradient(#7777b25c 1px, transparent 1px); background-size: 14px 14px; }
+.pipe-item { min-width: 0; }
+.pipe-item strong { display: block; margin-top: .75rem; font: 700 clamp(.67rem, 1.2vw, .87rem)/1.1 var(--mono); }
+.pipe-item small { color: #cdcbee; display: block; margin-top: .32rem; font-size: .74rem; line-height: 1.2; }
+.arrow { font-size: 1.4rem; color: #d9d6ff; align-self: start; padding-top: .75rem; font-family: var(--mono); line-height: 1; }
+.arrow small { display: block; color: var(--lime); font-size: .63rem; margin-bottom: .4rem; }
+.file-stack, .package { position: relative; width: clamp(49px, 6.6vw, 83px); height: clamp(52px, 6.8vw, 88px); margin-inline: auto; }
+.file-stack i { position: absolute; inset: 12% 25% 11% 16%; border: 1px solid #d7d5fb; border-radius: 5px; background: repeating-linear-gradient(#6763ad, #6763ad 3px, #9e9ad9 3px, #9e9ad9 4px) center 62% / 53% 28% no-repeat, #6763ad; transform: rotate(-15deg) translateX(-13%); }
+.file-stack i:nth-child(2) { transform: translateX(12%); background-color: #8380c6; }
+.file-stack i:nth-child(3) { transform: rotate(14deg) translateX(28%); background-color: #b5b0f3; background-image: repeating-linear-gradient(#b5b0f3, #b5b0f3 3px, #625db1 3px, #625db1 4px); }
+.package { border-radius: 8px; display: grid; place-items: center; color: var(--deep); font: 900 clamp(.75rem, 1.6vw, 1.1rem) var(--mono); border-bottom: 5px solid #8e81ce; }
+.package::before { content: ""; position: absolute; inset: 0 auto auto; width: 21%; height: 18%; border-radius: 0 0 4px 4px; background: #272b7050; }
+.arch { background: #c6baf6; }
+.zip { transform: scale(.84); background: var(--lime); border-color: #b2bd59; }
+figcaption { color: #dddaf8; border-top: 1px solid #7775b17a; padding: .7rem 1rem; font-size: .83rem; }
+figcaption span { color: var(--lime); margin-right: .25rem; }
+.lesson { display: grid; grid-template-columns: 195px minmax(0, 1fr); gap: clamp(27px, 5.7vw, 86px); padding-block: 3.6rem 5rem; }
+.lesson-nav { align-self: start; position: sticky; top: 1.8rem; border: 1px solid var(--line); background: var(--white); padding: 1.15rem .85rem; border-radius: 12px; display: grid; gap: .3rem; font-size: .85rem; }
+.lesson-nav strong { padding: 0 .5rem .35rem; }
+.lesson-nav a { padding: .42rem .45rem; border-radius: 5px; text-decoration: none; }
+.lesson-nav a:hover { background: var(--lavender); }
+.lesson-nav span { color: var(--purple); margin-right: .33rem; font: 700 .74rem var(--mono); }
+.lesson-content { min-width: 0; }
+.unit { scroll-margin-top: 1rem; padding-bottom: 2.8rem; }
+.unit + .unit { padding-top: 2.8rem; border-top: 1px solid var(--line); }
+.unit:last-child { padding-bottom: 0; }
+.section-label { color: var(--purple); margin-bottom: .65rem; }
+.lede { font-size: 1.075rem; max-width: 70ch; color: var(--muted); }
+.concepts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.3rem 0; }
+.concepts article { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 1.15rem; }
+.concept-icon { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 8px; background: var(--lime); margin-bottom: .75rem; font-size: 1.35rem; }
+.concept-icon.lilac { background: var(--lavender); }
+.concepts p { margin: .45rem 0 0; color: var(--muted); }
+.readout, .troubles { border: 1px solid #dad4f4; border-left: 4px solid #7870c3; border-radius: 8px; background: #f0edff; margin-block: 1rem; }
+summary { padding: .68rem .9rem; font-weight: 800; cursor: pointer; }
+.read-body { padding: 0 .95rem .9rem; }
+.read-body p { margin-bottom: 0; }
+.read-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .65rem; }
+.read-actions button, .copy, .sim-actions button { background: var(--white); border: 1px solid #b7b5d4; border-radius: 7px; padding: .42rem .7rem; font-weight: 700; font-size: .85rem; color: var(--deep); }
+.read-actions button:hover, .sim-actions button:hover { background: var(--lavender); }
+.sim { background: var(--white); border: 1px solid var(--line); border-radius: 13px; padding: clamp(.8rem, 3vw, 1.4rem); margin: 1.2rem 0; }
+.format { margin: 0 0 .85rem; padding: 0; border: 0; min-width: 0; }
+.format legend { margin-bottom: .4rem; font-weight: 800; }
+.format-options, .sim-actions { display: flex; gap: .48rem; flex-wrap: wrap; }
+.format label { position: relative; cursor: pointer; }
+.format input { position: absolute; opacity: 0; }
+.format label span { display: inline-block; font: 700 .83rem var(--mono); border: 1px solid var(--line); border-radius: 6px; padding: .58rem .65rem; background: var(--paper); }
+.format input:checked + span { background: var(--deep); color: #fff; border-color: var(--deep); }
+.format input:focus-visible + span { outline: 3px solid #7872d4; outline-offset: 3px; }
+.sim-actions .reset { margin-left: auto; }
+.visual-flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: .55rem; margin: 1rem 0; }
+.visual-flow div { border-radius: 8px; border: 1px dashed #afb0cc; padding: .65rem; background: var(--paper); min-width: 0; }
+.visual-flow div:first-child, .visual-flow div.done { border: 1px solid #b4b9da; background: #edebfc; }
+.visual-flow strong, .visual-flow div span { display: block; }
+.visual-flow div span { font: .75rem/1.5 var(--mono); overflow-wrap: anywhere; margin-top: .25rem; }
+.flow-arrow { align-self: center; color: var(--purple); }
+.terminal, .command { background: var(--deep); color: #f0efff; border-radius: 9px; overflow: hidden; }
+.terminal pre, .command pre { overflow: auto; margin: 0; padding: .85rem .95rem; line-height: 1.55; font-size: .85rem; }
+.terminal pre { min-height: 7.2rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.command { margin: .8rem 0; }
+.command pre code { font-size: inherit; }
+.command-head { display: flex; justify-content: flex-end; padding: .38rem .62rem; border-bottom: 1px solid #7775b17a; }
+.copy { color: #fff; background: #30356e; border-color: #9292c1; padding: .28rem .58rem; }
+.copy:hover { background: #444482; }
+.step { margin: 1.3rem 0; padding: clamp(.8rem, 3vw, 1.45rem); border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+.step h3 { display: flex; align-items: center; gap: .65rem; margin-bottom: .85rem; }
+.step h3 span { background: var(--lavender); color: var(--blue); display: grid; place-items: center; flex: 0 0 32px; height: 32px; border-radius: 8px; font: 800 .88rem var(--mono); }
+.step details { margin-bottom: 0; }
+.flags { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; margin: 1rem 0; }
+.flags > div { background: var(--lavender); border-radius: 7px; padding: .54rem .6rem; }
+.flags code { font-weight: 800; color: var(--blue); }
+.flags strong, .flags span { display: block; }
+.flags span { font-size: .8rem; line-height: 1.3; }
+.compact { margin: .7rem 0 1rem; padding-left: 1.3rem; }
+.compact li + li { margin-top: .27rem; }
+.troubles .compact { padding: 0 .8rem 0 2rem; }
+.table-scroll { border: 1px solid var(--line); border-radius: 10px; overflow: auto; background: var(--white); margin: 1rem 0 .5rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: .86rem; }
+th, td { vertical-align: top; padding: .65rem .66rem; border-bottom: 1px solid var(--line); }
+thead { background: var(--lavender); }
+tbody tr:last-child > * { border-bottom: 0; }
+.note { font-size: .87rem; color: var(--muted); }
+.tip { margin-top: 1.2rem; padding: .85rem 1rem; border: 1px solid #cad285; border-radius: 9px; background: #f6f9d8; }
+.tip p { margin-bottom: 0; }
+#quiz-form fieldset { margin: 0 0 1.05rem; padding: .7rem .8rem .8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--white); min-width: 0; }
+#quiz-form legend { max-width: 100%; font-weight: 800; padding-inline: .24rem; }
+#quiz-form label { display: block; padding: .34rem; border-radius: 5px; cursor: pointer; }
+#quiz-form label:hover { background: var(--lavender); }
+#quiz-form input { margin-right: .38rem; accent-color: var(--purple); }
+.feedback { padding: .6rem .75rem; margin: .35rem 0 0; border-radius: 5px; background: #f8e8dd; }
+.feedback.correct { background: #eaf3bf; }
+#quiz-result:not(:empty) { display: block; margin: .75rem 0; font-weight: 800; }
+footer { background: var(--deep); color: #e8e6ff; font-size: .88rem; }
+.footer-inner { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.2rem; flex-wrap: wrap; }
+.footer-inner a { text-decoration: none; }
+.footer-links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+@media (max-width: 920px) {
+  .wrap { width: calc(100% - 52px); }
+  .lesson { grid-template-columns: 166px minmax(0, 1fr); gap: 25px; }
+}
+@media (max-width: 740px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-figure { max-width: 560px; width: 100%; }
+  .lesson { display: block; padding-block: 2rem 3rem; }
+  .lesson-nav { position: static; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); margin-bottom: 2rem; }
+  .lesson-nav strong { grid-column: 1 / -1; }
+}
+@media (max-width: 495px) {
+  .wrap { width: calc(100% - 32px); }
+  .top-inner { align-items: flex-start; flex-direction: column; gap: .55rem; padding-block: .65rem; }
+  nav { gap: .7rem 1rem; }
+  .hero-grid { padding-block: 2.3rem; }
+  .pipeline { padding-inline: .55rem; gap: .3rem; }
+  .concepts, .flags { grid-template-columns: 1fr 1fr; }
+  .visual-flow { grid-template-columns: 1fr; }
+  .flow-arrow { transform: rotate(90deg); justify-self: center; line-height: 1; }
+  .sim-actions .reset { margin-left: 0; }
+}
+@media (max-width: 350px) {
+  .concepts { grid-template-columns: 1fr; }
+}
+@media print {
+  .top, .hero-figure, .hero-actions, .lesson-nav, .sim, .quiz-actions, .read-actions, .command-head, footer { display: none; }
+  body, .hero, .command { background: #fff; color: #111; }
+  .hero .eyebrow, h1 em, h1 em span, .intro { color: #111; }
+  .hero-grid, .lesson { display: block; padding: 0; }
+  .wrap { width: 100%; }
+  .command { border: 1px solid #777; break-inside: avoid; }
+  .command pre { white-space: pre-wrap; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="top" id="start"><div class="wrap top-inner">
+  <a class="brand" href="#start"><span class="brand-icon" aria-hidden="true">&gt;_</span> Packlabor</a>
+  <nav aria-label="Hauptnavigation"><a class="hub-back" href="index.html" title="Zurück zum Informatik Lern-Suite Portal">🏠 Lern-Suite</a><a href="#grundlagen">Grundlagen</a><a href="#labor">Packlabor</a><a href="#praxis">Anleitung</a><a href="#quiz">Quiz</a></nav>
+</div></header>
+<main id="inhalt">
+  <section class="hero" aria-labelledby="titel"><div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> Linux-Grundkurs</p>
+      <h1 id="titel">Dateien packen<br>unter <em>Linux<span>.</span></em></h1>
+      <p class="intro">Vom ersten Terminalbefehl bis zum eigenen Archiv. Lerne, wie du Dateien mit <code>tar</code> bündelst, komprimierst und wieder auspackst.</p>
+      <div class="hero-actions"><a class="button primary" href="#grundlagen">Lektion starten <span aria-hidden="true">↓</span></a><a class="button ghost" href="#labor">Simulation öffnen <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <figure class="hero-figure">
+      <div class="figure-head"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>Dateien → Archiv → komprimiertes Archiv</span></div>
+      <div class="pipeline">
+        <div class="pipe-item"><div class="file-stack" aria-hidden="true"><i></i><i></i><i></i></div><strong>3 Dateien</strong><small>im Übungsordner</small></div>
+        <span class="arrow" aria-hidden="true"><small>tar</small>→</span>
+        <div class="pipe-item"><div class="package arch" aria-hidden="true">TAR</div><strong>kurs.tar</strong><small>gebündelt</small></div>
+        <span class="arrow" aria-hidden="true"><small>gzip</small>→</span>
+        <div class="pipe-item"><div class="package zip" aria-hidden="true">GZ</div><strong>kurs.tar.gz</strong><small>komprimiert</small></div>
+      </div>
+      <figcaption><span aria-hidden="true">↳</span> Ein Paket lässt sich einfacher weitergeben.</figcaption>
+    </figure>
+  </div></section>
+
+  <div class="wrap lesson">
+    <aside class="lesson-nav" aria-label="Lektionsübersicht">
+      <strong>In dieser Lektion</strong>
+      <a href="#grundlagen"><span>01</span> Grundlagen</a>
+      <a href="#labor"><span>02</span> Packlabor</a>
+      <a href="#praxis"><span>03</span> Schritt für Schritt</a>
+      <a href="#spickzettel"><span>04</span> Spickzettel</a>
+      <a href="#quiz"><span>05</span> Wissen testen</a>
+    </aside>
+    <div class="lesson-content">
+      <section class="unit" id="grundlagen">
+        <p class="eyebrow section-label">01 / Grundlagen</p>
+        <h2>Zwei Aufgaben, zwei Ideen</h2>
+        <p class="lede">Stell dir vor, du möchtest mehrere Arbeitsblätter verschicken. Du kannst sie in eine Mappe legen und anschließend dafür sorgen, dass das Paket weniger Platz braucht.</p>
+        <div class="concepts">
+          <article><span class="concept-icon" aria-hidden="true">▤</span><h3>Archivieren</h3><p><code>tar</code> bündelt Dateien und Ordner in einer Archivdatei. Dabei bleiben ihre Namen und ihre Ordnerstruktur erhalten.</p></article>
+          <article><span class="concept-icon lilac" aria-hidden="true">⇥⇤</span><h3>Komprimieren</h3><p><code>gzip</code>, <code>bzip2</code> und <code>xz</code> speichern Daten platzsparender. Beim Dekomprimieren werden die ursprünglichen Daten wiederhergestellt.</p></article>
+        </div>
+        <details class="readout" open><summary>Vorlesetext · Einstieg</summary><div class="read-body"><p class="spoken">Stellt euch vor, auf eurem Schreibtisch liegen drei Arbeitsblätter. Wenn wir sie in eine Mappe legen, haben wir nur noch ein Paket. Das ist Archivieren. Danach können wir versuchen, das Paket kleiner zu machen. Das ist Komprimieren. Am Computer gehen wir beim Auspacken den Weg zurück. Zuerst machen wir die Komprimierung rückgängig. Dann holen wir die einzelnen Dateien aus dem Archiv. Die Dateinamen und der Inhalt sind wieder da.</p></div></details>
+      </section>
+
+      <section class="unit" id="labor">
+        <p class="eyebrow section-label">02 / Simulation</p>
+        <h2>Probier es im Packlabor</h2>
+        <p class="lede">Wähle ein Format und klicke die Aktionen durch. Die Simulation zeigt, was im Terminal passieren würde, ohne Dateien auf deinem Gerät zu verändern.</p>
+        <div class="sim">
+          <fieldset class="format"><legend>Archivformat</legend>
+            <div class="format-options">
+              <label><input type="radio" name="format" value="tar" checked><span>.tar</span></label>
+              <label><input type="radio" name="format" value="gz"><span>.tar.gz</span></label>
+              <label><input type="radio" name="format" value="bz2"><span>.tar.bz2</span></label>
+              <label><input type="radio" name="format" value="xz"><span>.tar.xz</span></label>
+              <label><input type="radio" name="format" value="zip"><span>.zip</span></label>
+            </div>
+          </fieldset>
+          <div class="sim-actions"><button type="button" data-action="pack">1. Packen</button><button type="button" data-action="list">2. Inhalt ansehen</button><button type="button" data-action="extract">3. Entpacken</button><button type="button" data-action="reset" class="reset">Zurücksetzen</button></div>
+          <div class="visual-flow" aria-label="Dateien und Status">
+            <div><strong>Quelldateien</strong><span>notizen.txt<br>aufgaben.txt<br>loesung.txt</span></div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div id="archive-stage"><strong>Archiv</strong><span id="archive-state">Noch leer</span></div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div id="output-stage"><strong>Zielordner</strong><span id="output-state">Noch leer</span></div>
+          </div>
+          <div class="terminal" role="log" aria-label="Simulierte Terminalausgabe"><div class="terminal-head"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span> Übungsterminal</div><pre id="sim-log">Wähle ein Format und beginne mit „Packen“.</pre></div>
+          <noscript>Für die Simulation und das Quiz muss JavaScript aktiviert sein. Die Anleitung funktioniert auch ohne JavaScript.</noscript>
+        </div>
+        <details class="readout"><summary>Vorlesetext · Simulation</summary><div class="read-body"><p class="spoken">Wir starten mit drei Dateien im Ordner Kurs. Wählt einmal das Format Tar und klickt auf Packen. In der Mitte erscheint eine Archivdatei. Klickt auf Inhalt ansehen. So sehen wir die Namen im Archiv. Erst mit Entpacken entstehen im Zielordner wieder einzelne Dateien. Probiert denselben Ablauf mit der Endung Tar Punkt G Z. Achtet darauf, welcher Buchstabe beim Packbefehl dazukommt.</p></div></details>
+      </section>
+
+      <section class="unit" id="praxis">
+        <p class="eyebrow section-label">03 / Terminal-Anleitung</p>
+        <h2>Jetzt im Terminal</h2>
+        <p class="lede">Nutze ein Linux-Übungssystem mit GNU <code>tar</code>. Führe die Befehle zeilenweise aus und drücke nach jeder Zeile die Eingabetaste. Die Übungen kommen ohne Administratorrechte aus.</p>
+
+        <article class="step">
+          <h3><span>1</span> Den Arbeitsplatz vorbereiten</h3>
+          <p>Öffne über das Anwendungsmenü ein <strong>Terminal</strong>. Lautet die Eingabeaufforderung etwa <code>name@linux:~$</code>, tippe den Befehl erst dahinter. Das Dollarzeichen gehört zur Anzeige. Die erste Zeile erstellt einen frischen Übungsordner mit einem eindeutigen Namen.</p>
+          <div class="command"><pre><code>labor=$(mktemp -d "$HOME/packlabor.XXXXXX") &amp;&amp; cd "$labor"
+pwd
+mkdir kurs
+printf 'Meine Linux-Notizen\n' &gt; kurs/notizen.txt
+printf 'Aufgabe 1: Ein Archiv erstellen\n' &gt; kurs/aufgaben.txt
+printf 'Ein Archiv enthaelt mehrere Dateien.\n' &gt; kurs/loesung.txt
+ls kurs</code></pre></div>
+          <ul class="compact"><li><code>mktemp -d</code> erstellt einen neuen Ordner im persönlichen Ordner (<code>$HOME</code>). Sein Pfad landet in der Variablen <code>labor</code>. Mit <code>&amp;&amp;</code> folgt der Wechsel per <code>cd</code> nur, wenn der erste Teil geklappt hat. <code>pwd</code> zeigt, wo du gerade arbeitest.</li><li><code>mkdir</code> legt einen Ordner an. <code>printf</code> schreibt Text und <code>&gt;</code> leitet ihn in die angegebene Datei um. <code>\n</code> fügt einen Zeilenumbruch ein.</li><li><code>ls kurs</code> zeigt die drei Übungsdateien. Bleib für die folgenden Befehle im angezeigten Übungsordner. Wenn die erste Zeile einen Fehler meldet, halte an und prüfe ihn, bevor du weitermachst.</li></ul>
+          <details class="readout"><summary>Vorlesetext · Terminal und Ordner</summary><div class="read-body"><p class="spoken">Ein Terminal ist ein Fenster, in das wir Befehle tippen. Das Dollarzeichen zeigt uns, wo wir anfangen können. Mit dem ersten Befehl legen wir einen frischen Übungsordner an und wechseln dorthin. P W D zeigt uns den aktuellen Ort. Wir erzeugen jetzt einen Ordner namens Kurs und schreiben drei kleine Textdateien hinein. L S zeigt, ob alle drei Dateien da sind.</p></div></details>
+        </article>
+
+        <article class="step">
+          <h3><span>2</span> Ein TAR-Archiv erstellen und prüfen</h3>
+          <p>Der erste Befehl sammelt den Ordner <code>kurs</code> in <code>kurs.tar</code>. Die Quelldateien bleiben im Ordner. Der zweite Befehl listet das Archiv auf.</p>
+          <div class="command"><pre><code>tar -cf kurs.tar kurs/
+tar -tf kurs.tar
+ls -lh kurs.tar</code></pre></div>
+          <div class="flags">
+            <div><code>-c</code><strong>Create</strong><span>Archiv erstellen</span></div>
+            <div><code>-t</code><strong>List</strong><span>Inhalt anzeigen</span></div>
+            <div><code>-x</code><strong>Extract</strong><span>Dateien entpacken</span></div>
+            <div><code>-f</code><strong>File</strong><span>Archivname folgt</span></div>
+          </div>
+          <p><code>-cf</code> und <code>-tf</code> sind Kurzformen mit jeweils zwei Optionen. Der Name direkt nach der Optionsgruppe ist die Archivdatei. In der Liste sollten <code>kurs/</code> und die drei Dateien mit ihrem Pfad erscheinen. <code>ls -lh</code> zeigt unter anderem die Größe in lesbaren Einheiten.</p>
+          <details class="readout"><summary>Vorlesetext · Das erste Archiv</summary><div class="read-body"><p class="spoken">Wir lesen den Befehl schrittweise. Tar ist das Programm. C steht für Create, also erstellen. F bedeutet File. Direkt nach der Optionsgruppe steht deshalb der Name unseres neuen Archivs. Am Ende geben wir an, was hinein soll. Im zweiten Befehl wechseln wir von C zu T. Dadurch sehen wir den Inhalt des Archivs, ohne Dateien auszupacken.</p></div></details>
+        </article>
+
+        <article class="step">
+          <h3><span>3</span><b>Mit <code>tar -xf</code> auspacken</b></h3>
+          <p>Erstelle einen leeren Zielordner. <code>-C</code> mit großem C gibt an, in welchem Ordner <code>tar</code> entpacken soll. Klein <code>-c</code> erstellt ein Archiv.</p>
+          <div class="command"><pre><code>mkdir entpackt
+tar -xf kurs.tar -C entpackt
+ls entpackt/kurs
+cat entpackt/kurs/notizen.txt
+cmp kurs/notizen.txt entpackt/kurs/notizen.txt</code></pre></div>
+          <p><code>cat</code> zeigt den Text. <code>cmp</code> vergleicht beide Dateien Byte für Byte. Bei identischen Dateien bleibt die Ausgabe leer. Bei fremden Archiven zuerst die Liste mit <code>tar -tf</code> ansehen und nur vertrauenswürdige Archive in einen frischen, leeren Ordner entpacken.</p>
+          <details class="readout"><summary>Vorlesetext · Was bedeutet „xf“?</summary><div class="read-body"><p class="spoken">Das kleine X steht für Extract, also auspacken. F kündigt wie vorher den Namen des Archivs an. Das große C lenkt die Ausgabe in unseren leeren Zielordner. Weil wir den ganzen Ordner Kurs archiviert haben, findest du ihn dort als Unterordner wieder. Zum Schluss vergleicht das Programm C M P die Originaldatei und die entpackte Datei. Wenn beide gleich sind, kommt keine Meldung.</p></div></details>
+        </article>
+
+        <article class="step">
+          <h3><span>4</span> Einzeln komprimieren</h3>
+          <p><code>gzip</code>, <code>bzip2</code> und <code>xz</code> komprimieren hier jeweils eine einzelne Datei. Prüfe die Programme vorher mit <code>command -v gzip</code>, <code>command -v bzip2</code> oder <code>command -v xz</code>. Ein ausgegebener Pfad zeigt, dass das Programm verfügbar ist. Mit <code>-c</code> schreibt der jeweilige Kompressor auf die Standardausgabe, normalerweise das Terminal. Wir leiten die Ausgabe mit <code>&gt;</code> in eine neue Datei um, damit die Eingabedatei erhalten bleibt.</p>
+          <div class="command"><pre><code>gzip -c kurs/notizen.txt &gt; notizen.txt.gz
+bzip2 -c kurs/notizen.txt &gt; notizen.txt.bz2
+xz -c kurs/notizen.txt &gt; notizen.txt.xz
+gzip -dc notizen.txt.gz &gt; notizen-gzip.txt
+bzip2 -dc notizen.txt.bz2 &gt; notizen-bzip2.txt
+xz -dc notizen.txt.xz &gt; notizen-xz.txt
+ls -lh kurs/notizen.txt notizen.txt.*</code></pre></div>
+          <p><code>-d</code> bedeutet dekomprimieren. Zusammen mit <code>-c</code> bleibt auch die komprimierte Datei erhalten. Tippe die Zeilen mit <code>&gt;</code> nur für vorhandene Programme ein, da die Shell die Zieldatei schon vor dem Programmstart anlegt. Ein sehr kurzer Text kann nach dem Komprimieren durch Verwaltungsdaten sogar größer sein.</p>
+          <details class="readout"><summary>Vorlesetext · Was passiert beim Komprimieren?</summary><div class="read-body"><p class="spoken">Schreibt gedanklich zehnmal das Wort Hallo hintereinander. Wir könnten uns die zehn Wiederholungen viel kürzer als Anweisung merken. Bei echten Kompressionsprogrammen sind die Verfahren komplizierter, die Idee ist ähnlich. Die Programme können am Ende aus der kürzeren Darstellung dieselben Daten wiederherstellen. Bei einem winzigen Text kann der Platz für Zusatzinformationen größer sein als unsere Ersparnis.</p></div></details>
+        </article>
+
+        <article class="step">
+          <h3><span>5</span> Archivieren und komprimieren in einem Befehl</h3>
+          <p>GNU <code>tar</code> kann beim Erstellen das passende Kompressionsprogramm aufrufen. Die Optionen unterscheiden Groß- und Kleinschreibung. In <code>-cJf</code> steht ein großes J.</p>
+          <div class="command"><pre><code>tar -czf kurs.tar.gz kurs/
+tar -cjf kurs.tar.bz2 kurs/
+tar -cJf kurs.tar.xz kurs/
+ls -lh kurs.tar kurs.tar.gz kurs.tar.bz2 kurs.tar.xz</code></pre></div>
+          <p>Erstelle und vergleiche nur die Formate, für die das jeweilige Programm installiert ist. Beim Anzeigen und Auspacken erkennt GNU <code>tar</code> diese Kompressionen bei lokalen Archivdateien automatisch. Hier ist der komplette Ablauf nach dem Packen für gzip.</p>
+          <div class="command"><pre><code>tar -tf kurs.tar.gz
+mkdir aus-gzip
+tar -xf kurs.tar.gz -C aus-gzip
+ls aus-gzip/kurs</code></pre></div>
+          <p>Für bzip2 oder xz ersetze den Archivnamen und verwende jeweils einen neuen Zielordner. Eine Dateiendung ist ein Hinweis auf das Format. Die Kompression entsteht durch die gewählte Option.</p>
+          <details class="readout"><summary>Vorlesetext · Die Endungen lesen</summary><div class="read-body"><p class="spoken">Lest den Namen Kurs Punkt Tar Punkt G Z von links nach rechts. Kurs ist unser Name. Tar sagt, dass die Dateien zuerst gebündelt wurden. G Z sagt, dass darauf noch die Gzip-Komprimierung liegt. Das kleine Z wählt Gzip, das kleine J wählt Bzip zwei. Das große J wählt X Z. Beim Auspacken erkennt GNU Tar diese Formate selbst. Darum reicht hier wieder X F.</p></div></details>
+        </article>
+
+        <article class="step">
+          <h3><span>6</span><b>Ein ZIP-Archiv mit <code>zip</code> ausprobieren</b></h3>
+          <p>ZIP bündelt mehrere Dateien und kann sie komprimieren. Das Format ist auf vielen Systemen direkt nutzbar. Für dieses Beispiel brauchst du <code>zip</code> und <code>unzip</code>.</p>
+          <div class="command"><pre><code>zip -r kurs.zip kurs/
+unzip -l kurs.zip
+mkdir aus-zip
+unzip kurs.zip -d aus-zip
+ls aus-zip/kurs</code></pre></div>
+          <p><code>zip -r</code> nimmt den Ordner mitsamt Unterordnern auf. <code>unzip -l</code> zeigt den Inhalt. <code>unzip -d</code> legt das Ziel für die entpackten Dateien fest.</p>
+          <details class="readout"><summary>Vorlesetext · ZIP im Vergleich</summary><div class="read-body"><p class="spoken">ZIP kennt ihr vielleicht schon aus einem Dateimanager. Es kann mehrere Dateien bündeln und sie komprimieren. Wir verwenden Zip zum Erstellen und Unzip zum Prüfen und Auspacken. Das kleine R führt Zip durch die Unterordner. Achtet auf den Zielordner beim Auspacken. Wir wollen die Originale und die Kopien leicht auseinanderhalten können.</p></div></details>
+        </article>
+
+        <details class="troubles"><summary>Wenn ein Befehl nicht klappt</summary><ul class="compact">
+          <li><strong>„command not found“</strong> bedeutet, dass die Shell das Programm nicht findet. Prüfe z. B. mit <code>command -v bzip2</code>, ob es verfügbar ist. Die Paketnamen sind häufig <code>bzip2</code>, <code>xz-utils</code> (Debian/Ubuntu) oder <code>xz</code> (Fedora) sowie <code>zip</code> und <code>unzip</code>.</li>
+          <li><strong>„No such file or directory“</strong> bedeutet, dass eine Datei oder ein Ordner fehlt. Prüfe Ort und Schreibweise mit <code>pwd</code>, <code>ls</code> und <code>ls kurs</code>. Linux unterscheidet etwa <code>Kurs</code> und <code>kurs</code>.</li>
+          <li><strong>„File exists“</strong> bei <code>mkdir</code> heißt, dass es den Ordner bereits gibt. Für eine Wiederholung kannst du einen neuen Namen wählen und denselben Namen beim Entpacken verwenden.</li>
+        </ul></details>
+      </section>
+
+      <section class="unit" id="spickzettel">
+        <p class="eyebrow section-label">04 / Nachschlagen</p>
+        <h2>Spickzettel für den Alltag</h2>
+        <div class="table-scroll" tabindex="0" aria-label="Übersicht der Packbefehle">
+          <table><thead><tr><th scope="col">Format</th><th scope="col">Erstellen</th><th scope="col">Ansehen</th><th scope="col">Entpacken¹</th></tr></thead><tbody>
+            <tr><th scope="row">TAR</th><td><code>tar -cf kurs.tar kurs/</code></td><td><code>tar -tf kurs.tar</code></td><td><code>tar -xf kurs.tar -C ziel</code></td></tr>
+            <tr><th scope="row">TAR + gzip</th><td><code>tar -czf kurs.tar.gz kurs/</code></td><td><code>tar -tf kurs.tar.gz</code></td><td><code>tar -xf kurs.tar.gz -C ziel</code></td></tr>
+            <tr><th scope="row">TAR + bzip2</th><td><code>tar -cjf kurs.tar.bz2 kurs/</code></td><td><code>tar -tf kurs.tar.bz2</code></td><td><code>tar -xf kurs.tar.bz2 -C ziel</code></td></tr>
+            <tr><th scope="row">TAR + xz</th><td><code>tar -cJf kurs.tar.xz kurs/</code></td><td><code>tar -tf kurs.tar.xz</code></td><td><code>tar -xf kurs.tar.xz -C ziel</code></td></tr>
+            <tr><th scope="row">ZIP</th><td><code>zip -r kurs.zip kurs/</code></td><td><code>unzip -l kurs.zip</code></td><td><code>unzip kurs.zip -d ziel</code></td></tr>
+          </tbody></table>
+        </div>
+        <p class="note">¹ Lege pro Versuch einen frischen Zielordner an, etwa mit <code>mkdir ziel</code>. Die TAR-Beispiele verwenden GNU <code>tar</code>.</p>
+        <div class="tip"><strong>Welches Format passt?</strong><p><code>.tar</code> bündelt Dateien. <code>.tar.gz</code> ist eine verbreitete Wahl unter Linux. <code>.tar.bz2</code> und <code>.tar.xz</code> begegnen dir zum Beispiel bei Softwarearchiven. Bei <code>.zip</code> können Empfänger das Paket oft mit ihrem Dateimanager öffnen. Vergleiche Größe und Zeit mit eigenen Beispieldateien, wenn beides wichtig ist.</p></div>
+      </section>
+
+      <section class="unit" id="quiz">
+        <p class="eyebrow section-label">05 / Selbsttest</p>
+        <h2>Was ist hängen geblieben?</h2>
+        <p class="lede">Wähle pro Frage eine Antwort. Du bekommst zu jeder Antwort eine kurze Erklärung.</p>
+        <form id="quiz-form">
+          <fieldset data-correct="b" data-explanation="tar bündelt Dateien. Bei tar -cf fügst du keine Kompressionsoption hinzu."><legend>1. Was macht <code>tar -cf kurs.tar kurs/</code>?</legend>
+            <label><input type="radio" name="q1" value="a"> Es entpackt <code>kurs.tar</code>.</label>
+            <label><input type="radio" name="q1" value="b"> Es erstellt ein TAR-Archiv aus dem Ordner <code>kurs/</code>.</label>
+            <label><input type="radio" name="q1" value="c"> Es erstellt automatisch ein ZIP-Archiv.</label>
+            <p class="feedback" hidden></p>
+          </fieldset>
+          <fieldset data-correct="a" data-explanation="Mit -t listest du das Archiv auf. -f kündigt den Namen der Archivdatei an."><legend>2. Wie siehst du den Inhalt eines TAR-Archivs?</legend>
+            <label><input type="radio" name="q2" value="a"> <code>tar -tf kurs.tar</code></label>
+            <label><input type="radio" name="q2" value="b"> <code>tar -xf kurs.tar</code></label>
+            <label><input type="radio" name="q2" value="c"> <code>ls kurs.tar</code></label>
+            <p class="feedback" hidden></p>
+          </fieldset>
+          <fieldset data-correct="c" data-explanation="Das große J wählt xz. Das kleine j wählt bzip2 und z wählt gzip."><legend>3. Welche Option wählt bei GNU <code>tar</code> xz?</legend>
+            <label><input type="radio" name="q3" value="a"> <code>-z</code></label>
+            <label><input type="radio" name="q3" value="b"> <code>-j</code></label>
+            <label><input type="radio" name="q3" value="c"> <code>-J</code></label>
+            <p class="feedback" hidden></p>
+          </fieldset>
+          <fieldset data-correct="b" data-explanation="-x entpackt und -C ziel führt das Entpacken im Ordner ziel aus. Der Ordner muss bereits existieren."><legend>4. Welcher Befehl entpackt ein TAR-Archiv in <code>ziel</code>?</legend>
+            <label><input type="radio" name="q4" value="a"> <code>tar -tf kurs.tar -C ziel</code></label>
+            <label><input type="radio" name="q4" value="b"> <code>tar -xf kurs.tar -C ziel</code></label>
+            <label><input type="radio" name="q4" value="c"> <code>tar -cf kurs.tar ziel</code></label>
+            <p class="feedback" hidden></p>
+          </fieldset>
+          <div class="quiz-actions"><button class="button primary" type="submit">Antworten prüfen</button><button class="button outline" type="reset">Neu starten</button></div>
+          <p id="quiz-result" role="status"></p>
+        </form>
+        <div class="tip"><strong>Abschlussaufgabe</strong><p>Wähle eines der komprimierten Formate. Packe den Ordner <code>kurs</code>, prüfe den Archivinhalt, entpacke in einen neuen Ordner und vergleiche eine Datei mit <code>cmp</code>. Erkläre deinem Sitznachbarn, an welcher Stelle archiviert und an welcher Stelle komprimiert wurde.</p></div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap footer-inner"><span>Packlabor · Linux-Grundkurs</span><div class="footer-links"><a href="index.html">🏠 Zurück zur Lern-Suite</a><a href="#start">Nach oben ↑</a></div></div></footer>
+<script>
+'use strict';
+
+const formats = {
+  tar: { suffix: '.tar', flag: '' },
+  gz: { suffix: '.tar.gz', flag: 'z' },
+  bz2: { suffix: '.tar.bz2', flag: 'j' },
+  xz: { suffix: '.tar.xz', flag: 'J' },
+  zip: { suffix: '.zip' }
+};
+const fileNames = ['notizen.txt', 'aufgaben.txt', 'loesung.txt'];
+const sim = document.querySelector('.sim');
+const simLog = document.querySelector('#sim-log');
+const archiveState = document.querySelector('#archive-state');
+const outputState = document.querySelector('#output-state');
+const archiveStage = document.querySelector('#archive-stage');
+const outputStage = document.querySelector('#output-stage');
+let packed = false;
+
+function resetSimulation() {
+  packed = false;
+  archiveState.textContent = 'Noch leer';
+  outputState.textContent = 'Noch leer';
+  archiveStage.classList.remove('done');
+  outputStage.classList.remove('done');
+  simLog.textContent = 'Wähle ein Format und beginne mit „Packen“.';
+}
+
+function addLog(lines) {
+  simLog.textContent = simLog.textContent ? simLog.textContent + '\n\n' + lines : lines;
+}
+
+sim.addEventListener('change', resetSimulation);
+sim.addEventListener('click', (event) => {
+  const action = event.target.closest('[data-action]')?.dataset.action;
+  if (!action) return;
+  if (action === 'reset') {
+    resetSimulation();
+    return;
+  }
+  const format = sim.querySelector('input:checked').value;
+  const archive = 'kurs' + formats[format].suffix;
+  const isZip = format === 'zip';
+  const paths = fileNames.map((name) => 'kurs/' + name);
+
+  if (action === 'pack') {
+    if (!packed) simLog.textContent = '';
+    packed = true;
+    archiveState.textContent = archive;
+    archiveStage.classList.add('done');
+    const command = isZip ? 'zip -r ' + archive : 'tar -c' + formats[format].flag + 'f ' + archive;
+    addLog('$ ' + command + ' kurs/\n' + (isZip ? ['kurs/', ...paths].map((path) => '  adding: ' + path).join('\n') : '[Simulation] Archiv erstellt.'));
+    return;
+  }
+  if (!packed) {
+    simLog.textContent = 'Das Archiv fehlt. Klicke zuerst auf „Packen“.';
+    return;
+  }
+  if (action === 'list') {
+    const command = isZip ? 'unzip -l ' : 'tar -tf ';
+    const heading = isZip ? '[Simulation] Archivliste (nur Namen)\n' : '';
+    addLog('$ ' + command + archive + '\n' + heading + ['kurs/', ...paths].join('\n'));
+    return;
+  }
+  if (outputStage.classList.contains('done')) {
+    addLog('[Simulation] Der Zielordner enthält bereits die Dateien. Setze das Labor für einen neuen Versuch zurück.');
+    return;
+  }
+  const command = isZip ? 'unzip ' + archive + ' -d ziel' : 'tar -xf ' + archive + ' -C ziel';
+  outputState.textContent = 'ziel/kurs/ · 3 Dateien';
+  outputStage.classList.add('done');
+  addLog('$ mkdir ziel\n$ ' + command + '\n[Simulation] Dateien im Zielordner\n' + paths.map((path) => 'ziel/' + path).join('\n'));
+});
+
+const quiz = document.querySelector('#quiz-form');
+const quizResult = document.querySelector('#quiz-result');
+const questions = [...quiz.querySelectorAll('fieldset')];
+
+quiz.addEventListener('submit', (event) => {
+  event.preventDefault();
+  let correctCount = 0;
+  let unanswered = 0;
+  for (const question of questions) {
+    const selected = question.querySelector('input:checked');
+    const feedback = question.querySelector('.feedback');
+    const isCorrect = selected?.value === question.dataset.correct;
+    if (!selected) unanswered += 1;
+    if (isCorrect) correctCount += 1;
+    feedback.classList.toggle('correct', isCorrect);
+    feedback.textContent = selected
+      ? (isCorrect ? 'Richtig. ' : 'Noch nicht richtig. ') + question.dataset.explanation
+      : 'Wähle eine Antwort.';
+    feedback.hidden = false;
+  }
+  quizResult.textContent = correctCount + ' von ' + questions.length + ' richtig.' + (unanswered ? ' Offen: ' + unanswered + '.' : '');
+});
+quiz.addEventListener('reset', () => {
+  for (const feedback of quiz.querySelectorAll('.feedback')) feedback.hidden = true;
+  quizResult.textContent = '';
+});
+quiz.addEventListener('change', (event) => {
+  event.target.closest('fieldset').querySelector('.feedback').hidden = true;
+  quizResult.textContent = '';
+});
+
+for (const command of document.querySelectorAll('.command')) {
+  const header = document.createElement('div');
+  header.className = 'command-head';
+  const button = document.createElement('button');
+  button.className = 'copy';
+  button.type = 'button';
+  button.textContent = 'Kopieren';
+  button.addEventListener('click', async () => {
+    const code = command.querySelector('code');
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = 'Kopiert ✓';
+    } catch {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = 'Markiert · Strg+C';
+    }
+  });
+  header.append(button);
+  command.prepend(header);
+}
+
+if ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) {
+  const speech = window.speechSynthesis;
+  for (const body of document.querySelectorAll('.read-body')) {
+    const controls = document.createElement('div');
+    controls.className = 'read-actions';
+    const play = document.createElement('button');
+    const stop = document.createElement('button');
+    const status = document.createElement('span');
+    play.type = stop.type = 'button';
+    play.textContent = 'Anhören';
+    stop.textContent = 'Stoppen';
+    status.setAttribute('role', 'status');
+    play.addEventListener('click', () => {
+      const germanVoice = speech.getVoices().find((voice) => /^de(?:-|_|$)/i.test(voice.lang));
+      speech.cancel();
+      status.textContent = '';
+      const utterance = new SpeechSynthesisUtterance(body.querySelector('.spoken').textContent);
+      utterance.lang = 'de-DE';
+      if (germanVoice) utterance.voice = germanVoice;
+      utterance.rate = 0.91;
+      utterance.addEventListener('error', (event) => {
+        if (!['canceled', 'interrupted'].includes(event.error)) status.textContent = 'Sprachausgabe auf diesem Gerät nicht verfügbar.';
+      });
+      speech.speak(utterance);
+    });
+    stop.addEventListener('click', () => speech.cancel());
+    controls.append(play, stop, status);
+    body.append(controls);
+  }
+}
+</script>
+</body>
+</html>

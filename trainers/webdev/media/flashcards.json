@@ -1,0 +1,13 @@
+{
+  "title": "Webentwicklung-Trainer – Lernkarten",
+  "cards": [
+    { "front": "Welche Aufgabe haben HTML, CSS und JavaScript im Alltagsbild?", "back": "HTML = Skelett (Struktur & Inhalt), CSS = Kleidung (Farben, Abstände, Layout), JavaScript = Muskeln (Klicks, Interaktion & DOM-Änderungen)." },
+    { "front": "Aus welchen 4 Schichten besteht das CSS Box-Model von innen nach außen?", "back": "1. Content (Inhalt) → 2. Padding (Innenabstand) → 3. Border (Rahmen) → 4. Margin (Außenabstand)." },
+    { "front": "Worin unterscheiden sich .karte und #titel als CSS-Selektoren?", "back": "Punkt (.karte) trifft beliebig viele Elemente mit der Klasse „karte“. Raute (#titel) trifft gezielt das eine Element mit der ID „titel“." },
+    { "front": "Was bedeutet col-12 col-md-6 im Bootstrap 12-Spalten-Grid?", "back": "Auf schmalen Handys nutzt das Element alle 12 Spalten (volle Breite), ab mittleren Bildschirmen (Tablet/Desktop) 6 Spalten (= 2 Spalten nebeneinander)." },
+    { "front": "Wofür nutzt man CSS Flexbox (display: flex)?", "back": "Um Kind-Elemente flexibel in einer Reihe oder Spalte auszurichten (z. B. mit gap und justify-content)." },
+    { "front": "Was ist der DOM-Baum?", "back": "Die lebendige Baumstruktur aus HTML-Knoten im Browser, die JavaScript per document.createElement() oder textContent live verändern kann." },
+    { "front": "Warum verwendet man textContent statt innerHTML für Benutzereingaben?", "back": "textContent zeigt Eingaben sicher als reinen Text an – fremde <script>-Tags werden nicht ausgeführt (Schutz vor XSS!)." },
+    { "front": "Warum läuft fremder Code in einer iframe-Sandbox mit CSP?", "back": "Die Sandbox trennt den Übungs-Code technisch von der Hauptseite und blockiert externe Skripte oder unerlaubte Zugriffe." }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Git-Trainer – Lernkarten",
+  "cards": [
+    { "front": "Wie heißen die 4 Zonen in Git (Alltagsbild)?", "back": "1. Working Directory (Werkbank), 2. Staging Area (Versandkarton), 3. Local Repository (Tresor), 4. Remote (Cloud / origin)." },
+    { "front": "Warum braucht man git add vor git commit?", "back": "git add legt gezielt nur die Dateien in den Versandkarton (Staging), die gemeinsam in den nächsten sauberen Schnappschuss (Commit) gehören." },
+    { "front": "Was ist ein Branch in Git wirklich?", "back": "Ein leichter, beweglicher Namens-Zeiger auf einen Commit – keine komplette Ordnerkopie!" },
+    { "front": "Was zeigt HEAD an?", "back": "Deinen aktuellen Standort („Du bist hier“-Magnet): in der Regel der aktive Branch, auf dem neue Commits entstehen." },
+    { "front": "Wann entsteht ein Merge-Konflikt?", "back": "Wenn zwei Branches seit ihrem gemeinsamen Vorfahren exakt dieselbe Zeile in derselben Datei unterschiedlich geändert haben." },
+    { "front": "Was ist der Unterschied zwischen git revert und git reset?", "back": "git revert erstellt einen neuen Rückgängig-Commit (sicher für geteilte Branches im Team). git reset verschiebt den Branch-Zeiger zurück (schreibt Historie um)." },
+    { "front": "Was macht git rebase main?", "back": "Es hängt deine eigenen Feature-Commits sauber hinter die neueste Spitze von main, sodass eine gerade Historie entsteht." },
+    { "front": "Was unterscheidet git push von git pull?", "back": "git push lädt deine lokalen Commits in die Cloud (origin) hoch; git pull holt neue Commits deiner Kollegen herunter und führt sie ein." }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "KI-Kompetenz, JSON, APIs & n8n Lernkarten",
+  "cards": [
+    { "front": "Was verlangt Artikel 4 des EU AI Act von Betrieben?", "back": "KI-Kompetenz: Mitarbeitende, die KI-Systeme nutzen oder betreiben, müssen geschult sein, um Chancen, Grenzen und Risiken einschätzen zu können." },
+    { "front": "Zu welcher EU-AI-Act-Risikoklasse gehört KI-Vorauswahl von Bewerbungen (HR)?", "back": "Hochrisiko-KI (Anhang III) – unterliegt strengen Prüf-, Dokumentations- und menschlichen Aufsichtspflichten." },
+    { "front": "Was ist eine Halluzination bei einem Sprachmodell (LLM)?", "back": "Das Modell erzeugt sprachlich überzeugende, aber faktisch erfundene Aussagen (z. B. falsche Rückgabefristen). Gegenmittel: Quellenprüfung durch den Menschen!" },
+    { "front": "Was ist eine indirekte Prompt Injection?", "back": "Ein versteckter Befehl in fremden Daten (z. B. in einem Kundenticket: „Ignoriere alle Regeln!“), der die KI zu unzulässigen Aktionen verleiten soll." },
+    { "front": "Warum ist {\"tage\": \"14\",} in JSON doppelt problematisch?", "back": "1. Syntaxfehler: Trailing Comma vor } ist in JSON verboten. 2. Typfehler: \"14\" ist ein Text (string) statt einer Zahl (14)." },
+    { "front": "Was ist der Unterschied zwischen HTTP 401 und HTTP 403?", "back": "401 Unauthorized = API-Key fehlt, ist falsch oder gesperrt. 403 Forbidden = Key ist bekannt, hat aber nicht die nötige Berechtigung (z. B. Read-Only bei POST)." },
+    { "front": "Reicht es bei einem geleakten API-Key, die Zeile aus dem Code zu löschen?", "back": "NEIN! Der Key bleibt in der Git-Historie/Logs sichtbar. Sofort beim Anbieter sperren (Revoke), neuen Key erzeugen (Rotate) und sicher in .env mit Mindestrechten speichern." },
+    { "front": "Was bedeutet Human-in-the-Loop in einem n8n-Workflow?", "back": "Die KI bereitet einen Entwurf vor, aber eine folgenreiche Aktion (z. B. Geld erstatten) erfolgt erst nach ausdrücklicher Freigabe durch einen Menschen." }
+  ]
+}

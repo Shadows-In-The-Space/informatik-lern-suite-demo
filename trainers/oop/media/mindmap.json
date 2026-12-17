@@ -1,0 +1,164 @@
+{
+  "name": "OOP Fahrzeug-Fabrik",
+  "children": [
+    {
+      "name": "Klasse vs. Objekt",
+      "children": [
+        {
+          "name": "Klasse (Bauplan/Stempel)",
+          "children": [
+            {
+              "name": "Attribute (Eigenschaften/Daten)"
+            },
+            {
+              "name": "Methoden (Fähigkeiten/Aktionen)"
+            }
+          ]
+        },
+        {
+          "name": "Objekt / Instanz",
+          "children": [
+            {
+              "name": "Eigener Speicherplatz"
+            },
+            {
+              "name": "Eigener Zustand"
+            }
+          ]
+        },
+        {
+          "name": "Konstruktor (Bau-Anleitung für Startwerte)"
+        }
+      ]
+    },
+    {
+      "name": "Abstrakte Klasse",
+      "children": [
+        {
+          "name": "Unvollständiger Grund-Bauplan"
+        },
+        {
+          "name": "Sammelt gemeinsame Merkmale"
+        },
+        {
+          "name": "Keine direkte Objekt-Erzeugung (new blockiert)"
+        },
+        {
+          "name": "Basis für konkrete Unterklassen"
+        }
+      ]
+    },
+    {
+      "name": "Vererbung & Stammbaum",
+      "children": [
+        {
+          "name": "Unterklasse übernimmt Attribute/Methoden"
+        },
+        {
+          "name": "Vermeidung von doppeltem Code"
+        },
+        {
+          "name": "Überschreiben (Override)",
+          "children": [
+            {
+              "name": "Ersetzt geerbte Methode"
+            }
+          ]
+        },
+        {
+          "name": "Method-Lookup",
+          "children": [
+            {
+              "name": "Suche im Stammbaum nach oben"
+            }
+          ]
+        },
+        {
+          "name": "super()",
+          "children": [
+            {
+              "name": "Nutzt Logik der Elternklasse"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Kapselung (Encapsulation)",
+      "children": [
+        {
+          "name": "Schutz interner Daten (private)"
+        },
+        {
+          "name": "Verhindert ungültige Zustände"
+        },
+        {
+          "name": "Zugriff über geprüfte Methoden (Setter)"
+        }
+      ]
+    },
+    {
+      "name": "Polymorphie",
+      "children": [
+        {
+          "name": "Viele Formen"
+        },
+        {
+          "name": "Einheitlicher Aufruf für verschiedene Objekte"
+        },
+        {
+          "name": "Eigene Ausführung zur Laufzeit"
+        }
+      ]
+    },
+    {
+      "name": "Sprachenvergleich",
+      "children": [
+        {
+          "name": "Python",
+          "children": [
+            {
+              "name": "super().starten()"
+            },
+            {
+              "name": "self._tankstand"
+            }
+          ]
+        },
+        {
+          "name": "JavaScript",
+          "children": [
+            {
+              "name": "extends"
+            },
+            {
+              "name": "#tankstand"
+            }
+          ]
+        },
+        {
+          "name": "Java",
+          "children": [
+            {
+              "name": "extends"
+            },
+            {
+              "name": "private int tankstand"
+            }
+          ]
+        },
+        {
+          "name": "C#",
+          "children": [
+            {
+              "name": ":"
+            },
+            {
+              "name": "base.Starten()"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

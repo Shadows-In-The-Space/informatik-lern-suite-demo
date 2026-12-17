@@ -1,0 +1,13 @@
+{
+  "title": "OOP Fahrzeug-Fabrik – Lernkarten",
+  "cards": [
+    { "front": "Was ist der Unterschied zwischen einer Klasse und einem Objekt?", "back": "Eine Klasse ist der Bauplan (z. B. Auto). Ein Objekt (Instanz) ist das konkret gebaute Fahrzeug mit eigenem Zustand (Farbe, Tankstand)." },
+    { "front": "Warum darf man eine abstrakte Klasse (wie Fahrzeug) nicht direkt instanziieren?", "back": "Sie ist ein unvollständiger Grund-Bauplan für gemeinsame Eigenschaften. Erst konkrete Unterklassen (Auto, Bus, LKW) ergänzen fehlende Details." },
+    { "front": "Was bewirkt Vererbung (extends)?", "back": "Eine Unterklasse übernimmt automatisch alle Attribute und Methoden ihrer Elternklasse und kann eigene hinzufügen, ohne Code zu doppeln." },
+    { "front": "Was bedeutet Überschreiben (Override)?", "back": "Eine Unterklasse ersetzt eine geerbte Methode durch eine eigene, speziellere Umsetzung mit demselben Namen (z. B. LKW.hupen() → HOOOONK!)." },
+    { "front": "Wofür nutzt man super() in einer Methode?", "back": "Um innerhalb einer überschriebenen Methode bewusst zuerst die Original-Version der Elternklasse aufzurufen und danach eigene Schritte anzuhängen." },
+    { "front": "Was ist Kapselung (z. B. privates Feld _tankstand)?", "back": "Interne Daten werden gegen direktes Überschreiben geschützt und dürfen nur über geprüfte Methoden wie tanken(liter) verändert werden." },
+    { "front": "Was bedeutet Polymorphie („Viele Formen“)?", "back": "Verschiedene Objekte verstehen denselben Methodenaufruf (z. B. starten()), reagieren aber jeweils passend zu ihrer eigenen Klasse." },
+    { "front": "Was zeigt die Method-Lookup-Spur?", "back": "Die Suche von der eigenen Klasse im Stammbaum nach oben zur Elternklasse, bis die gesuchte Methode gefunden wird." }
+  ]
+}

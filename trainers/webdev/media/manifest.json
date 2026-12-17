@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "trainerId": "webdev",
+  "title": "Webentwicklung-Trainer",
+  "practiceLabel": "🌐 Praxis (HTML/CSS/JS-Sandbox & 8 Quests)",
+  "sheetTabLabel": "📄 Webdev-Spickzettel",
+  "tipText": "Erst die 4 Schichten (HTML, CSS, Bootstrap, JS) verstehen, dann live in der Vorschau testen!",
+  "media": {
+    "video": {
+      "status": "included",
+      "file": "erklaervideo.mp4",
+      "title": "Erklärvideo: Die 4 Schichten einer Webseite",
+      "description": "HTML-Skelett, CSS Box-Model & Flexbox, Bootstrap 12-Spalten-Grid und JavaScript DOM-Events + XSS-Schutz.",
+      "downloadName": "Webdev_Erklaervideo.mp4"
+    },
+    "audio": {
+      "status": "included",
+      "file": "podcast.m4a",
+      "title": "Lern-Podcast: Wie Webseiten funktionieren",
+      "description": "Ruhiger Audio-Podcast zu DOM-Baum, Margin vs. Padding, Responsive Design und textContent vs. innerHTML.",
+      "downloadName": "Webdev_Podcast.m4a"
+    },
+    "poster": {
+      "status": "pending",
+      "file": "infoblatt_poster.png",
+      "title": "Webentwicklung Spickzettel-Poster",
+      "downloadName": "Webdev_Infoblatt_Poster.png"
+    },
+    "sheet": {
+      "status": "included",
+      "file": "infoblatt_webdev.md",
+      "title": "Webdev-Spickzettel",
+      "downloadName": "Webdev_Infoblatt.md"
+    },
+    "flashcards": {
+      "status": "included",
+      "file": "flashcards.json",
+      "title": "Webentwicklung Lernkarten"
+    },
+    "quiz": {
+      "status": "included",
+      "file": "quiz.json",
+      "title": "Webentwicklung Quiz"
+    },
+    "mindmap": {
+      "status": "included",
+      "file": "mindmap.json",
+      "title": "Webentwicklung Guide"
+    }
+  }
+}

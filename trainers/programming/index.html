@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programmier- &amp; Algorithmen-Trainer (IHK FIAE) – Kinderleicht bis Prüfungsreif</title>
+  <link rel="stylesheet" href="../../shared/styles_base.css" />
+  <link rel="stylesheet" href="../../shared/layout.css" />
+  <link rel="stylesheet" href="../../shared/theory.css" />
+  <link rel="stylesheet" href="css/programming.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a href="../../index.html" class="hub-link">🏠 Hub</a>
+      <span class="brand-badge prog-badge">🧠</span>
+      <div>
+        <h1>Programmier- &amp; Algorithmen-Trainer (IHK FIAE)</h1>
+        <p class="subtitle">Kinderleicht erklärt (ab 10 J.) · PAP/Struktogramm · Arrays/Listen · Bubblesort · A-Stern (A*) · Bug-Jagd</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="btn-tour" class="btn btn-tour">🎓 Tour: An</button>
+      <button id="btn-glossary" class="btn">📖 Begriffe</button>
+      <button id="btn-reset" class="btn btn-danger-ghost">↺ Reset</button>
+    </div>
+  </header>
+
+  <aside class="tour-bar" id="tour-bar" aria-live="polite">
+    <div class="tour-left">
+      <div class="tour-meta">
+        <span class="tour-step-pill" id="tour-step-pill">Schritt 1 / 7</span>
+        <span class="tour-badge" id="tour-badge"></span>
+        <strong class="tour-title" id="tour-title"></strong>
+      </div>
+      <p class="tour-text" id="tour-text"></p>
+      <p class="tour-why" id="tour-why"></p>
+    </div>
+    <div class="tour-controls">
+      <button type="button" id="tour-demo" class="btn btn-mini-accent" hidden>▶ Live vorführen</button>
+      <button type="button" id="tour-prev" class="btn btn-mini">← Zurück</button>
+      <button type="button" id="tour-next" class="btn btn-primary btn-mini">Weiter →</button>
+      <button type="button" id="tour-close" class="btn btn-mini">✕ Aus</button>
+    </div>
+  </aside>
+
+  <!-- 5 LEARNING WORKBENCH TABS -->
+  <nav class="mode-bar" id="mode-tabs" aria-label="Lern-Modi">
+    <button type="button" class="mode-tab active" data-mode="basics">⚙️ 1. Grundlagen &amp; Funktionen</button>
+    <button type="button" class="mode-tab" data-mode="arrays">📦 2. Arrays, Listen &amp; Strukturen</button>
+    <button type="button" class="mode-tab" data-mode="sort">🫧 3. Sortierlabor (Bubblesort)</button>
+    <button type="button" class="mode-tab" data-mode="pathfinder">🗺️ 4. Pathfinding (A-Stern &amp; Co.)</button>
+    <button type="button" class="mode-tab" data-mode="workshop">🧪 5. Selbst programmieren &amp; IHK-Tests</button>
+  </nav>
+
+  <main class="prog-main" id="prog-main">
+    <!-- LEFT COLUMN: 7-View Code/Diagram Mirror + Trace Table (Schreibtischtest) -->
+    <section class="pane" id="prog-left-pane">
+      <div class="subpanel code-panel" id="code-panel">
+        <div class="panel-header" id="code-header">
+          <span id="code-title">💻 Bauplan &amp; Code-Spiegel</span>
+          <div class="view-tabs" id="code-view-tabs">
+            <button type="button" class="view-tab active" data-view="pseudo">📝 Pseudo</button>
+            <button type="button" class="view-tab" data-view="struktogramm">🧱 Struktogramm</button>
+            <button type="button" class="view-tab" data-view="pap">🔀 PAP</button>
+            <button type="button" class="view-tab" data-view="python">Python</button>
+            <button type="button" class="view-tab" data-view="js">JS</button>
+            <button type="button" class="view-tab" data-view="java">Java</button>
+            <button type="button" class="view-tab" data-view="csharp">C#</button>
+          </div>
+        </div>
+
+        <!-- Unified Time-Travel Debugger Controls -->
+        <div class="stepper-bar" id="stepper-bar">
+          <button type="button" id="btn-step-start" class="btn btn-mini" title="An den Anfang">⏮</button>
+          <button type="button" id="btn-step-prev" class="btn btn-mini" title="1 Schritt zurück">◀ Zurück</button>
+          <button type="button" id="btn-step-play" class="btn btn-primary btn-mini">▶ Play</button>
+          <button type="button" id="btn-step-next" class="btn btn-mini" title="1 Schritt vor">Weiter ▶</button>
+          <span class="pill" id="step-counter">Schritt 0 / 0</span>
+          <label class="speed-lbl">Tempo:
+            <select id="sel-speed" class="mini-select">
+              <option value="1100">0.5x (Sehr ruhig)</option>
+              <option value="650" selected>1x (Normal)</option>
+              <option value="320">2x (Schnell)</option>
+              <option value="130">4x (Turbo)</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- ELI10 Live Narration Bubble -->
+        <div class="eli10-banner" id="eli10-banner">
+          🧸 Wähle rechts ein Szenario und klicke auf „Weiter ▶“ oder „▶ Play“!
+        </div>
+
+        <!-- Code lines OR Struktogramm OR PAP SVG -->
+        <div class="code-stage" id="code-stage"></div>
+      </div>
+
+      <!-- Bottom-Left: Schreibtischtest / Trace Table -->
+      <div class="subpanel trace-panel" id="trace-panel">
+        <div class="panel-header">
+          <span>📋 Detektiv-Notizblock (Schreibtischtest / Tracetabelle)</span>
+          <button type="button" id="btn-quiz-mode" class="btn btn-mini" title="Rate im nächsten Schritt selbst einen Wert wie in der IHK-Prüfung!">🧠 Selbst raten: Aus</button>
+        </div>
+        <div class="quiz-bar" id="quiz-bar" hidden></div>
+        <div class="trace-scroll" id="trace-scroll"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: Mode Visual Stage + 12 IHK Quests -->
+    <section class="pane" id="prog-right-pane">
+      <div class="subpanel stage-panel" id="stage-panel">
+        <div class="panel-header" id="stage-header">
+          <span id="stage-title">🎬 Kinderleichte Live-Bühne</span>
+          <span class="pill" id="stage-pill">Bereit</span>
+        </div>
+        <div class="stage-controls" id="stage-controls"></div>
+        <div class="stage-body" id="stage-body"></div>
+      </div>
+
+      <div class="quests-wrap" id="prog-quests-panel">
+        <div class="panel-header">
+          <span>🎯 IHK-FIAE Lernpfad (12 Quests)</span>
+          <span class="quest-progress" id="quest-progress">0 / 12 erledigt</span>
+        </div>
+        <div class="quests-list" id="quests-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="glossary-modal" class="modal">
+    <div class="modal-box glossary-box">
+      <div class="glossary-head">
+        <h2>📖 Programmier- &amp; IHK-Begriffe kinderleicht erklärt</h2>
+        <button type="button" id="gloss-close" class="btn btn-mini">✕ Schließen</button>
+      </div>
+      <div class="glossary-grid" id="glossary-grid"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

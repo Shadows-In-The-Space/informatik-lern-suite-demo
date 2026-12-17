@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zahlungsstopp · Awareness-Labor</title>
+<link rel="stylesheet" href="shared/styles_base.css">
+<style>
+body{margin:0;color:#182a2d;background:#f4f3ec;font:1rem/1.55 system-ui,sans-serif}
+main{width:min(100%,48rem);margin:auto;padding:clamp(1rem,5vw,3rem)}
+a{color:#185b50}header{margin:1rem 0;border-top:5px solid #185b50;padding-top:1rem}h1{font-size:clamp(2rem,7vw,3.8rem);line-height:1;margin:.5rem 0}h2{font-size:1.25rem}
+.tag{color:#185b50;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+article,details{background:#fff;border:1px solid #bbc6c0;border-left:5px solid #185b50;padding:1rem;margin:1.25rem 0;border-radius:.4rem}
+button{display:block;font:inherit;text-align:left;min-height:44px;width:100%;margin:.45rem 0;padding:.65rem .85rem;border:1px solid #54716b;background:#fff;color:#152826;border-radius:.4rem;cursor:pointer}button[hidden]{display:none}
+button:hover{background:#e8f4ec}button:focus-visible,summary:focus-visible,h2:focus-visible,a:focus-visible{outline:3px solid #1555a0;outline-offset:3px}
+#next{background:#185b50;color:white;font-weight:700}#feedback:not(:empty){border-left:4px solid #a17311;padding:.6rem 1rem;background:#fff8df}small{display:block;margin-top:1rem}
+
+body{background:#eee9f6;color:#242039}
+main{width:min(100%,74rem)}
+header{border-top:0;background:#28213f;color:#fff4db;padding:1.3rem clamp(1rem,4vw,2.4rem);border-radius:.7rem;box-shadow:5px 5px 0 #f0ad28}
+header .tag{color:#ffd460}a{color:#432e72}
+h1{font-size:clamp(2.4rem,8vw,5rem);letter-spacing:-.05em}
+article{border:3px solid #28213f;border-radius:.55rem;box-shadow:4px 4px 0 #c6b7dd}article .tag{color:#493977}
+.play-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(1rem,4vw,2.75rem);align-items:start}
+.comic{margin:1rem 0;display:grid;gap:.7rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.comic figure{border:3px solid #28213f;background:#fff3dc;margin:0;box-shadow:3px 3px 0 #28213f}
+.comic figure:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.comic svg{display:block;width:100%;height:auto}.comic figcaption{font-size:.92em;padding:.35rem .55rem;font-weight:750}.comic figure:last-child figcaption{font-size:1.1em}
+.comic .n{color:#5d386b;margin-right:.35rem}.board button{border:2px solid #403662;box-shadow:2px 2px 0 #d9c9ed}
+.board button[aria-pressed=true]{background:#faf0c8;outline:2px solid #523e87}
+#mode{width:auto;margin-left:auto;border:2px solid #403662;font-weight:700}
+#reveal,#next{background:#36265a;color:#fff7d9;font-weight:750}
+button[hidden]{display:none}
+.projector main{width:min(100%,86rem);font-size:clamp(1.05rem,2vw,1.42rem)}
+.projector .board button{padding:.75rem}
+@media(max-width:700px){.play-grid{grid-template-columns:1fr;gap:0}.comic{margin:.5rem 0}article{margin:1rem 0}}
+</style></head>
+<body><main>
+<a href="index.html">← Zur Lern-Suite</a>
+<header><p class="tag">Awareness-Labor</p><h1>Zahlungsstopp</h1><p>Zwei kurze Bürofälle. Was würdest du als Nächstes tun?</p></header>
+<article><p class="tag" id="step"></p><h2 id="title" tabindex="-1"></h2><p id="scenario"></p></article>
+<button id="mode" type="button" aria-pressed="false">Beamer-Modus einschalten</button>
+<div class="play-grid">
+<section id="comic" class="comic" aria-label="Die Geschichte als Comic"></section>
+<div class="board">
+<section id="choices" aria-label="Deine Möglichkeiten"></section>
+<p id="feedback" role="status"></p><button id="next" type="button" hidden></button>
+<button id="reveal" type="button" hidden>Entscheidung auflösen</button>
+</div></div>
+<noscript>Für die Übung muss JavaScript eingeschaltet sein.</noscript>
+<details><summary>Hinweis für Dozierende</summary>
+<p>Im Beamer-Modus erst abstimmen und zwei Begründungen sammeln. Dann eine Option auswählen und auf „Entscheidung auflösen“ klicken. Fall 2 kann beim nächsten Termin als kurzer Transfer-Check dienen.</p>
+<p>Auswertung: Hat die Person die Änderung angehalten und einen bereits hinterlegten Kontakt zur Prüfung gewählt?</p></details>
+<small>Fiktive Fälle. Kein Versand, kein Tracking. Entscheidungen bleiben nicht gespeichert.</small>
+</main>
+<script>
+'use strict';
+// Each option explains its consequence; the correct action unlocks the next case.
+const cases=[
+ {title:'Eine Rechnung ist heute fällig',scenario:'Eine Nachricht, die angeblich vom Lieferanten kommt, bittet dich für die heutige Überweisung um eine neue Bankverbindung. Rechnung und Betrag sind dir bekannt. Die Nachricht enthält keinen Link.',
+ choices:[
+ ['Die Zahlung umstellen: Der Betrag stimmt ja.','Die richtige Summe bestätigt das neue Konto nicht. Die Zahlung könnte beim falschen Empfänger landen.'],
+ ['Auf die Nachricht antworten und fragen, ob die Bankverbindung stimmt.','Die Antwort geht an dieselbe Quelle. Du bekommst dadurch keine unabhängige Bestätigung.'],
+ ['Die Zahlung anhalten und über die bereits hinterlegte Lieferantennummer nachfragen.',null]],
+ success:'Du hältst die Zahlung an und prüfst die Änderung über einen Kontakt, den ihr schon vorher hattet. Gib auch intern Bescheid.'},
+ {title:'Ein Anruf kurz vor Feierabend',scenario:'Jemand gibt sich am Telefon als Kontakt eures Dienstleisters aus. Künftige Zahlungen sollen auf ein anderes Konto gehen. Für Rückfragen nennt die Person eine neue Telefonnummer.',
+ choices:[
+ ['Über die bisher hinterlegte Nummer zurückrufen und bis zur Klärung nichts ändern.',null],
+ ['Die neu genannte Nummer anrufen, um die Änderung bestätigen zu lassen.','Diese Nummer stammt aus derselben Anfrage. Eine Bestätigung darüber ist nicht unabhängig.'],
+ ['Das Konto ändern, wenn die anrufende Person den Namen des Dienstleisters kennt.','Ein bekannter Firmenname bestätigt nicht, wer gerade anruft.']],
+ success:'Auch am Telefon gilt: Änderung pausieren, über bekannte Kontaktdaten prüfen und intern Bescheid geben.'}
+];
+const el=id=>document.getElementById(id);
+const next=el('next');
+const mode=el('mode'), reveal=el('reveal');
+let current=0, solved=false, projector=false, pending=null;
+
+ // Original vector scenes. Captions convey the same story without relying on color or the images.
+const art={
+ mail:'<path fill="#f3a5aa" d="M0 0h220v120H0z"/><path fill="#f5c739" d="M0 120 132 0h88v120z"/><rect x="36" y="24" width="147" height="70" rx="8" fill="#fff5df"/><path d="m38 32 72 46 71-46M38 87l45-32m98 32-45-32"/><circle cx="181" cy="27" r="15" fill="#e96955"/><path d="M181 20v8m0 5v1"/>',
+ phone:'<path fill="#96d7c1" d="M0 0h220v120H0z"/><path fill="#bdd5fa" d="M0 112 149 0h71v120H0z"/><rect x="72" y="11" width="78" height="98" rx="12" fill="#383057"/><rect x="80" y="23" width="62" height="66" rx="4" fill="#fff5df"/><path fill="none" d="M104 45c-8 9 2 24 14 26l5-8-7-5-4 4c-4-1-8-7-6-10l4-3-3-6z"/><path d="M105 99h13M55 32l-11-8m10 25-15 1m123-20 12-10m-11 27 16 1"/>',
+ clock:'<path fill="#a2c6fc" d="M0 0h220v120H0z"/><path fill="#d2c0f1" d="M0 93 183 0h37v120H0z"/><circle cx="108" cy="60" r="43" fill="#fff5df"/><path d="M108 30v31l-19 10"/><path d="m59 23-10-10m106 13 10-10m-7 80 10 10"/>',
+ desk:'<path fill="#ffd974" d="M0 0h220v120H0z"/><path fill="#f1a5ac" d="M104 120 220 0v120z"/><path fill="#7dc8b6" d="M37 120v-20c3-10 15-17 33-17s30 7 33 17v20z"/><circle cx="70" cy="55" r="24" fill="#e8aa7d"/><path fill="#4a3650" d="M45 55c0-22 14-30 30-28 15 1 22 13 20 24-10 0-19-4-26-12-5 7-13 12-24 13z"/><path d="M63 56h1m15 0h1m-15 11q6 4 11 0"/><rect x="115" y="17" width="73" height="56" rx="8" fill="#fff5df"/><path fill="#fff5df" d="m125 72-11 14 25-13"/><path fill="none" d="M145 36c1-10 19-9 19 1 0 7-10 8-10 14m0 8v1"/>'
+};
+const panels=[
+ [['mail','Eine scheinbar vertraute Mail kommt rein.'],['clock','Die Rechnung ist heute fällig.'],['desk','Die Bankverbindung soll sich ändern.']],
+ [['phone','Kurz vor Feierabend klingelt das Telefon.'],['clock','Die Änderung soll für die nächsten Zahlungen gelten.'],['desk','Für Rückfragen nennt der Anrufer eine neue Nummer.']]
+];
+function renderComic(){
+ el('comic').innerHTML=panels[current].map(([key,caption],i)=>
+  '<figure><svg viewBox="0 0 220 120" aria-hidden="true" focusable="false"><g stroke="#28213f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+art[key]+'</g></svg><figcaption><span class="n">'+(i+1)+'</span>'+caption+'</figcaption></figure>'
+ ).join('');
+}
+
+function resolve(consequence,c){
+ if(solved)return;
+ if(consequence){el('feedback').textContent=consequence+' Versuch es noch einmal.';return;}
+ solved=true;
+ reveal.hidden=true;
+ el('feedback').textContent=c.success;
+ next.textContent=current===0?'Weiter zu Fall 2':'Beide Fälle erneut spielen';
+ next.hidden=false;
+}
+mode.addEventListener('click',()=>{
+ projector=!projector;
+ document.body.classList.toggle('projector',projector);
+ mode.setAttribute('aria-pressed',String(projector));
+ mode.textContent=projector?'Beamer-Modus ausschalten':'Beamer-Modus einschalten';
+ // Preserve completed cards but discard any unrevealed vote on switching modes.
+ if(!solved)render(false);
+});
+reveal.addEventListener('click',()=>{
+ if(!pending||solved)return;
+ const [result,task]=pending;
+ pending=null;
+ reveal.hidden=true;
+ resolve(result,task);
+ if(solved)next.focus();
+ else (el('choices').querySelector('[aria-pressed="true"]')||el('title')).focus();
+});
+function render(moveFocus){
+ const c=cases[current];
+ renderComic();
+ pending=null;
+ reveal.hidden=true;
+ el('step').textContent='Fall '+(current+1)+' von '+cases.length;
+ el('title').textContent=c.title;
+ el('scenario').textContent=c.scenario;
+ el('feedback').textContent='';
+ el('choices').replaceChildren();
+ next.hidden=true;
+ solved=false;
+ for(const [label,consequence] of c.choices){
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=label;
+  button.addEventListener('click',()=>{
+   if(solved)return;
+   if(!projector){resolve(consequence,c);return;}
+   for(const option of el('choices').children)option.setAttribute('aria-pressed',String(option===button));
+   pending=[consequence,c];
+   el('feedback').textContent='Auswahl steht. Erst begründen, dann auflösen.';
+   reveal.hidden=false;
+  });
+  if(projector)button.setAttribute('aria-pressed','false');
+  el('choices').append(button);
+ }
+ if(moveFocus)el('title').focus();
+}
+next.addEventListener('click',()=>{if(solved){current=(current+1)%cases.length;render(true);}});
+render(false);
+</script>
+</body></html>

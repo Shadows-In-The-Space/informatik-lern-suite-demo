@@ -1,0 +1,41 @@
+{
+  "name": "Netzwerk & Subnetting (Hauspost-Prinzip)",
+  "children": [
+    {
+      "name": "IPv4 & CIDR",
+      "children": [
+        { "name": "32 Bit = 4 Oktette à 8 Bit (0–255)" },
+        { "name": "Netzanteil (Flur) vs. Hostanteil (Zimmer)" },
+        { "name": "Netz-ID (alle Host-Bits 0) & Broadcast (alle 1)" },
+        { "name": "Formel: 2^(32 - CIDR) - 2 nutzbare Hosts" },
+        { "name": "Randfälle: /31 (Punkt-zu-Punkt) & /32 (Einzelhost)" }
+      ]
+    },
+    {
+      "name": "Subnetting (Netz zerlegen)",
+      "children": [
+        { "name": "Bits vom Hostanteil ausleihen" },
+        { "name": "/24 → 2× /25 (126 Hosts) oder 4× /26 (62 Hosts)" },
+        { "name": "Abteilungen & Gäste-WLAN sauber trennen" }
+      ]
+    },
+    {
+      "name": "Routing & DNS",
+      "children": [
+        { "name": "DNS = Telefonbuch (Name → IPv4)" },
+        { "name": "IP AND Maske prüft: gleicher Flur?" },
+        { "name": "Gleiches Netz → direkt per ARP" },
+        { "name": "Fremdes Netz → Standard-Gateway (Router)" }
+      ]
+    },
+    {
+      "name": "TCP, UDP & Firewall",
+      "children": [
+        { "name": "TCP = Einschreiben (SYN → SYN-ACK → ACK)" },
+        { "name": "UDP = Postkarte (schnell, z. B. DNS 53)" },
+        { "name": "Ports: HTTPS 443 · SSH 22 · DNS 53 · MySQL 3306" },
+        { "name": "Firewall: First Match Wins (von oben nach unten) + Default Deny" }
+      ]
+    }
+  ]
+}

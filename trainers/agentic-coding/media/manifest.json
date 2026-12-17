@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "trainerId": "agentic-coding",
+  "title": "Agentic Coding & CLI-Agenten-Harnesses",
+  "practiceLabel": "⚡ Praxis (Agent-Loop & Harnesses · 8 Quests)",
+  "sheetTabLabel": "📄 Agentic-Spickzettel",
+  "tipText": "Erst Agent-Loop, MCP/Skill/Plugin/Rules & Sandbox-Schutz verstehen, dann im CLI-Labor diagnostizieren!",
+  "media": {
+    "video": {
+      "status": "included",
+      "file": "erklaervideo.mp4",
+      "title": "Erklärvideo: Agentic Coding, MCP, Skills & Harnesses",
+      "description": "Vom Chatbot zum CLI-Coding-Agenten: Sandbox, Tool-Use, MCP, Skills, Hermes & OpenCode erklärt.",
+      "downloadName": "Agentic_Coding_Erklaervideo.mp4"
+    },
+    "audio": {
+      "status": "included",
+      "file": "podcast.m4a",
+      "title": "Lern-Podcast: Sicher coden mit Hermes & OpenCode",
+      "description": "Alltagsnaher Podcast über Agent-Loops, Read-Only-Diagnose, Prompt Injection und Lieferketten-Schutz.",
+      "downloadName": "Agentic_Coding_Podcast.m4a"
+    },
+    "poster": {
+      "status": "pending",
+      "file": "infoblatt_poster.png",
+      "title": "Agentic Coding Spickzettel-Poster",
+      "downloadName": "Agentic_Coding_Infoblatt_Poster.png"
+    },
+    "sheet": {
+      "status": "included",
+      "file": "infoblatt_agentic-coding.md",
+      "title": "Agentic Coding & Harnesses Spickzettel",
+      "downloadName": "Agentic_Coding_Infoblatt.md"
+    },
+    "flashcards": {
+      "status": "included",
+      "file": "flashcards.json",
+      "title": "Agentic Coding Lernkarten"
+    },
+    "quiz": {
+      "status": "included",
+      "file": "quiz.json",
+      "title": "Agentic Coding & Harnesses Quiz"
+    },
+    "mindmap": {
+      "status": "included",
+      "file": "mindmap.json",
+      "title": "Agentic Coding & CLI-Harnesses"
+    }
+  }
+}

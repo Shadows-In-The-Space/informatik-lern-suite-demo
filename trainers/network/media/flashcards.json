@@ -1,0 +1,15 @@
+{
+  "title": "Netzwerk- & Subnetting-Lernkarten",
+  "cards": [
+    { "front": "Wie viele Bits hat eine IPv4-Adresse?", "back": "32 Bit – aufgeteilt in 4 Oktette (Blöcke) zu je 8 Bit (jeweils 0 bis 255)." },
+    { "front": "Wofür steht das /24 in 192.168.10.25/24?", "back": "Die ersten 24 Bit von links bilden den Netzanteil (Subnetzmaske 255.255.255.0). Die restlichen 8 Bit sind Host-Bits." },
+    { "front": "Wie viele nutzbare Hosts passen in ein /26-Subnetz?", "back": "62 nutzbare Hosts: 32 − 26 = 6 Host-Bits → 2⁶ − 2 = 64 − 2 = 62 (abzüglich Netz-ID und Broadcast)." },
+    { "front": "Warum zieht man bei der Host-Berechnung fast immer 2 ab?", "back": "Die allererste Adresse ist die Netz-ID (Flurschild) und die allerletzte die Broadcast-Adresse (Durchsage an alle)." },
+    { "front": "Was ist die Aufgabe des Standard-Gateways?", "back": "Es leitet Pakete weiter, deren Ziel-IP außerhalb des eigenen Subnetzes liegt (wie die Versandstelle in der Hauspost)." },
+    { "front": "Was macht DNS?", "back": "DNS übersetzt menschenlesbare Namen (z. B. drucker.buero.local) in IP-Adressen (z. B. 192.168.10.20)." },
+    { "front": "Wie lautet der 3-Wege-Handshake bei TCP?", "back": "1. SYN (Client → Server), 2. SYN-ACK (Server → Client), 3. ACK (Client → Server)." },
+    { "front": "Wann nutzt man UDP statt TCP?", "back": "Wenn Geschwindigkeit wichtiger ist als Nachsenden verlorener Pakete – z. B. bei DNS (Port 53), Video-Calls oder Streaming." },
+    { "front": "Welche Ports gehören zu HTTPS, SSH und DNS?", "back": "HTTPS = TCP 443, SSH = TCP 22, DNS = UDP 53 (bei großen Antworten auch TCP 53)." },
+    { "front": "Was bedeutet „First Match Wins“ bei einer Firewall?", "back": "Regeln werden von oben nach unten geprüft – der allererste Treffer entscheidet sofort über ALLOW oder DENY. Spezifische Ausnahmen müssen deshalb über breiten Sperrregeln stehen!" }
+  ]
+}

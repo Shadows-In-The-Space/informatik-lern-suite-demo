@@ -1,0 +1,52 @@
+{
+  "title": "Webentwicklung-Trainer – Quiz",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "question": "Du möchtest den Abstand ZWISCHEN dem Text einer Box und ihrem eigenen Rahmen vergrößern. Welche CSS-Eigenschaft nutzt du?",
+      "answerOptions": [
+        { "text": "padding (Innenabstand)", "isCorrect": true, "rationale": "Genau: Padding liegt zwischen Content und Border." },
+        { "text": "margin (Außenabstand)", "isCorrect": false, "rationale": "Margin schiebt Nachbar-Elemente außerhalb des Rahmens weg." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Was bewirkt die Bootstrap-Klasse „col-12 col-md-4“ für drei Karten in einer .row?",
+      "answerOptions": [
+        { "text": "Auf dem Handy stehen sie untereinander (12/12), ab Tablet zu dritt nebeneinander (3 × 4 = 12).", "isCorrect": true, "rationale": "Richtig: 12 geteilt durch 4 ergibt exakt 3 gleich breite Spalten." },
+        { "text": "Die Karten sind immer 4 Pixel breit.", "isCorrect": false, "rationale": "Bootstrap rechnet in 12 relativen Raster-Spalten, nicht in Pixeln." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Welche Schicht fällt weg, wenn eine Webseite plötzlich ungestylt mit Standard-Schrift und blauen Links erscheint?",
+      "answerOptions": [
+        { "text": "CSS / Bootstrap (Design-Schicht)", "isCorrect": true, "rationale": "Du siehst dann das nackte HTML-Skelett." },
+        { "text": "HTML (Struktur)", "isCorrect": false, "rationale": "Ohne HTML wäre gar kein Inhalt mehr da." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Wie reagierst du in JavaScript sauber auf einen Button-Klick?",
+      "answerOptions": [
+        { "text": "btn.addEventListener('click', () => { ... })", "isCorrect": true, "rationale": "Genau: Event-Listener verbinden HTML-Elemente sauber mit JS-Aktionen." },
+        { "text": "display: flex;", "isCorrect": false, "rationale": "display: flex ist eine CSS-Layout-Regel." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Warum sollte man neue Todo-Texte per li.textContent = text statt innerHTML einfügen?",
+      "answerOptions": [
+        { "text": "Um XSS (eingeschleustes HTML/Skript) sicher zu verhindern.", "isCorrect": true, "rationale": "textContent behandelt jede Eingabe garantiert als harmlosen Text." },
+        { "text": "Weil textContent automatisch Farben wählt.", "isCorrect": false, "rationale": "Farben kommen aus CSS; textContent dient der Sicherheit." }
+      ]
+    },
+    {
+      "type": "short_answer",
+      "question": "Erkläre den Unterschied zwischen Margin und Padding am Alltagsbild eines Versandpakets.",
+      "grading": {
+        "modelAnswer": "Padding ist das Luftpolster IM Paket zwischen Inhalt und Kartonwand (Border). Margin ist der freie Abstand AUSSEN zwischen diesem Paket und dem nächsten Paket."
+      }
+    }
+  ]
+}

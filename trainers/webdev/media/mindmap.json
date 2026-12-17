@@ -1,0 +1,188 @@
+{
+  "name": "Webentwicklung Grundlagen",
+  "children": [
+    {
+      "name": "Die 4 Schichten",
+      "children": [
+        {
+          "name": "HTML",
+          "children": [
+            {
+              "name": "Skelett (Inhalt & Struktur)"
+            },
+            {
+              "name": "Elemente: h1, p, ul/li, input, button"
+            }
+          ]
+        },
+        {
+          "name": "CSS",
+          "children": [
+            {
+              "name": "Kleidung & Farbe"
+            },
+            {
+              "name": "Styling: Farben, Schriften, Layout"
+            }
+          ]
+        },
+        {
+          "name": "Bootstrap",
+          "children": [
+            {
+              "name": "Profi-Baukasten"
+            },
+            {
+              "name": "Komponenten & 12-Spalten-Grid"
+            }
+          ]
+        },
+        {
+          "name": "JavaScript",
+          "children": [
+            {
+              "name": "Muskeln & Interaktion"
+            },
+            {
+              "name": "Live-Veränderung im Browser"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HTML & DOM-Baum",
+      "children": [
+        {
+          "name": "Tags & Attribute",
+          "children": [
+            {
+              "name": "id (eindeutig, max. 1x)"
+            },
+            {
+              "name": "class (beliebig oft)"
+            }
+          ]
+        },
+        {
+          "name": "DOM (Document Object Model)",
+          "children": [
+            {
+              "name": "Baum aus Knoten im Speicher"
+            },
+            {
+              "name": "Dynamisch veränderbar durch JS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CSS Grundlagen",
+      "children": [
+        {
+          "name": "Selektoren",
+          "children": [
+            {
+              "name": "Element (z.B. p)"
+            },
+            {
+              "name": "Klasse (z.B. .highlight-card)"
+            },
+            {
+              "name": "ID (z.B. #titel, hohe Spezifität)"
+            }
+          ]
+        },
+        {
+          "name": "Box-Model (4 Schichten)",
+          "children": [
+            {
+              "name": "1. Content (Inhalt)"
+            },
+            {
+              "name": "2. Padding (Innenabstand)"
+            },
+            {
+              "name": "3. Border (Rahmen)"
+            },
+            {
+              "name": "4. Margin (Außenabstand)"
+            }
+          ]
+        },
+        {
+          "name": "Flexbox (display: flex)",
+          "children": [
+            {
+              "name": "justify-content (horizontal)"
+            },
+            {
+              "name": "align-items (vertikal)"
+            },
+            {
+              "name": "gap (Abstand)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Responsive Design & Bootstrap",
+      "children": [
+        {
+          "name": "Ziel",
+          "children": [
+            {
+              "name": "Optimiert für Handy (375px) bis Desktop (960px+)"
+            }
+          ]
+        },
+        {
+          "name": "12-Spalten-Grid (.row)",
+          "children": [
+            {
+              "name": "col-12 (volle Breite / Handy)"
+            },
+            {
+              "name": "col-md-6 (halbe Breite ab md >= 768px)"
+            },
+            {
+              "name": "col-md-4 (drittel Breite)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "JavaScript & Sicherheit",
+      "children": [
+        {
+          "name": "DOM-Manipulation",
+          "children": [
+            {
+              "name": "Elemente finden: querySelector, getElementById"
+            },
+            {
+              "name": "Events: addEventListener('click')"
+            },
+            {
+              "name": "Knoten erstellen: createElement, appendChild"
+            }
+          ]
+        },
+        {
+          "name": "Sicherheit (XSS & CSP)",
+          "children": [
+            {
+              "name": "textContent statt innerHTML (XSS-Schutz)"
+            },
+            {
+              "name": "iframe Sandbox (allow-scripts, ohne allow-same-origin)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

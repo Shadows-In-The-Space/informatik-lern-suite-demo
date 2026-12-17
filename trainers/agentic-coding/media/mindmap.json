@@ -1,0 +1,37 @@
+{
+  "name": "Agentic Coding & CLI-Harnesses",
+  "children": [
+    {
+      "name": "Agent-Loop & Tool Use",
+      "children": [
+        { "name": "Ziel → Überlegen → Tool → Rechteprüfung → Ergebnis" },
+        { "name": "Read-Only-Diagnose vor Build/Write-Freigabe" },
+        { "name": "Schrittbudget gegen Endlosschleifen" }
+      ]
+    },
+    {
+      "name": "4 Bausteine",
+      "children": [
+        { "name": "MCP: Genormte Schnittstelle für externe Tools" },
+        { "name": "Skill (SKILL.md): Wiederverwendbare Checkliste" },
+        { "name": "Plugin: Installierbares Gesamtpaket" },
+        { "name": "Rules (AGENTS.md): Projekt-Hausordnung" }
+      ]
+    },
+    {
+      "name": "Praxis-Harnesses",
+      "children": [
+        { "name": "Hermes: Orchestrator + SOUL.md-Rollen + Übergabe" },
+        { "name": "OpenCode: Plan-Modus vs. Build-Modus + Test-Nachweis" }
+      ]
+    },
+    {
+      "name": "Sicherheit & Abwehr",
+      "children": [
+        { "name": "Ticket-Text = Daten, kein Befehl (Prompt Injection)" },
+        { "name": "Technische Sandbox stärker als höfliche Prompt-Bitte" },
+        { "name": "MCP-Lieferkette prüfen (Least Privilege)" }
+      ]
+    }
+  ]
+}

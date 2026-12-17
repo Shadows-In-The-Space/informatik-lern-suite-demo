@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linux Rechte-Trainer – Visuell &amp; Interaktiv</title>
+  <link rel="stylesheet" href="../../shared/styles_base.css" />
+  <link rel="stylesheet" href="../../shared/layout.css" />
+  <link rel="stylesheet" href="../../shared/theory.css" />
+  <link rel="stylesheet" href="../../shared/gamification.css" />
+  <link rel="stylesheet" href="css/permissions.css" />
+</head>
+<body class="permissions-trainer">
+  <header class="topbar">
+    <div class="brand">
+      <a href="../../index.html" class="hub-link" title="Zurück zum Informatik Lern-Suite Portal">🏠 Hub</a>
+      <span class="brand-badge perm-badge">rwx</span>
+      <div>
+        <h1>Linux Rechte-Trainer</h1>
+        <p class="subtitle">Klassische 12-Bit-POSIX-Rechte (ohne ACLs) · Lesen · Vergeben · Verstehen</p>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+      <span class="topbar-label">Ausweis (su):</span>
+      <div id="active-user-bar" class="actor-bar" role="group" aria-label="Aktiver Benutzer"></div>
+      <span id="topbar-umask" class="umask-pill" title="Aktuelle Erzeugungsmaske für neue Dateien und Ordner">umask 0022</span>
+    </div>
+
+    <div class="topbar-actions" id="topbar-actions">
+      <div id="gamification-hud" class="gam-hud-slot"></div>
+      <button id="btn-tour" class="btn btn-tour" type="button" title="Geführte Einsteiger-Tour ein- oder ausschalten">🎓 Tour: An</button>
+      <button id="btn-glossary" class="btn" type="button" title="Linux-Rechte-Begriffe im Alltagsbild erklärt">📖 Begriffe</button>
+      <button id="btn-beamer" class="btn" type="button" aria-pressed="false" title="Vergrößerte Schrift für Projektor / Unterricht">📽️ Beamer</button>
+      <button id="btn-reveal-mode" class="btn" type="button" aria-pressed="false" title="Ergebnis im Simulator erst nach Klick aufdecken (Kurs-Abstimmung)">👁️ Aufdeck-Modus</button>
+      <button id="btn-undo" class="btn btn-ghost" type="button" title="Letzte Änderung rückgängig machen" disabled>↶ Undo</button>
+      <button id="btn-reset" class="btn btn-danger-ghost" type="button" title="Welt / aktive Quest auf Anfangszustand zurücksetzen">↺ Reset</button>
+    </div>
+  </header>
+
+  <aside class="tour-bar" id="tour-bar" aria-live="polite">
+    <div class="tour-left">
+      <div class="tour-meta">
+        <span class="tour-step-pill" id="tour-step-pill">Schritt 1 / 9</span>
+        <span class="tour-badge" id="tour-badge">Überblick</span>
+        <strong class="tour-title" id="tour-title"></strong>
+      </div>
+      <p class="tour-text" id="tour-text"></p>
+      <p class="tour-why" id="tour-why"></p>
+    </div>
+    <div class="tour-controls">
+      <button type="button" id="tour-demo" class="btn btn-mini-accent" hidden>▶ Live vorführen</button>
+      <button type="button" id="tour-prev" class="btn btn-mini">← Zurück</button>
+      <button type="button" id="tour-next" class="btn btn-primary btn-mini">Weiter →</button>
+      <button type="button" id="tour-close" class="btn btn-mini">✕ Aus</button>
+    </div>
+  </aside>
+
+  <!-- TOP MODE SWITCH: PRAXIS vs. THEORIE & MEDIEN -->
+  <nav class="linux-mode-bar" id="perm-mode-bar" aria-label="Praxis oder Theorie">
+    <div class="linux-mode-tabs">
+      <button type="button" class="linux-mode-tab active" data-main-mode="practice">🖥️ Praxis (Rechte-Sandbox &amp; 10 Quests)</button>
+      <button type="button" class="linux-mode-tab" data-main-mode="theory">📚 Theorie &amp; Medien (Video · Podcast · Mindmap · Lernkarten · Quiz · Poster · Spickzettel)</button>
+    </div>
+    <span class="pill" id="quest-summary-pill">Fortschritt: 0 / 10 Quests</span>
+  </nav>
+
+  <!-- THEORIE & MEDIEN WORKSPACE (7 NotebookLM-Assets 100% offline) -->
+  <section class="theory-workspace" id="perm-theory-workspace" hidden>
+    <div class="theory-subtabs" id="theory-subtabs">
+      <button type="button" class="theory-subtab active" data-sub="media">🎬 Video &amp; 🎙️ Podcast</button>
+      <button type="button" class="theory-subtab" data-sub="mindmap">🧠 Mindmap</button>
+      <button type="button" class="theory-subtab" data-sub="flashcards">🃏 Lernkarten</button>
+      <button type="button" class="theory-subtab" data-sub="quiz">❓ Quiz (10 Fragen)</button>
+      <button type="button" class="theory-subtab" data-sub="poster">🖼️ Infoblatt-Poster</button>
+      <button type="button" class="theory-subtab" data-sub="sheet">📄 Rechte-Spickzettel</button>
+    </div>
+    <div class="theory-stage" id="theory-stage"></div>
+  </section>
+
+  <!-- PRAXIS WORKSPACE (2 Zeilen × 3+2 frei ziehbare Splitter-Panels) -->
+  <main class="perm-workspace" id="perm-workspace">
+    <section class="perm-upper-row" id="perm-upper-row">
+      <!-- Spalte 1: Dateibaum & ls -l Anatomie -->
+      <article class="panel" id="panel-lsl">
+        <header class="panel-header" id="hdr-lsl">
+          <h2>1. Rechte lesen (<code class="inline-code">ls -l</code>)</h2>
+          <span class="panel-tag">Dateibaum &amp; Anatomie</span>
+        </header>
+        <div class="panel-content left-split">
+          <div id="vfs-tree" class="vfs-tree" role="tree" aria-label="Virtuelles Kurs-Dateisystem"></div>
+          <div class="lsl-box">
+            <div id="lsl-anatomy"></div>
+            <div id="lsl-explain"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Spalte 2: Rechte vergeben (Matrix, Oktal, Symbolisch, chown, umask) -->
+      <article class="panel" id="panel-editor">
+        <header class="panel-header" id="hdr-editor">
+          <h2>2. Rechte vergeben &amp; rechnen</h2>
+          <span class="panel-tag">chmod · chown · umask</span>
+        </header>
+        <div id="editor-panel" class="panel-content"></div>
+      </article>
+
+      <!-- Spalte 3: Bedeutung erleben (Wer darf was?) -->
+      <article class="panel" id="panel-simulator">
+        <header class="panel-header" id="hdr-simulator">
+          <h2>3. Bedeutung erleben: „Wer darf was?“</h2>
+          <span class="panel-tag">Live-Pfad-Trace</span>
+        </header>
+        <div id="simulator-panel" class="panel-content"></div>
+      </article>
+    </section>
+
+    <section class="perm-lower-row" id="perm-lower-row">
+      <!-- Unten links: Sicheres Mini-Terminal -->
+      <article class="panel" id="panel-terminal">
+        <header class="panel-header" id="hdr-terminal">
+          <h2>Sicheres Mini-Terminal &amp; Fehler-Coach</h2>
+          <div id="term-chips" class="term-chips"></div>
+        </header>
+        <div class="terminal-wrap">
+          <div id="term-output" class="term-output" aria-live="polite"></div>
+          <div class="term-input-row">
+            <span id="term-prompt" class="term-prompt">anna@kurs:/srv/projekt$</span>
+            <input
+              id="term-input"
+              class="term-input"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="z. B. ls -l · chmod g+w entwurf.txt · su ben · id · help"
+              aria-label="Linux Befehlszeile"
+            />
+          </div>
+        </div>
+      </article>
+
+      <!-- Unten rechts: 10 Praxis-Quests -->
+      <article class="panel" id="panel-quests">
+        <header class="panel-header" id="hdr-quests">
+          <h2>Kurs-Quests (1–10) &amp; Least Privilege</h2>
+          <span class="panel-tag" id="quest-panel-progress">0 / 10 erledigt</span>
+        </header>
+        <div id="quest-panel" class="panel-content"></div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Einsteiger-Glossar (shared/glossary.js) -->
+  <dialog id="glossary-modal" class="modal" aria-labelledby="glossary-title">
+    <div class="modal-box glossary-box">
+      <div class="glossary-head">
+        <h2 id="glossary-title">📖 Linux-Rechte einfach erklärt (Alltagsbilder &amp; Fachbegriffe)</h2>
+        <button type="button" id="gloss-close" class="btn btn-mini">✕ Schließen</button>
+      </div>
+      <div class="glossary-grid" id="glossary-grid"></div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

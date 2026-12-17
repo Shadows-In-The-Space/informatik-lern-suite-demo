@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MySQL- / SQL-Trainer – Visuelle Abfrage-Pipeline &amp; ER-Sandbox</title>
+  <link rel="stylesheet" href="../../shared/styles_base.css" />
+  <link rel="stylesheet" href="../../shared/layout.css" />
+  <link rel="stylesheet" href="../../shared/theory.css" />
+  <link rel="stylesheet" href="css/mysql.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a href="../../index.html" class="hub-link">🏠 Hub</a>
+      <span class="brand-badge sql-badge">SQL</span>
+      <div>
+        <h1>MySQL- / SQL-Trainer</h1>
+        <p class="subtitle">Schul-AGs Datenbank · ER-Diagramm · Live-SQL-Pipeline · JOINs, Transaktionen &amp; Indizes</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <span class="pill" id="tx-pill">Auto-Commit aktiv</span>
+      <button id="btn-tour" class="btn btn-tour">🎓 Tour: An</button>
+      <button id="btn-glossary" class="btn">📖 Begriffe</button>
+      <button id="btn-undo" class="btn" disabled>↶ Undo</button>
+      <button id="btn-reset" class="btn btn-danger-ghost">↺ Reset</button>
+    </div>
+  </header>
+
+  <aside class="tour-bar" id="tour-bar" aria-live="polite">
+    <div class="tour-left">
+      <div class="tour-meta">
+        <span class="tour-step-pill" id="tour-step-pill">Schritt 1 / 5</span>
+        <span class="tour-badge" id="tour-badge"></span>
+        <strong class="tour-title" id="tour-title"></strong>
+      </div>
+      <p class="tour-text" id="tour-text"></p>
+      <p class="tour-why" id="tour-why"></p>
+    </div>
+    <div class="tour-controls">
+      <button type="button" id="tour-demo" class="btn btn-mini-accent" hidden>▶ Live vorführen</button>
+      <button type="button" id="tour-prev" class="btn btn-mini">← Zurück</button>
+      <button type="button" id="tour-next" class="btn btn-primary btn-mini">Weiter →</button>
+      <button type="button" id="tour-close" class="btn btn-mini">✕ Aus</button>
+    </div>
+  </aside>
+
+  <main class="sql-main" id="sql-main">
+    <!-- LEFT: ER Diagram + Live Tables + SQL Editor -->
+    <section class="pane" id="sql-left-pane">
+      <div class="subpanel sql-schema-panel" id="sql-schema-panel">
+        <div class="panel-header" id="sql-schema-header">
+          <span>🗂️ ER-Diagramm &amp; Live-Tabellen (Schul-AGs)</span>
+          <span class="pill">🔑 PK · 🔗 FK-Schutz aktiv</span>
+        </div>
+        <div class="er-box" id="er-box"></div>
+        <div class="tables-strip" id="tables-strip"></div>
+      </div>
+
+      <div class="editor-wrap" id="sql-editor-panel">
+        <div class="panel-header">
+          <span>⌨️ SQL-Abfrage-Editor (Strg+Enter zum Ausführen)</span>
+          <div class="quick-queries" id="quick-queries">
+            <button type="button" class="btn btn-mini" data-q="SELECT * FROM AG;">Alle AGs</button>
+            <button type="button" class="btn btn-mini" data-q="SELECT AG.titel, COUNT(Anmeldung.schueler_id) AS teilnehmer FROM AG INNER JOIN Anmeldung ON AG.id = Anmeldung.ag_id GROUP BY AG.titel;">INNER JOIN</button>
+            <button type="button" class="btn btn-mini" data-q="SELECT AG.titel, COUNT(Anmeldung.schueler_id) AS teilnehmer FROM AG LEFT JOIN Anmeldung ON AG.id = Anmeldung.ag_id GROUP BY AG.titel;">LEFT JOIN</button>
+          </div>
+        </div>
+        <textarea id="sql-editor" class="sql-editor" spellcheck="false" placeholder="SELECT * FROM Schueler;"></textarea>
+        <div class="editor-bar">
+          <span class="sql-feedback" id="sql-feedback">Bereit für deine erste SQL-Abfrage!</span>
+          <button id="btn-run-sql" class="btn btn-primary">▶ Ausführen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Step-by-Step SQL Pipeline + Result Table + Quests -->
+    <section class="pane" id="sql-right-pane">
+      <div class="pipeline-panel" id="pipeline-panel">
+        <div class="panel-header" id="pipeline-header">
+          <span>⚙️ Schritt-für-Schritt SQL-Pipeline (FROM → JOIN → WHERE → GROUP BY → SELECT)</span>
+          <div class="pipe-nav">
+            <button id="btn-pipe-prev" class="btn btn-mini" disabled>← Schritt</button>
+            <span class="pill" id="pipe-step-pill">0 / 0</span>
+            <button id="btn-pipe-next" class="btn btn-mini" disabled>Schritt →</button>
+          </div>
+        </div>
+        <div class="pipe-desc" id="pipe-desc">Führe eine SELECT-Abfrage aus, um hier jeden internen Schritt einzeln zu beobachten!</div>
+        <div class="table-scroll" id="pipe-table"></div>
+      </div>
+
+      <div class="result-panel" id="result-panel">
+        <div class="panel-header">
+          <span>📊 Endergebnis / Abfrageplan</span>
+          <span class="pill" id="res-count-pill">0 Zeilen</span>
+        </div>
+        <div class="table-scroll" id="result-table"></div>
+      </div>
+
+      <div class="quests-wrap" id="sql-quests-panel">
+        <div class="panel-header">
+          <span>🎯 MySQL-Lernpfad (8 Quests)</span>
+          <span class="quest-progress" id="quest-progress">0 / 8 erledigt</span>
+        </div>
+        <div class="quests-list" id="quests-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="glossary-modal" class="modal">
+    <div class="modal-box glossary-box">
+      <div class="glossary-head">
+        <h2>📖 MySQL- &amp; SQL-Begriffe einfach erklärt</h2>
+        <button type="button" id="gloss-close" class="btn btn-mini">✕ Schließen</button>
+      </div>
+      <div class="glossary-grid" id="glossary-grid"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

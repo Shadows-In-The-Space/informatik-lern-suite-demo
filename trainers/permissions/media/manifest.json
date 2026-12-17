@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "trainerId": "permissions",
+  "title": "Linux Rechte-Trainer",
+  "practiceLabel": "🖥️ Praxis (Rechte-Sandbox & 10 Quests)",
+  "sheetTabLabel": "📄 Rechte-Spickzettel",
+  "tipText": "Schau zuerst Video/Podcast oder Poster an und probiere alles direkt im Tab Praxis aus!",
+  "media": {
+    "video": {
+      "status": "included",
+      "file": "erklaervideo.mp4",
+      "title": "Erklärvideo: Linux-Rechte entschlüsselt",
+      "description": "Ruhige Whiteboard-Erklärung für Erwachsene ohne Computer-Erfahrung: Bürogebäude-Metapher, ls -l, r/w/x bei Datei vs. Ordner, Oktal 4-2-1, Eigentümerfalle 0044 und Sonderbits.",
+      "downloadName": "Linux_Rechte_Erklaervideo.mp4"
+    },
+    "audio": {
+      "status": "included",
+      "file": "podcast.m4a",
+      "title": "Lern-Podcast: Das Bürogebäude der Linux Dateirechte",
+      "description": "Lockerer, alltagsnaher Lern-Podcast zum Anhören nebenbei: Hausausweise, Abteilungen, Aktenschränke, Sticky Bit, umask und Least Privilege.",
+      "downloadName": "Linux_Rechte_Podcast.m4a"
+    },
+    "poster": {
+      "status": "included",
+      "file": "infoblatt_poster.png",
+      "title": "Linux-Dateirechte Spickzettel-Poster",
+      "downloadName": "Linux_Rechte_Infoblatt_Poster.png"
+    },
+    "sheet": {
+      "status": "included",
+      "file": "infoblatt_rechte.md",
+      "title": "Linux-Dateirechte: Spickzettel & Kompakthandbuch",
+      "downloadName": "Linux_Rechte_Infoblatt_Spickzettel.md"
+    },
+    "flashcards": {
+      "status": "included",
+      "file": "flashcards.json",
+      "title": "Linux-Dateirechte Lernkarten"
+    },
+    "quiz": {
+      "status": "included",
+      "file": "quiz.json",
+      "title": "Linux Berechtigungen-Quiz"
+    },
+    "mindmap": {
+      "status": "included",
+      "file": "mindmap.json",
+      "title": "Linux Rechte Guide"
+    }
+  }
+}

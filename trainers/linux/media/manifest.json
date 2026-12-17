@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "trainerId": "linux",
+  "title": "Linux Terminal Trainer",
+  "practiceLabel": "🖥️ Praxis (Terminal-Sandbox)",
+  "sheetTabLabel": "📄 Befehls-Spickzettel (33 Befehle)",
+  "tipText": "Schau zuerst Video oder Podcast an, prüfe dein Wissen mit Mindmap & Quiz und übe direkt im Terminal!",
+  "media": {
+    "video": {
+      "status": "included",
+      "file": "erklaervideo.mp4",
+      "title": "Erklärvideo: Keine Angst vor dem Linux-Terminal",
+      "description": "Ruhige Whiteboard-Erklärung für absolute Anfänger & Umschüler: Das Linux-Haus, Pfade, wichtige Tasten und die zentralen Bash-Befehle anschaulich erklärt.",
+      "downloadName": "Linux_Terminal_Erklaervideo.mp4"
+    },
+    "audio": {
+      "status": "included",
+      "file": "podcast.m4a",
+      "title": "Lern-Podcast: Die Logik des Linux Terminals",
+      "description": "Lockerer, ermutigender Audio-Podcast zum Anhören nebenbei oder zur Wiederholung: Warum das Terminal ein Gespräch mit dem Computer ist, wie /, ~, .. und Pipes funktionieren.",
+      "downloadName": "Linux_Terminal_Podcast.m4a"
+    },
+    "poster": {
+      "status": "included",
+      "file": "infoblatt_poster.png",
+      "title": "Linux Terminal Spickzettel-Poster für Einsteiger",
+      "downloadName": "Linux_Terminal_Infoblatt_Poster.png"
+    },
+    "sheet": {
+      "status": "included",
+      "file": "infoblatt_befehle.md",
+      "title": "Linux Terminal: Infoblatt & Befehls-Spickzettel",
+      "downloadName": "Linux_Terminal_Infoblatt_33_Befehle.md"
+    },
+    "flashcards": {
+      "status": "included",
+      "file": "flashcards.json",
+      "title": "Linux Karteikarten"
+    },
+    "quiz": {
+      "status": "included",
+      "file": "quiz.json",
+      "title": "Linux-Terminal Quiz"
+    },
+    "mindmap": {
+      "status": "included",
+      "file": "mindmap.json",
+      "title": "Linux Terminal Guide"
+    }
+  }
+}

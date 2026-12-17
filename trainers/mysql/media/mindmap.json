@@ -1,0 +1,204 @@
+{
+  "name": "MySQL & SQL Theorie",
+  "children": [
+    {
+      "name": "Grundlagen Relationaler DBs",
+      "children": [
+        {
+          "name": "Vermeidung von Datenredundanz"
+        },
+        {
+          "name": "Vermeidung von Änderungsanomalien"
+        },
+        {
+          "name": "Tabellenstruktur & Beziehnungen",
+          "children": [
+            {
+              "name": "Entitätstabellen (z.B. Schueler, AG)"
+            },
+            {
+              "name": "Verbindungstabellen (n:m-Beziehung)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Schlüssel-Konzepte",
+      "children": [
+        {
+          "name": "Primärschlüssel (PRIMARY KEY)",
+          "children": [
+            {
+              "name": "Eindeutige Zeilenidentifikation"
+            },
+            {
+              "name": "Keine Duplikate"
+            },
+            {
+              "name": "Keine NULL-Werte"
+            }
+          ]
+        },
+        {
+          "name": "Fremdschlüssel (FOREIGN KEY)",
+          "children": [
+            {
+              "name": "Verweis auf Primärschlüssel"
+            },
+            {
+              "name": "Referenzielle Integrität"
+            },
+            {
+              "name": "Verhindert ungültige Referenzen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SQL-Ausführungs-Pipeline",
+      "children": [
+        {
+          "name": "1. FROM (Ausgangstabelle)"
+        },
+        {
+          "name": "2. JOIN (Verbinden)"
+        },
+        {
+          "name": "3. WHERE (Zeilen filter vor GROUP BY)"
+        },
+        {
+          "name": "4. GROUP BY (Gruppieren)"
+        },
+        {
+          "name": "5. HAVING (Gruppen filtern nach GROUP BY)"
+        },
+        {
+          "name": "6. SELECT (Spalten & Berechnungen)"
+        },
+        {
+          "name": "7. ORDER BY (Sortierung ASC/DESC)"
+        },
+        {
+          "name": "8. LIMIT (Ergebnis begrenzen)"
+        }
+      ]
+    },
+    {
+      "name": "Joins & Aggregation",
+      "children": [
+        {
+          "name": "INNER JOIN",
+          "children": [
+            {
+              "name": "Nur passende Paare"
+            },
+            {
+              "name": "Entfernt Datensätze ohne Partner"
+            }
+          ]
+        },
+        {
+          "name": "LEFT JOIN",
+          "children": [
+            {
+              "name": "Alle Zeilen der linken Tabelle"
+            },
+            {
+              "name": "NULL-Werte bei fehlenden Partnern"
+            }
+          ]
+        },
+        {
+          "name": "Zählfunktionen (COUNT)",
+          "children": [
+            {
+              "name": "COUNT(*) zählt alle Zeilen"
+            },
+            {
+              "name": "COUNT(Spalte) ignoriert NULL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Transaktionen & ACID",
+      "children": [
+        {
+          "name": "Befehle",
+          "children": [
+            {
+              "name": "BEGIN (Start)"
+            },
+            {
+              "name": "COMMIT (Dauerhaft speichern)"
+            },
+            {
+              "name": "ROLLBACK (Rückgängig machen)"
+            }
+          ]
+        },
+        {
+          "name": "ACID-Prinzip",
+          "children": [
+            {
+              "name": "Atomicity (Unteilbarkeit)"
+            },
+            {
+              "name": "Consistency (Konsistenz)"
+            },
+            {
+              "name": "Isolation (Isolierung)"
+            },
+            {
+              "name": "Durability (Dauerhaftigkeit)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Performance & Indizes",
+      "children": [
+        {
+          "name": "Full Table Scan",
+          "children": [
+            {
+              "name": "Ohne Index"
+            },
+            {
+              "name": "Liest jede Zeile einzeln (langsam)"
+            }
+          ]
+        },
+        {
+          "name": "Index (B-Baum)",
+          "children": [
+            {
+              "name": "Index Lookup (schneller Zugriff)"
+            },
+            {
+              "name": "Nachteil: Extra Speicherplatz"
+            },
+            {
+              "name": "Nachteil: Verlangsamt Schreibzugriffe"
+            }
+          ]
+        },
+        {
+          "name": "EXPLAIN",
+          "children": [
+            {
+              "name": "Zeigt Ausführungsplan"
+            },
+            {
+              "name": "Prüft Index-Nutzung"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

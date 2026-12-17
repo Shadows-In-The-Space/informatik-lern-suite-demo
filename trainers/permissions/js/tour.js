@@ -1,0 +1,205 @@
+/**
+ * Ausführliche ELI5-Geführte Tour (9 Schritte) & Einsteiger-Glossar (12 Begriffe)
+ * für Erwachsene ohne Computer-Erfahrung (Alltagsbild: Bürogebäude, Ausweise & Aktenschränke).
+ */
+
+export const PERMISSIONS_GLOSSARY = [
+  {
+    id: 'user-uid',
+    term: 'Benutzer (User) & UID',
+    badge: '🪪 Hausausweis',
+    simple: 'Jede Person (und jedes Dienstprogramm) hat ein eigenes Benutzerkonto mit eindeutiger Nummer (UID, z. B. anna = 1000).',
+    analogy: 'Dein persönlicher Firmenausweis am Eingang des Bürogebäudes.',
+    inApp: 'Oben in der Leiste wechselst du deinen aktiven Ausweis; rechts im Simulator wählst du, wen du testen willst.',
+  },
+  {
+    id: 'group-gid',
+    term: 'Gruppe (Group) & GID',
+    badge: '👥 Abteilung',
+    simple: 'Mehrere Benutzer können gemeinsam in Gruppen (z. B. devs oder admins) zusammengefasst werden – jede Gruppe hat eine Nummer (GID).',
+    analogy: 'Ein Abteilungs-Schlüssel: Alle Mitglieder der Redaktion (devs) teilen sich Zugriff auf gemeinsame Entwürfe.',
+    inApp: 'Im Simulator siehst du unter jedem Namen direkt alle seine Gruppen (z. B. anna: anna, devs, admins).',
+  },
+  {
+    id: 'root-admins',
+    term: 'root (UID 0) vs. Gruppe admins',
+    badge: '🔑 Generalschlüssel',
+    simple: 'Nur das Konto root mit der Nummer UID 0 hat volle Systemrechte. Die Mitgliedschaft in einer Gruppe namens „admins“ verleiht allein noch keine Root-Rechte!',
+    analogy: 'Nur der Hausmeister (UID 0) hat den echten Generalschlüssel – ein Namensschild „Technik“ öffnet keine fremden Tresore.',
+    inApp: 'Wechsle oben zu root, wenn du Eigentümer ändern (chown) oder Systemordner anpassen möchtest.',
+  },
+  {
+    id: 'lsl',
+    term: 'Berechtigungszeile (ls -l)',
+    badge: '🏷️ 10 Zeichen',
+    simple: 'Die 10 Zeichen am Zeilenanfang (z. B. -rw-r-----) zeigen: 1. Zeichen = Typ (- Datei, d Ordner, l Link), danach 3 Blöcke für Eigentümer (u), Gruppe (g) und Andere (o).',
+    analogy: 'Das Türschild neben jedem Dokument oder Raum – auf einen Blick sichtbar für wen was gilt.',
+    inApp: 'Klicke links in der ls -l Zeile jedes einzelne Zeichen an, um die genaue Bedeutung zu lesen.',
+  },
+  {
+    id: 'rwx-file',
+    term: 'r, w, x bei Dateien (-)',
+    badge: '📄 Blatt Papier',
+    simple: 'r (Read) = Inhalt lesen, w (Write) = Inhalt ändern/überschreiben, x (Execute) = Datei direkt als Programm oder Skript starten.',
+    analogy: 'Ein Blatt Papier lesen (r), mit dem Stift hineinschreiben (w) oder ein Gerät per Knopfdruck starten (x).',
+    inApp: 'Wähle links eine Datei (z. B. entwurf.txt oder backup.sh) – die Matrix zeigt sofort die Datei-Bedeutungen.',
+  },
+  {
+    id: 'rwx-dir',
+    term: 'r, w, x bei Ordnern (d)',
+    badge: '🗄️ Aktenschrank',
+    simple: 'Bei Ordnern heißt r = Namensliste sehen (ls), x = Ordner betreten/bekannte Namen nachschlagen (cd), und w + x zusammen = Einträge anlegen oder entfernen!',
+    analogy: 'r ist das Inhaltsverzeichnis an der Schranktür, x ist der Schlüssel zum Öffnen der Tür, w+x erlaubt Zettel hineinzulegen oder herauszunehmen.',
+    inApp: 'Wähle /srv/freigabe und teste im Simulator r-- gegen --x für gast!',
+  },
+  {
+    id: 'octal',
+    term: 'Oktal-Schreibweise (4-2-1)',
+    badge: '🔢 Punktekarte',
+    simple: 'Für jede Dreiergruppe (u, g, o) addiert man feste Werte: r = 4, w = 2, x = 1, - = 0. So entsteht z. B. rw-r--r-- = 644.',
+    analogy: 'Wie eine kleine Punktekarte je Spalte: Lesen (4) + Schreiben (2) ergibt einfach 6.',
+    inApp: 'In der Rechte-Matrix siehst du rechts neben jeder Zeile live die Rechnung (z. B. 4+2+0 = 6).',
+  },
+  {
+    id: 'chmod',
+    term: 'chmod (oktal & symbolisch)',
+    badge: '🛠️ Schloss ändern',
+    simple: 'Ändert die Zugriffsrechte einer Datei oder eines Ordners – entweder als Zahl (chmod 600) oder gezielt mit Symbolen (chmod g+w). Nur Eigentümer oder root dürfen chmod ausführen.',
+    analogy: 'Das Schloss an deiner eigenen Bürotür neu einstellen – fremde Türen darfst du nicht umbauen.',
+    inApp: 'Änderungen in der Matrix und chmod im Mini-Terminal laufen über exakt dieselbe Prüf-Engine.',
+  },
+  {
+    id: 'chown-chgrp',
+    term: 'chown & chgrp',
+    badge: '🏷️ Besitzerwechsel',
+    simple: 'chown übergibt eine Datei an einen anderen Eigentümer (erfordert root-Privileg). chgrp ändert die Gruppe – das darf auch der Eigentümer selbst für eine eigene Gruppe.',
+    analogy: 'Einen eigenen Aktenordner darfst du deiner Abteilung zuordnen (chgrp), aber das Eigentums-Schild komplett auf jemand anderen umschreiben darf nur die Hausverwaltung (chown).',
+    inApp: 'Öffne in der Mitte den Reiter „Eigentümer (chown/chgrp)“ oder tippe „chown anna:devs entwurf.txt“.',
+  },
+  {
+    id: 'first-match',
+    term: 'First-Match-Wins-Regel (0044)',
+    badge: '🚦 Eine Zeile zählt',
+    simple: 'Linux prüft pro Datei genau EINE passende Rechteklasse in der Reihenfolge Eigentümer → Gruppe → Andere und bricht sofort ab – selbst wenn die passende Zeile leer ist!',
+    analogy: 'Der Türsteher findet deinen Namen auf der Eigentümerliste mit dem Vermerk „kein Zutritt“ und schaut danach gar nicht mehr auf die Abteilungsliste.',
+    inApp: 'Teste in Quest 6 oder Tour-Schritt 7, warum Eigentümerin anna bei 0044 nicht lesen darf, ben aber schon.',
+  },
+  {
+    id: 'special-bits',
+    term: 'Sonderbits (SUID, SGID, Sticky)',
+    badge: '⭐ 4 · 2 · 1',
+    simple: 'SUID (4000, z. B. /usr/bin/passwd): Binärprogramm läuft mit effektiver UID des Eigentümers (bei #!-Skripten ignoriert). SGID (2000, z. B. /srv/projekt): Neue Einträge erben die Ordnergruppe. Sticky (1000, /tmp): Fremde Einträge dürfen nicht gelöscht/umbenannt werden.',
+    analogy: 'SUID = zeitlich begrenzter Dienstausweis beim Werkzeug; SGID = Abteilungs-Stempel im Team-Schrank; Sticky = Schwarzes Brett, an dem niemand fremde Zettel abhängen darf.',
+    inApp: 'Klicke auf /usr/bin/passwd (4755), /srv/projekt (2770) oder /tmp (1777) und beobachte die korallroten s/t-Zeichen.',
+  },
+  {
+    id: 'umask-least-privilege',
+    term: 'umask & Least Privilege',
+    badge: '🛡️ Schutzfilter',
+    simple: 'umask filtert beim Neuanlegen bitweise unerwünschte Rechte heraus (Basis & ~umask; keine Subtraktion!). Least Privilege ist das Sicherheitsziel, immer nur die minimal nötigen Rechte zu vergeben.',
+    analogy: 'umask ist wie eine Schablone, die beim Drucken neuer Dokumente bestimmte Felder direkt abdeckt. Least Privilege heißt: keine Generalschlüssel (777) verteilen, wenn ein Leseschlüssel (640) reicht.',
+    inApp: 'Probiere in der Mitte das „umask-Labor“ aus – und achte in den Quests auf die Least-Privilege-Warnungen!',
+  },
+];
+
+export const PERMISSIONS_TOUR_STEPS = [
+  {
+    id: 'pt1-welcome',
+    title: 'Willkommen im Bürogebäude Linux!',
+    badge: 'Überblick',
+    targetSelector: '.topbar',
+    explanation:
+      'Stell dir einen Linux-Computer wie ein Bürogebäude vor, in dem mehrere Menschen arbeiten. Dateirechte sorgen dafür, dass private Briefe geheim bleiben, Teams gemeinsam arbeiten können und niemand aus Versehen wichtige Dateien löscht. Hier kannst du alles angstfrei ausprobieren – mit Undo (↶) und Reset (↺) geht nichts kaputt.',
+    whyItMatters: 'Du kannst diese Tour oben rechts jederzeit über „🎓 Tour“ ein- oder ausschalten – und über „📖 Begriffe“ jedes Wort nachschlagen.',
+    demoLabel: null,
+    demoKey: null,
+  },
+  {
+    id: 'pt2-users',
+    title: 'Schritt 1: Hausausweise & Abteilungen (User, Gruppe, root)',
+    badge: '👤 Ausweis',
+    targetSelector: '#active-user-bar',
+    explanation:
+      'Jede Person hat einen eigenen Hausausweis mit Nummer (UID, z. B. anna = 1000) und kann zu mehreren Abteilungen gehören (Gruppen / GID, z. B. devs und admins). Nur das Konto „root“ mit UID 0 hat volle Systemrechte – der bloße Gruppenname „admins“ macht noch niemanden zu root!',
+    whyItMatters: 'Im Alltag arbeitet man als normaler Benutzer (anna oder ben) und wechselt nur für echte Systemaufgaben kurz zu root.',
+    demoLabel: '▶ Live vorführen: id & Gruppen von anna prüfen',
+    demoKey: 'demo_id',
+  },
+  {
+    id: 'pt3-lsl',
+    title: 'Schritt 2: Das 10-Zeichen-Türschild lesen (ls -l)',
+    badge: '🔍 Rechte lesen',
+    targetSelector: '#lsl-anatomy',
+    explanation:
+      'Eine Zeile wie „-rw-rw---- anna devs entwurf.txt“ wirkt erst kryptisch, besteht aber aus 4 einfachen Stücken: Das 1. Zeichen sagt, WAS es ist („-“ = Blatt/Datei, „d“ = Schrank/Ordner, „l“ = Wegweiser-Link). Danach folgen 3 Dreiergruppen: Grün = Eigentümer (u), Orange = Gruppe (g), Violett = Alle anderen (o).',
+    whyItMatters: 'Klicke links einfach auf ein beliebiges Zeichen in der ls -l Zeile – darunter erscheint sofort die genaue deutsche Erklärung.',
+    demoLabel: '▶ Live vorführen: entwurf.txt in ls -l zerlegen',
+    demoKey: 'demo_lsl',
+  },
+  {
+    id: 'pt4-rwx-diff',
+    title: 'Schritt 3: r, w, x – Blatt Papier vs. Aktenschrank!',
+    badge: '🔑 r · w · x',
+    targetSelector: '#editor-panel',
+    explanation:
+      'Bei einer Datei (Blatt) bedeutet r = lesen, w = Inhalt ändern, x = Programm starten. Bei einem Ordner (Aktenschrank/Raum) ist es anders: r = Namensliste sehen, x = Raum betreten / bekannten Namen nachschlagen, und w + x zusammen = Einträge anlegen oder entfernen! Fehlt am Ordner das x, kommst du nicht hinein – selbst wenn die Datei darin lesbar wäre.',
+    whyItMatters: 'Das fehlende „x“ auf einem Ordner ist einer der häufigsten Aha-Momente unter Linux.',
+    demoLabel: '▶ Live vorführen: Ordner-x bei /srv/freigabe sperren',
+    demoKey: 'demo_dir_x',
+  },
+  {
+    id: 'pt5-octal',
+    title: 'Schritt 4: Die Punktekarte – Oktal rechnen (4-2-1)',
+    badge: '🔢 Oktal',
+    targetSelector: '#editor-panel',
+    explanation:
+      'Statt Buchstaben tippen viele Profis Zahlen wie 600 oder 640. Das ist keine Geheimschrift, sondern einfaches Addieren je Dreiergruppe: r = 4 Punkte, w = 2 Punkte, x = 1 Punkt, - = 0 Punkte. Beispiel: Lesen (4) + Schreiben (2) = 6. Nur Lesen = 4. Gar nichts = 0. Drei Ziffern ergeben Eigentümer, Gruppe, Andere!',
+    whyItMatters: 'Schau in der Matrix ganz rechts auf die Spalte „Summe“ – dort rechnet die App live mit (z. B. 4+2+0 = 6).',
+    demoLabel: '▶ Live vorführen: 600 vs. 640 im Rechner zeigen',
+    demoKey: 'demo_octal',
+  },
+  {
+    id: 'pt6-chmod',
+    title: 'Schritt 5: Rechte vergeben – per Klick oder Befehl (chmod)',
+    badge: '🛠️ Vergeben',
+    targetSelector: '#panel-terminal',
+    explanation:
+      'Du kannst Rechte wahlweise per Klick in der Matrix setzen ODER unten im Terminal eintippen – beide nutzen exakt dieselbe Prüfung. Startet entwurf.txt mit 0640, darf Kollege ben (devs) nur lesen. Mit „chmod g+w entwurf.txt“ (Gruppe + Schreiben) wird daraus 0660 und ben darf sofort mitschreiben!',
+    whyItMatters: 'Nur der Eigentümer einer Datei (oder root) darf ihr Schloss per chmod umstellen.',
+    demoLabel: '▶ Live vorführen: 0640 → chmod g+w → 0660',
+    demoKey: 'demo_chmod_gw',
+  },
+  {
+    id: 'pt7-firstmatch',
+    title: 'Schritt 6: Der Türsteher-Test & die Eigentümerfalle (0044)',
+    badge: '🚦 Pfad-Prüfung',
+    targetSelector: '#simulator-panel',
+    explanation:
+      'An jeder Tür ab „/“ schaut Linux genau EINMAL nach: Gehört dir die Datei, zählt NUR die Eigentümerzeile (u). Sonst die Gruppenzeile (g), sonst Andere (o). Selbst wenn die passende Zeile leer ist, geht Linux NICHT weiter! Bei Modus 0044 wird deshalb Eigentümerin anna ausgesperrt, obwohl sie in devs ist – während ben über devs lesen darf.',
+    whyItMatters: 'Im Simulator rechts siehst du jeden einzelnen Prüfschritt von „/“ bis zur Datei.',
+    demoLabel: '▶ Live vorführen: Eigentümerfalle 0044 an anna testen',
+    demoKey: 'demo_owner_trap',
+  },
+  {
+    id: 'pt8-special',
+    title: 'Schritt 7: Drei Sonderbits – Team-Stempel, Schwarzes Brett & SUID',
+    badge: '⭐ Sonderbits',
+    targetSelector: '#vfs-tree',
+    explanation:
+      'Drei Spezial-Schlösser lösen typische Büro-Aufgaben: SGID (2xxx, z. B. /srv/projekt) stempelt neue Dateien im Teamordner automatisch auf die Ordnergruppe devs. Sticky Bit (1777, /tmp) verhindert wie ein Schwarzes Brett, dass jemand fremde Zettel abhängt/löscht/umbenennt (Lesen/Inhalt bestimmen weiter die Dateirechte!). SUID (4xxx, /usr/bin/passwd) gibt ausführbaren Binärprogrammen die effektive UID des Eigentümers – bei #!-Skripten ignoriert Linux SUID aus Sicherheitsgründen.',
+    whyItMatters: 'Achte in ls -l auf die korallroten Buchstaben „s“ (SUID/SGID) und „t“ (Sticky Bit).',
+    demoLabel: '▶ Live vorführen: Sticky Bit in /tmp ansehen',
+    demoKey: 'demo_sticky',
+  },
+  {
+    id: 'pt9-least-privilege',
+    title: 'Schritt 8: Goldene Regel (Least Privilege), Theorie & 10 Quests!',
+    badge: '🎯 Loslegen',
+    targetSelector: '#quest-panel',
+    explanation:
+      'Die wichtigste Praxisfrage lautet immer: „Wer genau braucht welches Recht – und wer nicht?“ Wenn Anna schreibt, Ben liest und Gäste draußen bleiben sollen, genügt 0640 (niemals pauschal 777!). Oben im Tab „📚 Theorie & Medien“ warten außerdem Erklärvideo, Podcast, Mindmap, Lernkarten, Quiz & Poster – und unten deine 10 Praxis-Quests!',
+    whyItMatters: 'Alle gelösten Quests werden automatisch im Hub der Informatik Lern-Suite gespeichert.',
+    demoLabel: '▶ Live vorführen: Quest 1 starten',
+    demoKey: 'demo_start_quest1',
+  },
+];

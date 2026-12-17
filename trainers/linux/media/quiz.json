@@ -1,0 +1,357 @@
+{
+  "title": "Linux-Terminal Quiz",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "question": "Welches Sonderzeichen dient im Linux-Terminal als praktische Abkürzung für deinen persönlichen Home-Ordner (z. B. `/home/alex`)?",
+      "answerOptions": [
+        {
+          "text": "~ (Tilde)",
+          "isCorrect": true,
+          "rationale": "Die Tilde `~` ist unter Linux die direkte Abkürzung für das persönliche Home-Verzeichnis des angemeldeten Benutzers."
+        },
+        {
+          "text": "/ (Schrägstrich)",
+          "isCorrect": false,
+          "rationale": "Der einfache Schrägstrich `/` bezeichnet das Wurzelverzeichnis (Root) des gesamten Systems, nicht den persönlichen Ordner."
+        },
+        {
+          "text": ". (Punkt)",
+          "isCorrect": false,
+          "rationale": "Ein einzelner Punkt `.` repräsentiert das aktuelle Verzeichnis, in dem man sich gerade befindet."
+        },
+        {
+          "text": ".. (Doppelpunkt)",
+          "isCorrect": false,
+          "rationale": "Zwei Punkte `..` stehen für den übergeordneten Elternordner."
+        }
+      ],
+      "hint": "Denke an ein Wellen-Symbol auf der Tastatur, das dich von überall sofort nach Hause bringt."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Woran erkennst du auf einen Blick, dass es sich bei einer Wegbeschreibung um einen absoluten Pfad handelt?",
+      "answerOptions": [
+        {
+          "text": "Er beginnt immer mit einem Schrägstrich `/` an der Systemwurzel.",
+          "isCorrect": true,
+          "rationale": "Absolute Pfade beginnen immer an der Wurzel `/` des Dateisystems und beschreiben den vollständigen Weg unabhängig vom aktuellen Standort."
+        },
+        {
+          "text": "Er beginnt immer mit zwei Punkten `..` am Anfang.",
+          "isCorrect": false,
+          "rationale": "Das Kürzel `..` dient relativen Pfadbeschreibungen, um eine Ordnerebene höher in den Elternordner zu steigen."
+        },
+        {
+          "text": "Er beginnt direkt ohne Schrägstrich mit dem Namen eines Unterordners.",
+          "isCorrect": false,
+          "rationale": "Pfade, die ohne `/` beginnen, sind relative Pfade, da sie vom aktuellen Standort aus gehen."
+        },
+        {
+          "text": "Er darf ausschließlich Zahlen und keine Buchstaben enthalten.",
+          "isCorrect": false,
+          "rationale": "Absoluten Pfaden liegt eine Verzeichnisstruktur zugrunde, die aus normalen Ordner- und Dateinamen besteht."
+        }
+      ],
+      "hint": "Achte darauf, womit die Postadresse im Linux-Haus startet – direkt beim Haupteingang."
+    },
+    {
+      "type": "fill_in_the_blank",
+      "question": "Wenn du verschachtelte Ordner wie `urlaub/2026/fotos` in einem einzigen Schritt erstellen möchtest, obwohl die Zwischenordner noch fehlen, nutzt du den Befehl `mkdir` mit der Option ___.",
+      "bestAnswer": "-p",
+      "acceptableAnswers": [
+        "-p"
+      ],
+      "rationale": "Die Option `-p` (parent) sorgt dafür, dass `mkdir` alle fehlenden Zwischenordner im Pfad automatisch mitbaut.",
+      "hint": "Der Buchstabe steht für das englische Wort 'parents' (Elternordner)."
+    },
+    {
+      "type": "multiple_select",
+      "question": "Warum schlägt der Befehl `cp bilder backup/` fehl, wenn `bilder` ein Ordner mit Inhalt ist, und welche Aussagen dazu sind korrekt?",
+      "answerOptions": [
+        {
+          "text": "Für das Kopieren von ganzen Ordnern samt Inhalt ist die Option `-r` (rekursiv) Pflicht.",
+          "isCorrect": true,
+          "rationale": "Der Parameter `-r` sorgt dafür, dass der Ordner inklusive aller enthaltenen Unterordner und Dateien kopiert wird."
+        },
+        {
+          "text": "Ohne zusätzliche Option verweigert `cp` das Kopieren von Verzeichnissen.",
+          "isCorrect": true,
+          "rationale": "Standardmäßig ist `cp` nur für einzelne Dateien ausgelegt und bricht bei Ordnern ohne die Option `-r` ab."
+        },
+        {
+          "text": "Ordner lassen sich grundsätzlich nicht kopieren, sondern nur mit `mv` verschieben.",
+          "isCorrect": false,
+          "rationale": "Ordner können mit `cp -r` sehr wohl dupliziert werden, während `mv` das Original an einen neuen Ort bewegt."
+        },
+        {
+          "text": "Der Befehl scheitert, weil man Ordner nur im Root-Verzeichnis `/` kopieren darf.",
+          "isCorrect": false,
+          "rationale": "Kopieroperationen können in jedem Ordner ausgeführt werden, sofern die passende Option `-r` für Verzeichnisse genutzt wird."
+        }
+      ],
+      "hint": "Überlege, welche Flagge benötigt wird, um auch tiefer liegende Inhalte rekursiv mitzuerfassen.",
+      "hasAllOfTheAbove": false,
+      "hasNoneOfTheAbove": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Du möchtest im Terminal eine versteckte Konfigurationsdatei (z. B. `.geheim.txt`) auflisten. Welchen Befehl nutzt du dafür?",
+      "answerOptions": [
+        {
+          "text": "ls -a",
+          "isCorrect": true,
+          "rationale": "Die Option `-a` steht für 'all' und weist `ls` an, auch versteckte Dateien anzuzeigen, die mit einem Punkt beginnen."
+        },
+        {
+          "text": "ls -l",
+          "isCorrect": false,
+          "rationale": "Das Flag `-l` zeigt zwar eine ausführliche Liste mit Berechtigungen und Dateigrößen, blendet versteckte Punkt-Dateien jedoch weiterhin aus."
+        },
+        {
+          "text": "pwd",
+          "isCorrect": false,
+          "rationale": "Der Befehl `pwd` gibt nur den aktuellen Pfad aus, listet aber keine Ordnerinhalte auf."
+        },
+        {
+          "text": "mkdir -a",
+          "isCorrect": false,
+          "rationale": "Der Befehl `mkdir` dient zum Erstellen neuer Ordner und nicht zum Auflisten bestehender Dateien."
+        }
+      ],
+      "hint": "Das Zusatzflag für den List-Befehl leitet sich vom englischen Wort für 'alle' ab."
+    },
+    {
+      "type": "fill_in_the_blank",
+      "question": "Du bist durch mehrere Ordner gewandert und möchtest deinen exakten aktuellen Standort im Dateisystem abfragen. Dazu tippst du den Befehl ___ ein.",
+      "bestAnswer": "pwd",
+      "acceptableAnswers": [
+        "pwd"
+      ],
+      "rationale": "Der Befehl `pwd` (Print Working Directory) gibt den vollständigen Pfad des Ordners aus, in dem du dich gerade befindest.",
+      "hint": "Der Name des Befehls ist die Abkürzung für 'Print Working Directory'."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Was passiert, wenn du den Befehl `echo \"Hallo\" > notiz.txt` ausführst, obwohl in `notiz.txt` bereits altes Wissen steht?",
+      "answerOptions": [
+        {
+          "text": "Der alte Inhalt der Datei wird vollständig überschrieben.",
+          "isCorrect": true,
+          "rationale": "Der einfache Umleitungsoperator `>` erstellt die Datei neu bzw. überschreibt den bisherigen Inhalt komplett."
+        },
+        {
+          "text": "Der Text \"Hallo\" wird sicher unten an den bestehenden Inhalt angehängt.",
+          "isCorrect": false,
+          "rationale": "Zum Anhängen von Text an eine bestehende Datei ohne Datenverlust wird der doppelte Operator `>>` benötigt."
+        },
+        {
+          "text": "Es erscheint eine Fehlermeldung, weil die Datei bereits existiert.",
+          "isCorrect": false,
+          "rationale": "Der Operator `>` erzeugt keinen Fehler bei existierenden Dateien, sondern überschreibt sie stillschweigend."
+        },
+        {
+          "text": "Die Datei wird gelöscht und in einen Ordner umgewandelt.",
+          "isCorrect": false,
+          "rationale": "Der Befehl schreibt Text in eine Datei und verändert nicht deren Dateityp."
+        }
+      ],
+      "hint": "Ein einzelner Pfeil überschreibt, während ein doppelter Pfeil sicher anhängt."
+    },
+    {
+      "type": "short_answer",
+      "question": "Erkläre kurz in 1-2 Sätzen, wie eine Pipe (`|`) im Linux-Terminal funktioniert und welches Alltagsbild dafür genutzt wird.",
+      "grading": {
+        "modelAnswer": "Die Pipe (`|`) funktioniert wie ein Fließband: Sie nimmt die Ausgabe des linken Befehls und leitet sie direkt als Eingabe an den rechten Befehl weiter.",
+        "rationale": "Das Prinzip veranschaulicht das Verketten von Befehlen, bei dem Daten direkt von einem Werkzeug zum nächsten fließen.",
+        "requiredAttributes": [
+          "Nennt das Bild des Fließbands (oder die Weiterleitung von Befehl zu Befehl).",
+          "Erklärt, dass die Ausgabe des linken Befehls als Eingabe für den rechten Befehl dient."
+        ],
+        "errors": {
+          "misconceptions": [
+            "Glauben, dass eine Pipe Dateien dauerhaft auf der Festplatte abspeichert."
+          ],
+          "bluffs": [
+            "Vage Behauptungen wie 'Sie verbindet zwei Wörter', ohne den Datenfluss zu erklären."
+          ]
+        }
+      },
+      "hint": "Denke an ein Fertigungsband in einer Fabrik, das Werkstücke von einer Station zur nächsten befördert."
+    },
+    {
+      "type": "multiple_select",
+      "question": "Welche zwei verschiedenen Aufgaben kann der Bash-Befehl `mv` erfüllen?",
+      "answerOptions": [
+        {
+          "text": "Verschieben einer Datei oder eines Ordners in ein anderes Verzeichnis.",
+          "isCorrect": true,
+          "rationale": "Wenn als Ziel ein anderer Ordner angegeben ist, zieht die Quelldatei komplett in diesen Zielordner um."
+        },
+        {
+          "text": "Umbenennen einer Datei oder eines Ordners im selben Verzeichnis.",
+          "isCorrect": true,
+          "rationale": "Wird im selben Ordner ein neuer Name als Ziel angegeben, benennt `mv` die Datei um."
+        },
+        {
+          "text": "Erstellen einer identischen Sicherheitskopie an einem zweiten Ort.",
+          "isCorrect": false,
+          "rationale": "Für das Erstellen von Kopien ist der Befehl `cp` zuständig; `mv` belässt das Original nicht am alten Ort."
+        },
+        {
+          "text": "Dauerhaftes Löschen von Dateien aus dem System.",
+          "isCorrect": false,
+          "rationale": "Das Löschen von Dateien wird mit dem Befehl `rm` durchgeführt."
+        }
+      ],
+      "hint": "Der Name des Befehls steht für 'Move' (Bewegen/Verschieben).",
+      "hasAllOfTheAbove": false,
+      "hasNoneOfTheAbove": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Du hast ein Skript namens `start.sh` geschrieben. Mit welchem Befehl machst du die Datei für den Benutzer auszuführen?",
+      "answerOptions": [
+        {
+          "text": "chmod +x start.sh",
+          "isCorrect": true,
+          "rationale": "Mit `chmod +x` wird das Ausführungsrecht ('eXecute') für die Datei hinzugefügt, sodass sie gestartet werden kann."
+        },
+        {
+          "text": "chmod 644 start.sh",
+          "isCorrect": false,
+          "rationale": "Der Code 644 vergibt nur Lese- und Schreibrechte (rw-r--r--), entzieht aber das Ausführungsrecht."
+        },
+        {
+          "text": "touch +x start.sh",
+          "isCorrect": false,
+          "rationale": "Der Befehl `touch` dient nur zum Erstellen leerer Dateien oder Aktualisieren des Zeitstempels."
+        },
+        {
+          "text": "cat start.sh > run",
+          "isCorrect": false,
+          "rationale": "Dies leitet lediglich den Textinhalt der Datei um, anstatt ihre Zugriffsrechte zu ändern."
+        }
+      ],
+      "hint": "Achte auf den Buchstaben 'x', der für 'eXecute' (Ausführen) steht."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Was bewirkt die Eingabe von `cd ..` im Terminal?",
+      "answerOptions": [
+        {
+          "text": "Du wechselst eine Ebene höher in den Elternordner.",
+          "isCorrect": true,
+          "rationale": "Zwei Punkte `..` repräsentieren den nächsthöheren Ordner im Dateibaum."
+        },
+        {
+          "text": "Du bleibst genau in dem Ordner stehen, in dem du gerade bist.",
+          "isCorrect": false,
+          "rationale": "Für das aktuelle Verzeichnis steht ein einzelner Punkt `.`."
+        },
+        {
+          "text": "Du kehrst sofort in dein persönliches Home-Verzeichnis zurück.",
+          "isCorrect": false,
+          "rationale": "Das persönliche Home-Verzeichnis erreichst du mit `cd ~` oder einfach `cd`."
+        },
+        {
+          "text": "Du springst direkt in das alleroberste Wurzelverzeichnis `/`.",
+          "isCorrect": false,
+          "rationale": "Das Wurzelverzeichnis steuerst du direkt mit `cd /` an."
+        }
+      ],
+      "hint": "Stell dir vor, du gehst eine Tür heraus auf den Flur des Hauses."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Du sollst den gesamten Ordner `webapp` in ein platzsparendes `gzip`-komprimiertes tar-Archiv `webapp.tar.gz` packen. Welcher Befehl ist korrekt?",
+      "answerOptions": [
+        {
+          "text": "tar -czvf webapp.tar.gz webapp",
+          "isCorrect": true,
+          "rationale": "`-c` erstellt das Archiv, `-z` komprimiert mit `gzip`, `-v` zeigt die Dateien an und `-f` steht direkt vor dem Archivnamen `webapp.tar.gz`."
+        },
+        {
+          "text": "tar -cfz webapp.tar.gz webapp",
+          "isCorrect": false,
+          "rationale": "Das Flag `-f` muss direkt vor dem Archivnamen stehen; hinter `-cfz` würde `tar` die Datei fälschlich `z` nennen wollen."
+        },
+        {
+          "text": "gzip webapp",
+          "isCorrect": false,
+          "rationale": "`gzip` allein kann nur einzelne Dateien komprimieren, keine ganzen Ordner – dafür braucht man zuerst `tar`."
+        },
+        {
+          "text": "tar -xzvf webapp.tar.gz webapp",
+          "isCorrect": false,
+          "rationale": "`-x` steht für Entpacken (extract), nicht für Erstellen (create `-c`)."
+        }
+      ],
+      "hint": "Merke: Create (-c), gZip (-z), Verbose (-v) und File (-f) direkt vor dem Archivnamen!"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Warum schrumpft die Dateigröße bei einem reinen `tar -cvf archiv.tar ordner/` nicht?",
+      "answerOptions": [
+        {
+          "text": "`tar` bündelt die Dateien nur in einem Container (Umzugskarton), ohne Kompressionsalgorithmus.",
+          "isCorrect": true,
+          "rationale": "Ohne `-z`, `-j` oder `-J` packt `tar` alle Dateien unkomprimiert hintereinander – für Kompression braucht es zusätzlich `gzip`, `bzip2` oder `xz`."
+        },
+        {
+          "text": "`tar` löscht beim Packen alle leeren Zeilen und wird deshalb größer.",
+          "isCorrect": false,
+          "rationale": "`tar` verändert den Dateiinhalt nicht, sondern fügt pro Eintrag nur Metadaten-Header hinzu."
+        },
+        {
+          "text": "`tar` funktioniert nur auf Windows-Laufwerken komprimierend.",
+          "isCorrect": false,
+          "rationale": "`tar` ist das klassische Unix/Linux-Archivwerkzeug und trennt bewusst Bündelung von Kompression."
+        },
+        {
+          "text": "Weil `-v` die Kompression abschaltet.",
+          "isCorrect": false,
+          "rationale": "`-v` (verbose) steuert nur die Textausgabe im Terminal und hat keinen Einfluss auf die Dateigröße."
+        }
+      ],
+      "hint": "Denke an den Unterschied zwischen einem Umzugskarton und einem Vakuumbeutel."
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Welches Flag weist `tar` an, die besonders starke `bzip2`-Kompression (`.tar.bz2`) zu verwenden?",
+      "answerOptions": [
+        {
+          "text": "-j",
+          "isCorrect": true,
+          "rationale": "In `tar` steht `-j` für `bzip2` (`.tar.bz2`), `-z` für `gzip` (`.tar.gz`) und `-J` für `xz` (`.tar.xz`)."
+        },
+        {
+          "text": "-z",
+          "isCorrect": false,
+          "rationale": "`-z` steht für `gzip` (`.tar.gz`), nicht für `bzip2`."
+        },
+        {
+          "text": "-b",
+          "isCorrect": false,
+          "rationale": "`-b` legt bei `tar` die Blockgröße fest, nicht `bzip2`."
+        },
+        {
+          "text": "-r",
+          "isCorrect": false,
+          "rationale": "`-r` hängt bei `tar` Dateien an ein Archiv an (oder macht `cp`/`zip` rekursiv)."
+        }
+      ],
+      "hint": "Im Alphabet steht `j` für bzip2 und das große `J` für xz."
+    },
+    {
+      "type": "fill_in_the_blank",
+      "question": "Du möchtest das Archiv `hotfix.tar.bz2` direkt in den Zielordner `projekte/webapp` entpacken. Welche `tar`-Option setzt vor `projekte/webapp` den Zielordner (z. B. `tar -xjvf hotfix.tar.bz2 ___ projekte/webapp`)?",
+      "bestAnswer": "-C",
+      "acceptableAnswers": [
+        "-C"
+      ],
+      "rationale": "Mit `-C` (Change directory) wechselt `tar` vor dem Entpacken in den angegebenen Zielordner.",
+      "hint": "Ein einzelner Großbuchstabe mit Minus davor – steht für 'Change directory'."
+    }
+  ]
+}

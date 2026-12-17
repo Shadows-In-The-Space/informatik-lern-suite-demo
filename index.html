@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Informatik Lern-Suite – 13 Visuelle Lern-Apps</title>
+  <link rel="stylesheet" href="shared/styles_base.css" />
+  <link rel="stylesheet" href="css/hub.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge hub-badge">EDU</span>
+      <div>
+        <h1>Informatik Lern-Suite</h1>
+        <p class="subtitle">13 interaktive Lern-Apps für Einsteiger, Büroalltag, KI-Kompetenz &amp; IHK-Prüfung – 100 % offline &amp; sicher</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions" id="hub-topbar-actions">
+      <span class="pill" id="overall-pill">Gesamtfortschritt: 0 / 114 Quests</span>
+      <button type="button" id="btn-certificate" class="btn" title="Druckbaren Lern- &amp; KI-Kompetenz-Nachweis (EU AI Act Art. 4) erstellen">🏆 Nachweis</button>
+      <button type="button" id="btn-export-progress" class="btn" title="Lernstand als JSON-Datei für USB-Stick oder PC-Wechsel speichern">💾 Export</button>
+      <button type="button" id="btn-import-progress" class="btn" title="Gespeicherten Lernstand aus einer JSON-Datei laden">📂 Import</button>
+      <input type="file" id="file-import-progress" accept=".json,application/json" hidden />
+      <button type="button" id="btn-reset-all" class="btn btn-danger-ghost">↺ Fortschritt zurücksetzen</button>
+    </div>
+  </header>
+
+  <main class="hub-main">
+    <section class="hero">
+      <div class="hero-copy">
+        <h2>Lernen durch Sehen &amp; Ausprobieren – ganz ohne Angst!</h2>
+        <p class="hero-sub">
+          Jede App bringt eine <strong>an- und ausschaltbare Geführte Tour (🎓)</strong>, ein
+          <strong>durchsuchbares Begriffs-Lexikon (📖)</strong>, <strong>praktische Quests (🎯)</strong>,
+          <strong>Theorie &amp; Quiz offline (📚)</strong>, <strong>Beamer- &amp; Hell-Modus (📽️/☀️)</strong>
+          sowie <strong>Reset</strong> mit – nichts kann kaputtgehen!
+        </p>
+      </div>
+      <div class="overall-box">
+        <div class="overall-label" id="overall-label">0 % abgeschlossen</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="overall-fill" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="starter-banner" id="starter-banner" aria-live="polite"></section>
+
+    <section class="hub-controls" aria-label="Filter und Suche">
+      <div class="filter-chips" id="hub-filters" role="group" aria-label="Themen-Filter">
+        <button type="button" class="filter-chip active" data-filter="all">📚 Alle (13)</button>
+        <button type="button" class="filter-chip" data-filter="einstieg">🌟 Einstieg (0 % Vorwissen)</button>
+        <button type="button" class="filter-chip" data-filter="grundlagen">🧭 Grundlagen (Zahlen · Linux · Netz)</button>
+        <button type="button" class="filter-chip" data-filter="ihk">📘 IHK AP1/AP2 (Code · OOP · SQL · Krypto)</button>
+        <button type="button" class="filter-chip" data-filter="devops">⚙️ Web, Git &amp; Docker</button>
+        <button type="button" class="filter-chip" data-filter="ki">🤖 KI, JSON, n8n &amp; Agenten</button>
+        <button type="button" class="filter-chip" data-filter="open">⬜ Noch offen</button>
+      </div>
+      <input
+        type="search"
+        id="hub-search"
+        class="hub-search"
+        placeholder="🔍 Thema, Begriff oder Alltagsbild suchen (z. B. JSON, Rechte, Subnetting)…"
+        aria-label="Trainer durchsuchen"
+      />
+    </section>
+
+    <section class="cards-grid" id="cards-grid"></section>
+
+    <section class="extra-pages" id="extra-pages" aria-labelledby="extra-pages-heading">
+      <div class="extra-pages-head">
+        <h2 id="extra-pages-heading">🧩 Extra-Seiten &amp; Einzel-Lektionen</h2>
+        <p class="extra-pages-sub">Eigenständige interaktive Unterrichtseinheiten zum direkten Öffnen und Ausdrucken</p>
+      </div>
+      <div class="cards-grid">
+        <article class="trainer-card extra-card">
+          <div class="tc-head">
+            <div class="tc-badge" style="background: #185b50; color: #fff;">SEC</div>
+            <div class="tc-head-txt">
+              <div class="tc-title-row">
+                <span class="tc-step-num">Extra</span>
+                <h3 class="tc-title">Zahlungsstopp: Awareness-Labor</h3>
+                <span class="tc-level">Einsteiger</span>
+              </div>
+              <p class="tc-meta">IT-Sicherheit im Büro · Mail und Telefon</p>
+            </div>
+          </div>
+          <p class="tc-plain">Neue Bankverbindung kurz vor der Zahlung? Entscheide in zwei Fällen, wie du sicher reagierst.</p>
+          <div class="tc-foot"><a class="tc-open" href="awareness-zahlungsstopp.html">Zahlungsstopp spielen →</a></div>
+        </article>
+        <article class="trainer-card extra-card">
+          <div class="tc-head">
+            <div class="tc-badge" style="background: #272b70; color: #edfa86;">TAR</div>
+            <div class="tc-head-txt">
+              <div class="tc-title-row">
+                <span class="tc-step-num">Extra</span>
+                <h3 class="tc-title">Packlabor — Dateien packen unter Linux</h3>
+                <span class="tc-level">Extra-Seite</span>
+              </div>
+              <p class="tc-meta">Alltagsbild: Mappe (tar) &amp; Platz sparen (gzip/bzip2/xz/zip)</p>
+            </div>
+          </div>
+          <p class="tc-plain">Interaktive Unterrichtseinheit für Einsteiger: mit tar bündeln, mit gzip, bzip2 und xz komprimieren und mit ZIP arbeiten.</p>
+          <p class="tc-desc">Inhalte: Pack-Simulation (.tar, .tar.gz, .tar.bz2, .tar.xz, .zip), 6-Schritte-Terminal-Anleitung mit Kopier-Knopf, Vorlesefunktion, Spickzettel &amp; 4-Fragen-Quiz.</p>
+          <div class="tc-media-row">
+            <span class="tc-media-pill is-rich">🧪 Pack-Simulation</span>
+            <span class="tc-media-pill is-rich">🔊 Vorlesefunktion</span>
+            <span class="tc-media-pill">📄 Spickzettel</span>
+            <span class="tc-media-pill">❓ 4-Fragen-Quiz</span>
+            <span class="tc-media-pill">🖨️ Druckbar</span>
+          </div>
+          <div class="tc-foot">
+            <a class="tc-open" href="packlabor.html">Packlabor öffnen →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="import-modal" class="modal" aria-labelledby="import-modal-title">
+    <div class="modal-box" style="width: min(480px, 92vw);">
+      <div class="glossary-head">
+        <h2 id="import-modal-title">📂 Lernstand importieren?</h2>
+        <button type="button" id="import-cancel" class="btn btn-mini">✕ Abbrechen</button>
+      </div>
+      <p id="import-preview-text" class="hero-sub" style="color: var(--text);"></p>
+      <div style="display: flex; gap: 8px; justify-content: flex-end;">
+        <button type="button" id="import-cancel-2" class="btn">Abbrechen</button>
+        <button type="button" id="import-confirm" class="btn btn-primary">✅ Lernstand übernehmen</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="cert-modal" class="modal" aria-labelledby="cert-modal-title">
+    <div class="modal-box cert-modal-box">
+      <div class="glossary-head cert-no-print">
+        <h2 id="cert-modal-title">🏆 Druckbarer Lern- &amp; KI-Kompetenz-Nachweis</h2>
+        <button type="button" id="cert-close" class="btn btn-mini">✕ Schließen</button>
+      </div>
+      <div class="cert-form cert-no-print">
+        <label class="cert-field">
+          <span>Name (optional, bleibt 100 % lokal)</span>
+          <input type="text" id="cert-name" maxlength="80" placeholder="z. B. Karin Beispiel" />
+        </label>
+        <label class="cert-field">
+          <span>Kurs / Organisation (optional)</span>
+          <input type="text" id="cert-org" maxlength="80" placeholder="z. B. IHK FIAE / Betriebliche KI-Schulung" />
+        </label>
+        <label class="cert-field">
+          <span>Nachweis-Typ</span>
+          <select id="cert-scope">
+            <option value="all">Gesamt-Lernnachweis (alle 13 Themen)</option>
+            <option value="ai">EU AI Act Art. 4 – KI-Kompetenz &amp; Agentic Coding</option>
+            <option value="ihk">IHK AP1/AP2 Fokus (Zahlen, Netz, Code, OOP, SQL, Krypto)</option>
+          </select>
+        </label>
+      </div>
+      <article id="cert-sheet" class="cert-sheet" aria-live="polite"></article>
+      <div class="cert-actions cert-no-print">
+        <button type="button" id="cert-download-md" class="btn">⬇ Als Markdown (.md)</button>
+        <button type="button" id="cert-print" class="btn btn-primary">🖨️ Drucken / Als PDF speichern</button>
+      </div>
+    </div>
+  </dialog>
+
+  <section id="cert-print-root" class="cert-print-root" aria-hidden="true"></section>
+
+  <footer class="hub-footer">
+    <span>Informatik Lern-Suite · 13 Themen · 114 Quests · 100 % offline · Alle Daten bleiben lokal im Browser</span>
+  </footer>
+
+  <script type="module" src="js/hub.js"></script>
+</body>
+</html>

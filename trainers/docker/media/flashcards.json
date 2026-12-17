@@ -1,0 +1,13 @@
+{
+  "title": "Docker-Trainer – Lernkarten",
+  "cards": [
+    { "front": "Wie hängen Dockerfile, Image und Container zusammen?", "back": "Dockerfile = Kochrezept, Image = unveränderliche Paket-Vorlage (aus Layern), Container = laufende Instanz des Images." },
+    { "front": "Wie funktioniert der Docker Layer-Cache?", "back": "Docker prüft das Dockerfile von oben nach unten. Unveränderte Zeilen werden als CACHED ⚡ wiederverwendet; erst ab der ersten Änderung wird neu gebaut." },
+    { "front": "Warum kopiert man package.json & npm install VOR dem eigenen App-Code?", "back": "Weil sich der App-Code ständig ändert, Abhängigkeiten aber selten – so bleibt der langsame Installations-Layer im Cache!" },
+    { "front": "Was bewirkt -p 8080:80 bei docker run?", "back": "Port-Mapping: Es öffnet einen Tunnel von Port 8080 auf deinem Host-Rechner zu Port 80 im Container." },
+    { "front": "Warum brauchen Datenbank-Container ein Volume (-v)?", "back": "Daten im Container gehen bei docker rm verloren. Ein Volume speichert Daten dauerhaft außerhalb des Containers." },
+    { "front": "Was leistet ein eigenes Docker Bridge-Netzwerk?", "back": "Container im selben Netzwerk können sich automatisch über ihren Container-Namen (z. B. ping db) per eingebautem DNS erreichen." },
+    { "front": "Wofür nutzt man docker compose up -d?", "back": "Um einen ganzen Stack aus mehreren Containern (Web + DB), Volumes und Netzwerken mit einem einzigen Befehl reproduzierbar zu starten." },
+    { "front": "Welcher Befehl zeigt laufende Container und welcher deren Ausgaben?", "back": "docker ps zeigt laufende Container; docker logs <name> zeigt ihre Konsolenausgaben." }
+  ]
+}

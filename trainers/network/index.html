@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netzwerk- &amp; Subnetting-Trainer – IPv4, CIDR, DNS &amp; Firewall</title>
+  <link rel="stylesheet" href="../../shared/styles_base.css" />
+  <link rel="stylesheet" href="../../shared/layout.css" />
+  <link rel="stylesheet" href="../../shared/theory.css" />
+  <link rel="stylesheet" href="css/network.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a href="../../index.html" class="hub-link">🏠 Hub</a>
+      <span class="brand-badge net-badge">🌐</span>
+      <div>
+        <h1>Netzwerk- &amp; Subnetting-Trainer</h1>
+        <p class="subtitle">IPv4 &amp; CIDR (/0–/32) · Subnetz-Zerleger · Hauspost-Router &amp; DNS · TCP/UDP &amp; Firewall – 100 % offline</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="btn-tour" class="btn btn-tour">🎓 Tour: An</button>
+      <button id="btn-glossary" class="btn">📖 Begriffe</button>
+      <button id="btn-reset" class="btn btn-danger-ghost">↺ Reset</button>
+    </div>
+  </header>
+
+  <aside class="tour-bar" id="tour-bar" aria-live="polite">
+    <div class="tour-left">
+      <div class="tour-meta">
+        <span class="tour-step-pill" id="tour-step-pill">Schritt 1 / 8</span>
+        <span class="tour-badge" id="tour-badge"></span>
+        <strong class="tour-title" id="tour-title"></strong>
+      </div>
+      <p class="tour-text" id="tour-text"></p>
+      <p class="tour-why" id="tour-why"></p>
+    </div>
+    <div class="tour-controls">
+      <button type="button" id="tour-demo" class="btn btn-mini-accent" hidden>▶ Live vorführen</button>
+      <button type="button" id="tour-prev" class="btn btn-mini">← Zurück</button>
+      <button type="button" id="tour-next" class="btn btn-primary btn-mini">Weiter →</button>
+      <button type="button" id="tour-close" class="btn btn-mini">✕ Aus</button>
+    </div>
+  </aside>
+
+  <nav class="mode-bar" id="net-tabs" aria-label="Netzwerk-Bereiche">
+    <button type="button" class="mode-tab active" data-tab="cidr">🧮 1. IPv4 &amp; CIDR-Rechner (/0–/32)</button>
+    <button type="button" class="mode-tab" data-tab="split">✂️ 2. Subnetz-Zerleger</button>
+    <button type="button" class="mode-tab" data-tab="route">📮 3. Hauspost-Router &amp; DNS</button>
+    <button type="button" class="mode-tab" data-tab="fw">🧱 4. TCP/UDP &amp; Firewall</button>
+  </nav>
+
+  <main class="net-main" id="net-main">
+    <section class="pane" id="net-stage">
+      <div class="panel-header" id="stage-header">
+        <span id="stage-title">🧮 IPv4- &amp; CIDR-Bit-Schieber</span>
+        <span class="pill" id="stage-pill">Hauspost-Flur &amp; Zimmernummer</span>
+      </div>
+      <div class="eli-banner" id="eli-banner"></div>
+      <div class="stage-body" id="stage-body"></div>
+    </section>
+
+    <section class="pane" id="net-right-pane">
+      <div class="subpanel log-panel" id="net-log-panel">
+        <div class="panel-header">
+          <span>📡 Live-Paket- &amp; Prüfprotokoll</span>
+          <button type="button" id="btn-clear-log" class="btn btn-mini">Leeren</button>
+        </div>
+        <div class="net-log" id="net-log"></div>
+      </div>
+
+      <div class="quests-wrap" id="net-quests-panel">
+        <div class="panel-header">
+          <span>🎯 Netzwerk-Lernpfad (8 Praxis-Quests)</span>
+          <span class="quest-progress" id="quest-progress">0 / 8 erledigt</span>
+        </div>
+        <div class="quests-list" id="quests-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="glossary-modal" class="modal">
+    <div class="modal-box glossary-box">
+      <div class="glossary-head">
+        <h2>📖 Netzwerk-Begriffe einfach erklärt</h2>
+        <button type="button" id="gloss-close" class="btn btn-mini">✕ Schließen</button>
+      </div>
+      <div class="glossary-grid" id="glossary-grid"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

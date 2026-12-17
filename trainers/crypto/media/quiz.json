@@ -1,0 +1,53 @@
+{
+  "title": "Kryptografie & IT-Sicherheit – Quiz",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "question": "Alice will Bob eine streng geheime Datei per RSA schicken. Welchen Schlüssel nutzt Alice zum Verschlüsseln?",
+      "answerOptions": [
+        { "text": "Bobs Public Key (seinen Briefkasten-Schlitz)", "isCorrect": true, "rationale": "Richtig: Nur Bob kann danach mit seinem geheimen Private Key öffnen!" },
+        { "text": "Bobs Private Key", "isCorrect": false, "rationale": "Bobs Private Key kennt ausschließlich Bob." },
+        { "text": "Alice’ eigenen Public Key", "isCorrect": false, "rationale": "Dann könnte Bob die Nachricht nicht entschlüsseln." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Welches Sicherheitsziel verletzt der AES-Modus ECB bei sich wiederholenden Datenblöcken?",
+      "answerOptions": [
+        { "text": "Vertraulichkeit – Muster in den Daten bleiben trotz Verschlüsselung erkennbar.", "isCorrect": true, "rationale": "Deshalb nutzt man CBC/GCM mit zufälligem IV/Nonce statt ECB." },
+        { "text": "Verfügbarkeit", "isCorrect": false, "rationale": "Die Daten bleiben verfügbar, verraten aber Strukturen." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Wogegen schützt ein individueller zufälliger „Salt“ beim Hashen von Passwörtern?",
+      "answerOptions": [
+        { "text": "Gegen vorberechnete Hash-Wörterbücher (Rainbow Tables) und das Erkennen gleicher Passwörter.", "isCorrect": true, "rationale": "Genau: Jedes Passwort bekommt durch seinen eigenen Salt einen einzigartigen Hash." },
+        { "text": "Gegen Stromausfälle im Rechenzentrum.", "isCorrect": false, "rationale": "Ein Salt schützt gegen Passwort-Cracking-Tabellen." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Welche beiden Schutzziele beweist eine gültige Digitale Signatur?",
+      "answerOptions": [
+        { "text": "Authentizität (echter Absender) und Integrität (Nachricht unverändert).", "isCorrect": true, "rationale": "Richtig – sie verschlüsselt den Text aber nicht automatisch (Vertraulichkeit braucht zusätzlich Verschlüsselung)." },
+        { "text": "Ausschließlich Kompression der Dateigröße.", "isCorrect": false, "rationale": "Signaturen sichern Echtheit und Unversehrtheit." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Warum nutzt HTTPS (TLS) für den eigentlichen Datenstrom nach dem Handshake symmetrisches AES statt RSA?",
+      "answerOptions": [
+        { "text": "Weil symmetrisches AES tausendfach schneller ist als asymmetrisches RSA (hybride Verschlüsselung).", "isCorrect": true, "rationale": "Das Beste aus beiden Welten: sicherer Schlüsselaustausch + hoher Durchsatz." },
+        { "text": "Weil RSA keine Zahlen verschlüsseln kann.", "isCorrect": false, "rationale": "RSA rechnet gerade mit großen Zahlen, ist aber für große Datenmengen viel zu langsam." }
+      ]
+    },
+    {
+      "type": "short_answer",
+      "question": "Warum kann man aus einem SHA-256-Hash das ursprüngliche Passwort nicht einfach „zurückrechnen“?",
+      "grading": {
+        "modelAnswer": "SHA-256 ist eine kryptografische Einwegfunktion (wie ein Smoothie-Mixer): Beliebig lange Eingaben werden auf feste 256 Bit verdichtet, ohne Umkehrfunktion."
+      }
+    }
+  ]
+}

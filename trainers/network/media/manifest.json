@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "trainerId": "network",
+  "title": "Netzwerk- & Subnetting-Trainer",
+  "practiceLabel": "🌐 Praxis (Netzwerk-Labor & 8 Quests)",
+  "sheetTabLabel": "📄 Netzwerk-Spickzettel",
+  "tipText": "Erst Hauspost-Prinzip & CIDR verstehen, dann direkt im Rechner & Firewall-Labor ausprobieren!",
+  "media": {
+    "video": {
+      "status": "included",
+      "file": "erklaervideo.mp4",
+      "title": "Erklärvideo: IPv4, Subnetting & Firewall",
+      "description": "Die Hauspost eines Betriebs: CIDR, Netz-ID, Gateway, DNS & Firewall einfach erklärt.",
+      "downloadName": "Netzwerk_Erklaervideo.mp4"
+    },
+    "audio": {
+      "status": "included",
+      "file": "podcast.m4a",
+      "title": "Lern-Podcast: Subnetting ohne Angst",
+      "description": "Ruhiger Einsteiger-Podcast über IPv4, Subnetzmasken, TCP/UDP und Firewall-Regeln.",
+      "downloadName": "Netzwerk_Podcast.m4a"
+    },
+    "poster": {
+      "status": "included",
+      "file": "infoblatt_poster.png",
+      "title": "Netzwerk Spickzettel-Poster",
+      "downloadName": "Netzwerk_Infoblatt_Poster.png"
+    },
+    "sheet": {
+      "status": "included",
+      "file": "infoblatt_network.md",
+      "title": "Netzwerk- & Subnetting-Spickzettel",
+      "downloadName": "Netzwerk_Infoblatt.md"
+    },
+    "flashcards": {
+      "status": "included",
+      "file": "flashcards.json",
+      "title": "Netzwerk-Lernkarten"
+    },
+    "quiz": {
+      "status": "included",
+      "file": "quiz.json",
+      "title": "Netzwerk- & Subnetting-Quiz"
+    },
+    "mindmap": {
+      "status": "included",
+      "file": "mindmap.json",
+      "title": "Netzwerk & Subnetting"
+    }
+  }
+}

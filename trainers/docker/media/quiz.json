@@ -1,0 +1,51 @@
+{
+  "title": "Docker-Trainer – Quiz",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "question": "Du startest einen Web-Container ohne -p Option und rufst curl localhost:8080 auf. Was passiert?",
+      "answerOptions": [
+        { "text": "Die Anfrage scheitert, weil kein Port-Tunnel vom Host in den isolierten Container offen ist.", "isCorrect": true, "rationale": "Erst -p 8080:80 verbindet Host-Port 8080 mit Container-Port 80." },
+        { "text": "Docker leitet alle Ports automatisch ins Internet weiter.", "isCorrect": false, "rationale": "Container sind standardmäßig nach außen isoliert." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Du löschst einen Datenbank-Container mit docker rm und startest ihn neu. Wie bleiben die Daten erhalten?",
+      "answerOptions": [
+        { "text": "Durch ein eingebundenes Docker Volume (-v daten:/data).", "isCorrect": true, "rationale": "Volumes liegen außerhalb des Containers und überleben docker rm." },
+        { "text": "Durch den Layer-Cache im Dockerfile.", "isCorrect": false, "rationale": "Der Layer-Cache beschleunigt nur docker build, speichert aber keine Laufzeitdaten." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "In welcher Reihenfolge sollten COPY package.json + RUN npm install und COPY . . im Dockerfile stehen?",
+      "answerOptions": [
+        { "text": "Zuerst package.json + npm install, erst ganz unten COPY . . (App-Code).", "isCorrect": true, "rationale": "So bleibt der teure npm-install-Layer bei jeder Code-Änderung im Cache!" },
+        { "text": "Zuerst COPY . ., danach npm install.", "isCorrect": false, "rationale": "Dann macht jede kleine Code-Änderung den Cache für npm install ungültig." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Wie erreicht der Container „web“ den Container „db“ über den Namen „db“?",
+      "answerOptions": [
+        { "text": "Beide hängen im selben benutzerdefinierten Bridge-Netzwerk (--network app-net).", "isCorrect": true, "rationale": "Docker stellt im eigenen Bridge-Netzwerk automatische Namensauflösung bereit." },
+        { "text": "Durch -p 3306:3306 auf dem Host.", "isCorrect": false, "rationale": "Port-Mapping öffnet zum Host, nicht für Container-DNS." }
+      ]
+    },
+    {
+      "type": "fill_in_the_blank",
+      "question": "Mit welchem Flag verbindest du Host-Port 8080 mit Container-Port 80? (z. B. -p ...)",
+      "bestAnswer": "-p 8080:80",
+      "acceptableAnswers": ["-p 8080:80", "8080:80"],
+      "rationale": "Links steht immer der Host-Port (8080), rechts der Container-Port (80)."
+    },
+    {
+      "type": "short_answer",
+      "question": "Erkläre kurz den Unterschied zwischen einem Docker Image und einem Container.",
+      "grading": {
+        "modelAnswer": "Ein Image ist die fertige, unveränderliche Bauvorlage (wie ein Tiefkühlgericht oder eine Klasse). Ein Container ist eine konkret laufende, isolierte Instanz dieses Images."
+      }
+    }
+  ]
+}

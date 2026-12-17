@@ -1,0 +1,55 @@
+{
+  "title": "KI-Kompetenz, JSON, APIs & n8n Quiz",
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "question": "Ein Kundenservice-Chatbot auf einer Firmenwebseite fällt im EU AI Act unter welche Pflicht?",
+      "answerOptions": [
+        { "text": "Komplett verboten (Art. 5)", "isCorrect": false, "rationale": "Normale Service-Chatbots sind nicht verboten." },
+        { "text": "Transparenzpflicht (Art. 50) – Kunden müssen wissen, dass es eine KI ist", "isCorrect": true, "rationale": "Genau! Bei begrenztem Risiko greift die Transparenzpflicht." },
+        { "text": "Keine Regeln nötig", "isCorrect": false, "rationale": "Transparenz und Art. 4 KI-Kompetenz gelten trotzdem." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Welcher JSON-Ausschnitt ist sowohl syntaktisch korrekt als auch typgenau für eine Zahl?",
+      "answerOptions": [
+        { "text": "{ \"tage\": 14, }", "isCorrect": false, "rationale": "Überflüssiges Komma (Trailing Comma) vor } ist in JSON ein Syntaxfehler." },
+        { "text": "{ \"tage\": \"14\" }", "isCorrect": false, "rationale": "\"14\" ist ein Text (string), keine Zahl." },
+        { "text": "{ \"tage\": 14 }", "isCorrect": true, "rationale": "Richtig: doppelte Anführungszeichen beim Key, Zahl 14 ohne Anführungszeichen, kein Trailing Comma." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Du sendest ein POST mit einem Read-Only-API-Key. Welcher HTTP-Statuscode ist zu erwarten?",
+      "answerOptions": [
+        { "text": "200 OK", "isCorrect": false, "rationale": "Read-Only erlaubt keine schreibende POST-Aktion." },
+        { "text": "403 Forbidden", "isCorrect": true, "rationale": "Richtig: Der Key ist gültig (authentifiziert), darf aber nicht schreiben (fehlende Berechtigung)." },
+        { "text": "429 Too Many Requests", "isCorrect": false, "rationale": "429 ist das Rate-Limit." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Ein API-Key wurde versehentlich in ein öffentliches Git-Repository gepusht. Was ist der ALLERERSTE Schritt?",
+      "answerOptions": [
+        { "text": "Die Codezeile löschen und einen neuen Commit pushen", "isCorrect": false, "rationale": "Der Key bleibt in der Git-Historie abrufbar!" },
+        { "text": "Den API-Key sofort beim Anbieter sperren/widerrufen (Revoke) und danach rotieren", "isCorrect": true, "rationale": "Nur das sofortige Sperren macht den geleakten Schlüssel wertlos." }
+      ]
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Warum braucht ein n8n-Workflow vor der If-Prüfung auf leere Betreffzeilen oft ein trim()?",
+      "answerOptions": [
+        { "text": "Damit auch ein Betreff nur aus Leerzeichen (\"   \") als leer erkannt wird", "isCorrect": true, "rationale": "Ohne trim() hat \"   \" die Länge 3 und rutscht fälschlich als gültiger Betreff durch." },
+        { "text": "Um JSON in HTML umzuwandeln", "isCorrect": false, "rationale": "trim() entfernt lediglich führende und nachfolgende Leerzeichen." }
+      ]
+    },
+    {
+      "type": "short_answer",
+      "question": "Formuliere die goldene Sicherheitsregel für den Einsatz von KI-Systemen im Betrieb.",
+      "grading": {
+        "modelAnswer": "Eine KI kann eine Aktion vorschlagen. Ob sie zulässig ist, entscheiden die erteilten Rechte, der Datenschutz und bei folgenreichen Aktionen immer der Mensch."
+      }
+    }
+  ]
+}

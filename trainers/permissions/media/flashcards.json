@@ -1,0 +1,977 @@
+{
+  "title": "Linux-Dateirechte Lernkarten",
+  "cards": [
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Was zeichnet ein Systemadministrator-Konto (`root`) unter Linux bezüglich der Benutzer-ID aus?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Ausschließlich die User ID 0 (`UID 0`) besitzt Root-Rechte – Gruppennamen wie `admins` verleihen allein keine Root-Rechte."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Wie unterscheidet Linux bei Zugriffsrechten zwischen einer normalen Datei, einem Ordner und einem Symlink?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Am ersten Zeichen der `ls -l`-Ausgabe: `-` steht für eine reguläre Datei, `d` für einen Ordner (Verzeichnis) und `l` für einen symbolischen Link."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Auf welches Ziel beziehen sich die Zugriffsrechte beim Öffnen eines symbolischen Links?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Die Zugriffsrechte werden immer an der Zieldatei geprüft, auf die der Symlink verweist."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welcher Terminal-Befehl zeigt die vollständige Identität des Benutzers inkl. UID, GID und allen Gruppenmitgliedschaften an?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`id`"
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welcher Terminal-Befehl zeigt ausschließlich den aktuellen Benutzernamen an?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`whoami`"
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "In wie viele Abschnitte werden die 10 Zeichen der Rechte-Spalte bei `ls -l` gedanklich unterteilt?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "In 1 + 3 + 3 + 3 Zeichen (1 Dateityp-Zeichen + 3 Zeichen für Eigentümer `u` + 3 für Gruppe `g` + 3 für Andere `o`)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Was bedeutet das Recht `r` (Read) bei einer normalen Datei?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Der Inhalt der Datei darf gelesen werden (z. B. mit dem Befehl `cat`)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Was bedeutet das Recht `w` (Write) bei einer normalen Datei?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Der Inhalt der Datei darf verändert oder überschrieben werden."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Was bedeutet das Recht `x` (Execute) bei einer normalen Datei?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Die Datei darf direkt als Programm oder Skript ausgeführt werden (z. B. `./backup.sh`)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Was bedeutet das Recht `r` (Read) bei einem Ordner?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Die Namensliste der im Ordner enthaltenen Dateien darf angezeigt werden (z. B. mit `ls`)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Was bedeutet das Recht `x` (Execute) bei einem Ordner?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Der Ordner darf betreten (mit `cd`) und als Pfad durchquert werden, um bekannte Dateinamen aufzurufen."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welche Rechte-Kombination am Ordner ist erforderlich, um darin Dateien neu anzulegen, umzubenennen oder zu löschen?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Der Ordner benötigt sowohl das Schreibrecht `w` als auch das Ausführrecht `x` (`w + x`)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Was passiert, wenn ein Benutzer auf einen Ordner nur das Recht `r--` (lesen, aber kein `x`) besitzt?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Er sieht zwar die Dateinamen mit `ls`, kann den Ordner aber nicht betreten (`cd` scheitert) und keine Dateidetails anzeigen (`ls -l` zeigt Fragezeichen)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Was passiert, wenn ein Benutzer auf einen Ordner nur das Recht `--x` (betreten, aber kein `r`) besitzt?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Er kann keine Dateiliste anzeigen (`ls` scheitert), darf jedoch ihm bekannte Dateinamen direkt öffnen und lesen (z. B. `cat /ordner/ausgabe.txt`)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Warum schützt ein Schreibschutz an einer Datei (`0444`) diese nicht vor dem Löschen durch andere Benutzer?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Das Löschen einer Datei verändert den übergeordneten Ordner. Besitzt ein Benutzer `w + x` am Ordner (ohne Sticky Bit), darf er den Dateieintrag entfernen (`rm`)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welche Punktzahlen repräsentieren die Grundrechte `r`, `w` und `x` im Oktalsystem?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`r = 4`, `w = 2`, `x = 1` (sowie `- = 0`)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welcher oktale Wert entspricht der Rechte-Kombination `rw-`?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`6` ($4 + 2 + 0$)"
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welcher oktale Wert entspricht der Rechte-Kombination `r-x`?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`5` ($4 + 0 + 1$)"
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welcher oktale Wert entspricht der Rechte-Kombination `rwx`?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`7` ($4 + 2 + 1$)"
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welche oktale Rechte-Vergabe ist Pflicht für private SSH-Schlüssel (z. B. `id_ed25519`)?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`chmod 600` (nur Eigentümer darf lesen und schreiben: `rw-------`)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welche oktale Rechte-Vergabe eignet sich standardmäßig für öffentlich lesbare Webseiten-Dateien wie `index.html`?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`chmod 644` (Eigentümer `rw-`, Gruppe `r--`, Andere `r--`)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welchen Zweck hat die Rechte-Einstellung `chmod 750` bei einem Admin-Skript?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Der Eigentümer hat Vollzugriff (`rwx`), die Admin-Gruppe darf lesen und ausführen (`r-x`), und alle Anderen haben keinerlei Zugriff (`---`)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Für welche Berechtigungsklassen stehen die Kürzel `u`, `g`, `o` und `a` bei `chmod`?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`u` = Eigentümer (*User*), `g` = Gruppe (*Group*), `o` = Andere (*Other*), `a` = Alle (*All*)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welcher Befehl fügt der Gruppe einer Datei symbolisch das Schreibrecht hinzu, ohne bestehende Rechte zu verändern?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`chmod g+w datei.txt`"
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welcher Befehl entzieht allen Anderen (*Other*) symbolisch sämtliche Rechte an einer Datei?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`chmod o-rwx datei.txt`"
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Warum ist die Anwendung von `chmod g+w` idempotent?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Das Hinzufügen eines bereits gesetzten Schreibrechts verändert den Rechte-Zustand beim wiederholten Ausführen nicht (z. B. wird `0640` zu `0660` und bleibt beim zweiten Aufruf erneut `0660`)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Wer ist berechtigt, den Eigentümer einer Datei mittels `chown` zu ändern?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Ausschließlich der Systemadministrator `root` (UID 0)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Unter welcher Bedingung darf ein normaler Benutzer die Gruppe einer eigenen Datei mit `chgrp` ändern?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Er muss selbst Mitglied in der Zielgruppe sein."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welche Sicherheitsmaßnahme führt der Linux-Kernel durch, wenn Eigentümer oder Gruppe einer regulären Datei geändert werden (`chown`)?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Bereits gesetzte SUID- oder SGID-Bits werden an regulären Dateien automatisch gelöscht, um Rechteausweitung zu verhindern."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welches Recht wird an jedem übergeordneten Verzeichnis im Pfad benötigt, damit ein Dateizugriff gelingt?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Das Durchquerungsrecht `x` an allen übergeordneten Ordnern von `/` bis zum Ziel."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Nach welchem Prinzip entscheidet Linux, welche Rechte-Spalte (`u`, `g` oder `o`) bei einem Zugriff ausgewertet wird?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "**First-Match-Wins**: Linux prüft von links nach rechts (Erst Eigentümer, dann Gruppe, sonst Andere) und bricht beim ersten Treffer ab – ohne Rückfall auf spätere Spalten."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welches Zugriffsverhalten zeigt die sogenannte „Eigentümerfalle“ bei einer Datei mit dem Modus `0044` (`----r--r--`)?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Der Eigentümer wird ausgesperrt (`u=0`), während Gruppenmitglieder und Andere die Datei lesen dürfen (`g=4` und `o=4`)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welchen Oktalwert und welches Symbol in `ls -l` besitzt das SUID-Bit?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Oktalwert `4000`; Symbol `s` (bzw. `S`, falls `u+x` fehlt) an der Eigentümer-Position."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Wie wirkt sich das SUID-Bit auf ein ausführbares Binärprogramm wie `/usr/bin/passwd` aus?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Der gestartete Prozess läuft mit der effektiven UID des Dateieigentümers (z. B. `root`), unabhängig davon, wer das Programm aufruft."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Wie behandelt der Linux-Kernel das SUID- oder SGID-Bit bei Shebang-Skripten (`#!`)?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Aus Sicherheitsgründen ignoriert Linux SUID und SGID bei interpreted Shellskripten vollständig."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welchen Oktalwert und welchen Zweck erfüllt das SGID-Bit bei einem Team-Verzeichnis (`2770` oder `2775`)?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Oktalwert `2000`; neu angelegte Dateien und Ordner erben automatisch die Gruppe des Vaterverzeichnisses (statt der Primärgruppe des Erstellers)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Was bedeutet ein großes `S` oder `T` anstelle eines kleinen `s` oder `t` in der `ls -l`-Ausgabe?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Das Sonderbit (SUID, SGID oder Sticky Bit) ist gesetzt, aber das dazugehörige Ausführrecht (`x`) fehlt."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welchen Oktalwert besitzt das Sticky Bit und an welcher Rechte-Position steht dessen Symbol `t`?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Oktalwert `1000`; das Symbol `t` steht an der Stelle für Andere (`o`)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welche Schutzwirkung bietet das Sticky Bit in einem gemeinsamen Temp-Verzeichnis wie `/tmp` (`1777`)?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Alle Benutzer dürfen eigene Dateien anlegen, aber ein Löschen oder Umbenennen fremder Dateien ist nur durch den Dateieigentümer, Ordner-Eigentümer oder `root` möglich."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welcher unmaskierte Basis-Rechtemodus gilt unter Linux bei der Erstellung einer neuen regulären Datei?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`0666` (bewusst ohne Ausführrecht `x`)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welcher unmaskierte Basis-Rechtemodus gilt unter Linux bei der Erstellung eines neuen Ordners?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`0777` (inklusive Ausführrecht `x` zum Betreten)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Wie lautet die bitweise Formel zur Berechnung der effektiven Rechte einer neuen Datei aus Basismodus und `umask`?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "$\\text{Ergebnis} = \\text{Basis} \\mathbin{\\&} \\sim\\text{umask}$ (bitweises UND mit der invertierten Maske, KEINE normale Subtraktion!)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welche Rechte erhält eine neue Datei bei einer aktiven `umask` von `0022`?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Modus `0644` (`rw-r--r--`)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welche Rechte erhält ein neuer Ordner bei einer aktiven `umask` von `0022`?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Modus `0755` (`drwxr-xr-x`)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welche Rechte erhält eine neue Datei in einer Team-Umgebung mit der `umask 0002`?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Modus `0664` (`rw-rw-r--`, die Gruppe behält das Schreibrecht)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welche Modi entstehen für eine neue Datei (`0666`) und einen neuen Ordner (`0777`) bei einer bitweisen `umask` von `0111`?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Sowohl die neue Datei als auch der neue Ordner erhalten den Modus `0666` (da `0111` nur $x$-Häkchen streicht, die beim Dateibasis-Modus `0666` gar nicht vorhanden waren)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Was besagt das Sicherheitsprinzip des *Least Privilege*?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Benutzer und Prozesse erhalten stets nur die minimal erforderlichen Rechte, die für die Ausführung ihrer konkreten Aufgabe zwingend nötig sind."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Warum gilt die Vergabe von `chmod 777` in der Praxis als gravierendes Sicherheitsrisiko?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Jedes Benutzer- und Dienstkonto darf die Datei lesen, verändern, als Programm ausführen oder (in Ordnern ohne Sticky Bit) fremde Dateien löschen."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welches Rechte-Preset eignet sich ideal für einen geschlossenen internen Teamordner mit SGID?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`2770` (`drwxrws---`)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welches Rechte-Preset eignet sich für einen freigegebenen Teamordner mit SGID, den Externe einsehen dürfen?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "`2775` (`drwxrwxr-x`)."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Welche Soll-Rechte und welchen Eigentümer fordert das Least-Privilege-Prinzip für `/var/www/html/index.html`?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Eigentümer `root:root` mit Modus `644`, damit der Webserver (`www-data`) die Datei lesen, aber im Fehlerfall nicht überschreiben kann."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Darf ein Benutzer `ben`, der Mitglied der Gruppe `admins` ist, ohne Root-Rechte eine private Datei (`0600`) von `anna` lesen?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Nein. Die bloße Mitgliedschaft in einer Gruppe namens `admins` verleiht ohne `UID 0` keine Administratorrechte."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Was passiert mit Unterordnern, die in einem Verzeichnis mit gesetztem SGID-Bit neu angelegt werden?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Sie erben sowohl die Gruppen-Zugehörigkeit des Vaterverzeichnisses als auch selbst das SGID-Bit für nachfolgende Ordner."
+          }
+        ]
+      }
+    },
+    {
+      "front": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Auf welche Dateien wirkt sich eine Änderung der `umask` im laufenden Terminal aus?"
+          }
+        ]
+      },
+      "back": {
+        "flashcardContentBlock": [
+          {
+            "type": "text",
+            "content": "Nur auf neu erstellte Dateien und Ordner; bereits existierende Objekte behalten ihre bisherigen Rechte unverändert bei."
+          }
+        ]
+      }
+    }
+  ]
+}
